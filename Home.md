@@ -11,6 +11,7 @@ The core DEM generation processing chain in GeoFabrics is contained in the proce
 
 # Wiki pages
 * Install instructions
+  * [Package Requirements](https://github.com/rosepearson/GeoFabrics/wiki/Requirements)
 * Testing
 * Usage instructions
   * [Instruction file contents](https://github.com/rosepearson/GeoFabrics/wiki)
