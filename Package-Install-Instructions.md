@@ -3,7 +3,8 @@ You can use this package by using pip to install the package and dependencies. T
 
 ```conda env create -f environment_[windows|linux].yml
 conda activate geofabrics
-pip install git+https://github.com/rosepearson/GeoFabrics```
+pip install git+https://github.com/rosepearson/GeoFabrics
+```
 
 # Check out the repository
 Alternatively, you can checkout the repository and run from source. 
