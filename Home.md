@@ -10,7 +10,7 @@ GeoFabrics also contains support for downloading all LiDAR tiles from OpenTopogr
 The core DEM generation processing chain in GeoFabrics is contained in the processor module. The code flow is controlled within the run routine of the GeoFabricsGenerator class based on the contents of an JSON instruction file passed in at construction. This instruction file specifies the data sources to use during the DEM generation as well as other code flow logic.
 
 # Wiki pages
-* Install instructions
+* [Package Install Instructions](https://github.com/rosepearson/GeoFabrics/wiki/Package-Install-Instructions)
   * [Package Requirements](https://github.com/rosepearson/GeoFabrics/wiki/Requirements)
 * Testing
 * Usage instructions
