@@ -33,8 +33,8 @@ The `"apis"` [Optional] specify the remote location where data is to be read fro
 Check out the instruction.json files for each test for examples of the instruction keywords.
 
 ## Example - pull data remotely
-[instruction file](https://github.com/rosepearson/GeoFabrics/blob/tests/test_processor_remote_all_westport/test_processor_remote_all_westport.py)
+[instruction file](https://github.com/rosepearson/GeoFabrics/blob/main/tests/test_processor_remote_all_westport/test_processor_remote_all_westport.py)
 
 
 # Example - from local data
-[instruction file](https://github.com/rosepearson/GeoFabrics/blob/tests/test_processor_local_files/test_processor_local_files.py)
+[instruction file](https://github.com/rosepearson/GeoFabrics/blob/main/tests/test_processor_local_files/test_processor_local_files.py)
