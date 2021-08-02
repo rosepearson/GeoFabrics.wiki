@@ -6,7 +6,7 @@ Tests exist for stand alone functionality (i.e. fetch lidar), and complete proce
 Check the actions tab after you push to check if your tests run successfully.
 
 # Running tests locally
-Several tests (test_vector_fetch, and test_processor_remote_all_westport) require a LINZ API token. Create an API token using the instructions under the Requirements section then store it in an .env file under root.
+Several tests (`test_vector_fetch`, and `test_processor_remote_all_westport`) require a LINZ API token. Create an API token using the instructions under the Requirements section then store it in an .env file under root.
 
 `LINZ_API="COPY_YOUR_API_KEY_HERE"`
 
