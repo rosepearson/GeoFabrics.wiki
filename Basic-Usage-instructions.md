@@ -12,7 +12,7 @@ runner = processor.GeoFabricsGenerator(instructions)
 runner.run()
 ```
 
-Information about accepted instruction file key-words can be found in the Wiki under Instruction file contents.
+Information about accepted instruction file key-words can be found in the Wiki under [Instruction file contents](https://github.com/rosepearson/GeoFabrics/wiki/Instruction-file-contents).
 
 # Running main.py script
 In the conda environment defined in the root\environment.yml, run the following:
