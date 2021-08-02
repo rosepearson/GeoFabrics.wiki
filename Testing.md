@@ -1,7 +1,9 @@
 Tests exist for stand alone functionality (i.e. fetch lidar), and complete processing chain (i.e. creating a DEM from LiDAR files within a shapefile). A `benchmark_dem.nc` is uploaded for each test when a DEM is generated. This is stored using git LTS as these file are not human readable.
 
 # Automated testing
-[Github Actions](https://docs.github.com/en/actions) are used to run tests after each push to remote (i.e. github). [Miniconda](https://github.com/marketplace/actions/setup-miniconda)from the GitHub Actions marketplace is used to install the package dependencies. Linting with [Flake8](https://github.com/py-actions/flake8) and testing with [PyTest](https://docs.pytest.org/en/6.2.x/contents.html) is then performed. Several tests require an API key. This is stored as a GitHub secret and accessed by the workflow. See [Package Requirements](https://github.com/rosepearson/GeoFabrics/wiki/Requirements) for details about the required API tokens.
+[Github Actions](https://docs.github.com/en/actions) are used to run tests after each push to remote (i.e. github). [Miniconda](https://github.com/marketplace/actions/setup-miniconda)from the GitHub Actions marketplace is used to install the package dependencies. Linting with [Flake8](https://github.com/py-actions/flake8) and testing with [PyTest](https://docs.pytest.org/en/6.2.x/contents.html) is then performed. Several tests require an API key. This is stored as a GitHub secret and accessed by the workflow. 
+
+See [Package Requirements](https://github.com/rosepearson/GeoFabrics/wiki/Requirements) for details about the required API tokens. [This blog](https://damienaicheh.github.io/github/actions/2021/04/15/environment-variables-secrets-github-actions-en.html) was used to create the secret string directly from a .env file. 
 
 Check the actions tab after you push to check if your tests run successfully.
 
