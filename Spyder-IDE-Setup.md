@@ -17,3 +17,5 @@ Go to 'Run>Configuration per file...' and check the The following directory unde
 See image below:
 
 ![image](https://user-images.githubusercontent.com/22883860/127434795-6d3848fb-6b2f-4ddf-ad4b-2450722f2f8d.png)
+
+If you get an module import error for geofabrics module when running a test, try select "Execute in a dedicated console' under the 'Console' section of the 'Run>Configuration per file...' window.
