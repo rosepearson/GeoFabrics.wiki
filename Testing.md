@@ -8,11 +8,11 @@ See [Package Requirements](https://github.com/rosepearson/GeoFabrics/wiki/Requir
 Check the actions tab after you push to check if your tests run successfully.
 
 # Running tests locally
-Several tests (`test_vector_fetch`, and `test_processor_remote_all_westport`) require a LINZ API token. Create an API token using the instructions under the Requirements section then store it in an `.env` file under root.
+Tests (i.e `test_processor_remote_all_westport`) can require a LINZ API token. Create an API token using the instructions under the Requirements section then store it in an `.env` file under root.
 
 `LINZ_API="COPY_YOUR_API_KEY_HERE"`
 
 In the conda environment defined in the root\environment_[windows|linux].yml, run the following in the repository root folder:
 
-1. to run individual tests call `python -m tests.test_processor_local_files.test_processor_local_files` or `python -m tests.test_lidar_fetch.test_lidar_fetch` etc.
+1. to run individual tests call `python -m tests.test_processor_local_files.test_processor_local_files`, etc.
 2. to run all tests call `python -m unittest`
