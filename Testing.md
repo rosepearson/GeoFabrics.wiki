@@ -15,4 +15,4 @@ Tests (i.e `test_processor_remote_all_westport`) can require a LINZ API token. C
 In the conda environment defined in the root\environment_[windows|linux].yml, run the following in the repository root folder:
 
 1. to run individual tests call `python -m tests.test_processor_local_files.test_processor_local_files`, etc.
-2. to run all tests call `python -m unittest`
+2. to run all tests call `python -m pytest` 
