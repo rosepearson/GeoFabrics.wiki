@@ -2,4 +2,6 @@
 See the `environment_windows.yml` or `environment_linux.yml` depending on your operating system under root for a list of package dependencies.
 
 # Required Credentials
-You will need a [LINZ](https://data.linz.govt.nz/) login and API key to pull vector data from the LINZ data service, and to run the tests locally on your machine. Navigate to [LINZ API](https://data.linz.govt.nz/my/api/) to create an API once you have created your login.
+Several of the data servies GeoFabrics can pull data from require an API key before they can be accessed. You will have to create these before they can be used, and specify them in your instruction file for normal use of GeoFabrics, or in an `.env` file for running the GeoFabrics unit tests.
+* Create a [LINZ](https://data.linz.govt.nz/) login and API key to pull vector data from the LINZ data service. Create your API at [LINZ API](https://data.linz.govt.nz/my/api/) once logged in.
+* Create a [LRIS](https://lris.scinfo.org.nz/) login and API key to pull vector data from the LRIS data service. Create your API at [LRIS API](https://lris.scinfo.org.nz/my/api/) once logged in.
