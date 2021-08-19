@@ -7,7 +7,7 @@ The `GeoFabrics` and associated sub-packages include routines and classes for co
 `GeoFabrics` utilises the [geoapis](https://github.com/niwa/geoapis) python package for downloading publicly available geospatial data. This is currently maintained by the same people as `GeoFabrics` and was split out of the `GeoFabrics` repository.
 
 ## Core DEM generation routines
-The core DEM generation processing chain in `GeoFabrics` is contained in the processor module. The code flow is controlled within the run routine of the `GeoFabricsGenerator` class based on the contents of an JSON `instruction` file passed in at construction. This instruction file specifies the data sources to use during the DEM generation as well as other code flow logic.
+The core DEM generation processing chain in `GeoFabrics` is contained in the processor module. The code flow is controlled within the run routine of the `GeoFabricsGenerator` class based on the contents of an JSON `instruction` file passed in at construction. This [instruction file](https://github.com/rosepearson/GeoFabrics/wiki/Instruction-file-contents) specifies the data sources to use during the DEM generation as well as other code flow logic.
 
 # Wiki pages
 * [Package Install Instructions](https://github.com/rosepearson/GeoFabrics/wiki/Package-Install-Instructions)
