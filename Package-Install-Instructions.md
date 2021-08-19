@@ -9,6 +9,6 @@ pip install git+https://github.com/rosepearson/GeoFabrics
 
 # Check out the repository
 Alternatively, you can checkout the repository and run from source. 
-1. Checkout the repository
-2. Set up a virtual environment (i.e. conda) using the `environment_windows.yml` or `environment_linux.yml` in the repository root to run from
+1. Checkout the repository (i.e. `git clone https://github.com/rosepearson/GeoFabrics`)
+2. Set up a virtual environment (i.e. conda) to run from using the `environment_windows.yml` or `environment_linux.yml` files contained the repository root 
 3. Ensure the required credentials are setup. See [Package Requirements](https://github.com/rosepearson/GeoFabrics/wiki/Requirements) for instructions.
