@@ -1,5 +1,5 @@
 # Import using pip install git+
-You can use this package by using pip to install the package and dependencies. The following commands show how to do this in a conda terminal to add it to that environment, where you must either specify `environment_windows.yml` or `environment_linux.yml` depending on your operating system. Each file is located in the root repository folder. Sorry there is no macOS support at this stage.
+You can use this package without downloading the source by using pip to install the package and dependencies. The following commands show how to do this in a conda terminal to add it to that environment, where you must either specify `environment_windows.yml` or `environment_linux.yml` depending on your operating system. Each file is located in the root repository folder. Sorry there is no macOS support at this stage.
 
 ```
 conda env create -f environment_[windows|linux].yml
