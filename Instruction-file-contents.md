@@ -1,7 +1,7 @@
 The `GeoFabricsGenerator` in geofabrics `processor` module accepts the contents of a JSON `instruction` file as a dictionary. The page briefly details the supported instruction file structure before providing links to different example instruction files.
 
 # Basic structure
-The instruction file has the following basic structure, where the `apis` keyword and contents is optional and only specified if data is being pulled from remote locations.
+The instruction file has the following basic structure, where the `output`, `data_paths`, `general` and `apis` keywords are the only top-level keywords expected by the `GeoFabricsGenerator`.
 
 ```
 { "instructions":  {
@@ -24,7 +24,7 @@ The `output` section is mandatory and contains information about the resolution 
 * `grid_params` and the `resolution` are not optional and must be specified. This defined the DEM grid geometry in metres, where the grid is square. 
 
 ## Data Paths
-The `"data_paths"` specify the local location where data is to read from or written to. All paths should be a forward-slash separated file path. All `data_path` keywords are mandatory unless specified otherwise. Accepted `data_paths` keywords are:
+The `data_paths` specify the local location where data is to read from or written to. All paths should be a forward-slash separated file path. All `data_path` keywords are mandatory unless specified otherwise. Accepted `data_paths` keywords are:
 1. `catchment_boundary` - The location to the catchment boundary polygon within which to generate a DEM. 
 2. `temp_raster` - The location to temporarily download a file used in the DEM generation process. Note we hope to remove the need for this in the future.
 3. `result_dem` - The location to save the generated DEM to. 
@@ -34,7 +34,8 @@ The `"data_paths"` specify the local location where data is to read from or writ
 7. `benchmark_dem` - The location of a DEM file if you want your DEM to be compared against it. This is used by the [unit tests](https://github.com/rosepearson/GeoFabrics/wiki/Tests), and can optionally by used for testing during development in `main.py`. [Optional]
 
 ## APIs
-The `"apis"` [Optional] specify the remote location where data is to be read from. Accepted `"apis"` keywords are:
+the `apis` keyword and contents is optional and only specified if data is being pulled from remote locations.
+The `apis` [Optional] specify the remote location where data is to be read from. Accepted `apis` keywords are:
 1. `"open_topography"` - Specify and set to `"True"` if LiDAR data is to be pulled from OpenTopography.
 2. `"linz"` - Specify this if you want vector data to be downloaded from the LINZ Data Service. This requires a `"key": "YOUR_LINZ_API_KEY"` to be specified, and layer/type pairs for the specific vector data you want to download. Accepted vector data are `"land"` and `"bathymetry_contours"`. Examples of such data on the LDS are [land](https://data.linz.govt.nz/layer/51153-nz-coastlines-and-islands-polygons-topo-150k/) and [data](https://data.linz.govt.nz/layer/50448-depth-contour-polyline-hydro-190k-1350k/).
 
