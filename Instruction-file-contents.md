@@ -5,12 +5,14 @@ The instruction file has the following basic structure, where the `"apis"` keywo
 
 ```
 { "instructions":  {
-    "projection": 2193,
-    "grid_params": { "resolution": 10 },
+    "output": {    
+        "crs": { "horizontal": 2193, "vertical": 7839 },
+        "grid_params": { "resolution": 10 },
+    },
     "data_paths": { "result_dem": "path/to/results_dem.nc", "catchment_boundary": "path/to/catchment.zip" },
     "apis": { "open_topography": "True", 
               "linz": { "land": { "layers": [51153], "type": "GEOMETRY" }
-        }
+    }
     "general": {}
     }
 }
