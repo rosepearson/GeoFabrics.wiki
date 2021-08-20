@@ -42,6 +42,8 @@ The `apis` keyword is optional. It's contents specifies the data services where 
    ii. `land` or `bathymetry_contours` [Optional] - These are the accepted vector values. Both are optional, although there is not point specifying your API key if you are not going to specify one of these layers to download. In either case you should then specify a `layer` and optionally the `geometry_name` of that layer. See [geoapis: Basic Usage](https://github.com/niwa/geoapis/wiki/Basic-Usage) for more details on the `geometry_name`. The `layer` is the unique identifier in the URL when you view the dataset on the dataservice. (i.e. `51153` for an example of a [land](https://data.linz.govt.nz/layer/51153-nz-coastlines-and-islands-polygons-topo-150k/) vector on the LINZ LDS, or `50448` for and example of a [bathymetry_contours](https://data.linz.govt.nz/layer/50448-depth-contour-polyline-hydro-190k-1350k/).
 
 ## General
+The `general` section controls the code flow of the `GeoFabricsGenerator`. Defaults exist for all values. The accepted keywords include: 
+`filter_lidar_holes_area`, `verbose`, `set_dem_shoreline`, `bathymetry_contours_z_label`.
 
 # Examples
 Check out unit test `instruction` files for each test for examples using the instruction keywords.
