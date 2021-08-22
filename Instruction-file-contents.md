@@ -48,6 +48,7 @@ The `general` section controls the code flow of the `GeoFabricsGenerator`. Defau
 * `verbose` [Optional] [Default is True] - Bool that specifies if progress updates are given when running.
 * `set_dem_shoreline` [Default is True] - Bool that specifies if the background DEM (is added) is set to zero or not where in the foreshore. 
 * `bathymetry_contours_z_label` [Default is None] - String defining the column label of vector data containing the contour depth information. If not specified it is assumed that the depth information is included in the polyline geometry.
+* `drop_offshore_lidar` [Default is True] - Bool defining if offshore LiDAR is discarded or kept. See to True if their is offshore LiDAR that reflects the ocean surface.
 
 # Examples
 Check out unit test `instruction` files for each test for examples using the instruction keywords.
