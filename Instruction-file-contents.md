@@ -44,13 +44,13 @@ The `apis` keyword is optional. It's contents specifies the data services where 
 
 ## General
 The `general` section controls the code flow of the `GeoFabricsGenerator`. Defaults exist for all values. The accepted keywords include: 
-`filter_lidar_holes_area`, `verbose`, `set_dem_shoreline`, `bathymetry_contours_z_label`.
-* `filter_lidar_holes_area` [Default is None] - If set, this float specifies the area of holes in LiDAR data to ignore. 
-* `verbose` [Optional] [Default is True] - Bool that specifies if progress updates are given when running.
-* `set_dem_shoreline` [Default is True] - Bool that specifies if the background DEM (is added) is set to zero or not where in the foreshore. 
-* `bathymetry_contours_z_label` [Default is None] - String defining the column label of vector data containing the contour depth information. If not specified it is assumed that the depth information is included in the polyline geometry.
-* `drop_offshore_lidar` [Default is True] - Bool defining if offshore LiDAR is discarded or kept. See to True if their is offshore LiDAR that reflects the ocean surface.
-* `keep_only_ground_lidar` [Default is True] - Bool defining if LiDAR points are filtered to retain only those points classified as ground. 
+`filter_lidar_holes_area`, `verbose`, `set_dem_shoreline`, `bathymetry_contours_z_label`, `drop_offshore_lidar`, `keep_only_ground_lidar`.
+* `filter_lidar_holes_area` [Optional - Default is None] - If set, this float specifies the area of holes in LiDAR data or around the edges of the catchment boundary to ignore. 
+* `verbose` [Optional - Default is True] - Bool that specifies if progress updates are given when running.
+* `set_dem_shoreline` [Optional - Default is True] - Bool that specifies if the background DEM (is added) is set to zero or not where in the foreshore. 
+* `bathymetry_contours_z_label` [Optional - Default is None] - String defining the column label of vector data containing the contour depth information. If not specified it is assumed that the depth information is included in the polyline geometry.
+* `drop_offshore_lidar` [Optional - Default is True] - Bool defining if offshore LiDAR is discarded or kept. See to True if their is offshore LiDAR that reflects the ocean surface.
+* `keep_only_ground_lidar` [Optional - Default is True] - Bool defining if LiDAR points are filtered to retain only those points classified as ground. 
 
 # Examples
 Check out unit test `instruction` files for each test for examples using the instruction keywords.
