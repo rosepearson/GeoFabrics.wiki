@@ -25,13 +25,14 @@ The `output` section is mandatory and contains information about the resolution 
 
 ## Data Paths
 The `data_paths` specify the local location where data is to read from or written to. All paths should be a forward-slash separated file path. All `data_path` keywords are mandatory unless specified otherwise. Accepted keywords are:
-1. `catchment_boundary` - The location to the catchment boundary polygon within which to generate a DEM. 
-2. `temp_raster` - The location to temporarily download a file used in the DEM generation process. Note we hope to remove the need for this in the future.
-3. `result_dem` - The location to save the generated DEM to. 
-4. `local_cache` [Only Required if `apis` is specified] - The location to download a copy of remotely sourced data. This is required if the `apis` keyword is specified. 
-5. `land` [Only optional if `land` is specified in `apis] - The location of a local copy of a polygon defining the land (i.e. [NZ Coastline](https://data.linz.govt.nz/layer/51153-nz-coastlines-and-islands-polygons-topo-150k/)). 
-6. `bathymetry_contours` [Optional] - The location of a local copy of a vector file defining the bathymetry contours (i.e. [NZ Depth Contours](https://data.linz.govt.nz/layer/50448-depth-contour-polyline-hydro-190k-1350k/)). 
-7. `benchmark_dem` [Optional unless for a unit test] - The location of a DEM file if you want your DEM to be compared against it. This is used by the [unit tests](https://github.com/rosepearson/GeoFabrics/wiki/Tests), and can optionally by used for testing during development in `main.py`.
+* `catchment_boundary` - The location to the catchment boundary polygon within which to generate a DEM. 
+* `temp_raster` [Optional with default of `temp_tile_dem.tif` in the `local_cache`] - The location to temporarily download a file used in the DEM generation process. Note we hope to remove the need for this in the future.
+* `result_dem` [Optional with default of `generated_dem.nc` in the `local_cache`] - The location to save the generated DEM to. 
+* `dense_dem_extents` [Optional with default of `dense_extents.geojson` in the `local_cache`] - The location to save the generated DEM to. 
+* `local_cache` [Only Required if `apis` is specified, or the `temp_raster`, `result_dem` or `dense_dem_extents` is not specified] - The location to download a copy of remotely sourced data. This is required if the `apis` keyword is specified. 
+* `land` [Only optional if `land` is specified in `apis] - The location of a local copy of a polygon defining the land (i.e. [NZ Coastline](https://data.linz.govt.nz/layer/51153-nz-coastlines-and-islands-polygons-topo-150k/)). 
+* `bathymetry_contours` [Optional] - The location of a local copy of a vector file defining the bathymetry contours (i.e. [NZ Depth Contours](https://data.linz.govt.nz/layer/50448-depth-contour-polyline-hydro-190k-1350k/)). 
+* `benchmark_dem` [Optional unless for a unit test] - The location of a DEM file if you want your DEM to be compared against it. This is used by the [unit tests](https://github.com/rosepearson/GeoFabrics/wiki/Tests), and can optionally by used for testing during development in `main.py`.
 
 ## APIs [Optional]
 the `apis` keyword and contents is optional and only specified if data is being pulled from remote locations.
