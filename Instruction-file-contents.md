@@ -51,6 +51,7 @@ The `general` section controls the code flow of the `GeoFabricsGenerator`. Defau
 * `bathymetry_contours_z_label` [Optional - Default is None] - String defining the column label of vector data containing the contour depth information. If not specified it is assumed that the depth information is included in the polyline geometry.
 * `drop_offshore_lidar` [Optional - Default is True] - Bool defining if offshore LiDAR is discarded or kept. See to True if their is offshore LiDAR that reflects the ocean surface.
 * `keep_only_ground_lidar` [Optional - Default is True] - Bool defining if LiDAR points are filtered to retain only those points classified as ground. 
+* `interpolate_missing_values` [Optional - Default is True] - Bool defining if missing values in the raster (were there is no LiDAR on land, or offshore if no Bathymetry has been supplied) should be populated using nearest neighbour interpolation.
 
 # Examples
 Check out unit test `instruction` files for each test for examples using the instruction keywords.
