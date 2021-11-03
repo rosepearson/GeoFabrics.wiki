@@ -25,8 +25,8 @@ The `output` section contains information about the resolution and CRS of the DE
 
 ## Processing [Required]
 The `processing` section contains information used by `Dask` to allocate CPU cores and to chunk up the DEM into separate processing tasks.  
-* `chunk_size` - This is the number of DEM pixels to have in each chunk of the DEM that is processed separately. This will equate to a square area with sides of the resolution x the chunk_size. Reduce the chunk size if you are getting memory errors in the log file. A good initial value is 1 to 1.5x a single LiDAR tile (i.e. a 1km x 1km Lidar tile with a resolution of 10m will equate to a `chunk_size` of 100).
-* `number_of_cores` - The numbe of separate CPU cores or processes to run at the same time. This should not exceed the number of cores on your hardware. It can be good to leave 1-2 cores unused by `geofabrics` for other background tasks. 
+* `chunk_size` - This is the number of DEM pixels to have in each chunk of the DEM that is processed separately. This will equate to a square area with sides of `resolution` x `chunk_size`. Reduce the chunk size if you are getting memory errors in the log file. A good initial value is 1 to 1.5x a single LiDAR tile (i.e. a 1km x 1km Lidar tile with a resolution of 10m will equate to a `chunk_size` of 100).
+* `number_of_cores` - The numbe of separate CPU cores or processes to run at the same time. This should not exceed the number of cores on your device. If running on your own device (i.e. not NeSI), it can be good to leave 1-2 cores unused by `geofabrics` for other background tasks. 
 
 ## Data Paths [Required]
 The `data_paths` specify the local location where data is to read from or written to. All paths should be a forward-slash separated file path. All `data_path` keywords are mandatory unless specified otherwise. Accepted keywords are:
