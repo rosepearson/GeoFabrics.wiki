@@ -25,3 +25,5 @@ In the conda environment defined in the root\environment_[windows|linux].yml, ru
 
 1. to run individual tests call `python -m tests.test_processor_local_files.test_processor_local_files`, etc.
 2. to run all tests call `python -m pytest` 
+
+Test logs are written out to `test.log` in each test folder. 
