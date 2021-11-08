@@ -19,7 +19,7 @@ There is also a `OffshoreDemGenerator` class for updating a Dense DEM generated 
 * Inclusion of bathymetry contour information for offshore interpolation
 
 # API Docs
-Sphinx combined with GitHub Pages is used to create a 'Read The Docs' style website from the embedded docstrings in the source code. The documentation can be accessed at [https://rosepearson.github.io/GeoFabrics/](https://rosepearson.github.io/GeoFabrics/)
+Sphinx combined with GitHub Pages is used to create web-hosted documentation from the embedded docstrings in the source code at [https://rosepearson.github.io/GeoFabrics/](https://rosepearson.github.io/GeoFabrics/)
 
 # Wiki pages
 Documentation specific to general usage, installation, testing and contribution of GeoFabrics can be found in the Wiki pages. 
