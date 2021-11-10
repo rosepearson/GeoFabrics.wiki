@@ -18,6 +18,11 @@ There is also a `OffshoreDemGenerator` class for updating a Dense DEM generated 
 * Inclusion of all or only ground classified LiDAR data
 * Inclusion of bathymetry contour information for offshore interpolation
 
+## Entry point scripts
+Two scripts `main.py` and `benchmarking.py` are provided in the `src` folder to facilitate:
+* `main.py` - running either of the DEM generation routines over a data-set given an instruction file
+* `benchmarking.py` - running the `DemGenerator` class over a data-set (best to make it over a small subset of the catchment) for a range of `chunk_sizes` and `numbers_of_cores` at a given `resolution, so that the best combination can be selected for the full-sized catchment.
+
 # API Docs
 Sphinx combined with GitHub Pages is used to create web-hosted documentation from the embedded docstrings in the source code at [https://rosepearson.github.io/GeoFabrics/](https://rosepearson.github.io/GeoFabrics/)
 
