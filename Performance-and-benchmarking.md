@@ -9,3 +9,4 @@ As mentioned in the [introduction](https://github.com/rosepearson/GeoFabrics/wik
 
 At the end of it's execution, `benchmarking.py` will produce a plot showing the `execution time` of each run against the `chunk size` for a given number of cores.
 
+[[/images/benchmarking.plot|An example of a benchmarking plot run on a four core machine]]
