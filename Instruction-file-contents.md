@@ -55,6 +55,13 @@ The `general` section controls the code flow of the `GeoFabricsGenerator`. Defau
 * `keep_only_ground_lidar` [Optional - Default is True] - Bool defining if LiDAR points are filtered to retain only those points classified as ground. 
 * `interpolate_missing_values` [Optional - Default is True] - Bool defining if missing values in the raster (were there is no LiDAR on land, or offshore if no Bathymetry has been supplied) should be populated using nearest neighbour interpolation.
 
+## Benchmarking [only used by `benchmarking.py`]
+The `benchmarking` section is required if running `benchmarking.py`. It defines the `numbers_of_cores` and `chunk_sizes` to iterate over when producing a plot of execution times for various processing settings.
+* `numbers_of_cores` [Required] - A list of integers that a cycled through for each `number_of_cores` and defines the chunk size applied. This number should not exceed the number of cores on the machine or allocated in a distributed system.
+* `chunk_sizes` [Required] - A list of integers that a cycled through for each `number_of_cores` and defines the chunk size applied.
+* `title` [Required] - String that defines the title of the plot of execution time against processing settings.
+* `delete_dems` [Required] - Bool if `True` the DEMs generated in each run are deleted.
+
 # Examples
 Check out unit test `instruction` files for each test for examples using the instruction keywords.
 
