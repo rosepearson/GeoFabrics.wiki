@@ -23,10 +23,11 @@ Two scripts `main.py` and `benchmarking.py` are provided in the `src` folder to 
 * `main.py` - running either of the DEM generation routines over a data-set given an instruction file to produce a DEM.
 * `benchmarking.py` - running the `DemGenerator` class over a data-set (best to make it over a small subset of the catchment) for a range of `chunk_sizes` and `numbers_of_cores` at a given `resolution, so that the best combination can be selected for the full-sized catchment.
 
-# API Docs
+# Documentation
+## API Docs
 Sphinx combined with GitHub Pages is used to create web-hosted documentation from the embedded docstrings in the source code at [https://rosepearson.github.io/GeoFabrics/](https://rosepearson.github.io/GeoFabrics/)
 
-# Wiki pages
+## Wiki pages
 Documentation specific to general usage, installation, testing and contribution of GeoFabrics can be found in the Wiki pages. 
 * [Package Install Instructions](https://github.com/rosepearson/GeoFabrics/wiki/Package-Install-Instructions)
   * [Package Requirements](https://github.com/rosepearson/GeoFabrics/wiki/Requirements)
