@@ -48,7 +48,7 @@ The `apis` keyword is optional. It's contents specifies the data services where 
 
 ## General
 The `general` section controls the code flow of the `GeoFabricsGenerator`. Defaults exist for all values. The accepted keywords include: 
-`filter_lidar_holes_area`, `verbose`, `set_dem_shoreline`, `bathymetry_contours_z_label`, `drop_offshore_lidar`, `keep_only_ground_lidar`.
+`verbose`, `set_dem_shoreline`, `bathymetry_contours_z_label`, `drop_offshore_lidar`, `keep_only_ground_lidar`.
 * `set_dem_shoreline` [Optional - Default is True] - Bool that specifies if the background DEM (is added) is set to zero or not where in the foreshore. 
 * `bathymetry_contours_z_label` [Optional - Default is None] - String defining the column label of vector data containing the contour depth information. If not specified it is assumed that the depth information is included in the polyline geometry.
 * `drop_offshore_lidar` [Optional - Default is True] - Bool defining if offshore LiDAR is discarded or kept. See to True if their is offshore LiDAR that reflects the ocean surface.
