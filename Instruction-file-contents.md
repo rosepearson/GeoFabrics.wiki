@@ -34,6 +34,7 @@ The `data_paths` specify the local location where data is to read from or writte
 * `catchment_boundary` - The location to the catchment boundary polygon within which to generate a DEM. 
 * `result_dem` [Optional with default of `generated_dem.nc` in the `local_cache`] - The location to save the generated DEM to. 
 * `dense_dem_extents` [Optional with default of `dense_extents.geojson` in the `local_cache`] - The location to save the extents of the dense data making up the generated DEM. 
+* `lidar` [Optional and only used is 'open topography' is not specified as an API] - The location of a local copy of one or more LiDAR tiles.
 * `land` [Only optional if `land` is specified in `apis`] - The location of a local copy of a polygon defining the land (i.e. [NZ Coastline](https://data.linz.govt.nz/layer/51153-nz-coastlines-and-islands-polygons-topo-150k/)). 
 * `bathymetry_contours` [Optional] - The location of any local vector data defining the bathymetry contours (i.e. [NZ Depth Contours](https://data.linz.govt.nz/layer/50448-depth-contour-polyline-hydro-190k-1350k/)). 
 * `benchmark_dem` [Optional unless for a unit test] - The location of a DEM file if you want your DEM to be compared against it. This is used by the [unit tests](https://github.com/rosepearson/GeoFabrics/wiki/Tests), and can optionally by used for testing during development in `main.py`.
