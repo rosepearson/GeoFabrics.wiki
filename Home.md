@@ -8,6 +8,11 @@ Support has been added for distributed computing environments using Dask, so tha
 ## Fetching geospatial data from web APIs
 `GeoFabrics` utilises the [geoapis](https://github.com/niwa/geoapis) python package for downloading publicly available geospatial data. This is currently maintained by the same people as `GeoFabrics` and was split out of the `GeoFabrics` repository.
 
+# Package structure
+The following diagram shows the package module and class structures. Inheritance is marked through colour connections, and classes included in other classes in indicated with arrows. 
+
+![image](https://user-images.githubusercontent.com/22883860/159207534-e0688670-3c6a-464d-8849-d6c08c6f50db.png)
+
 # Core DEM generation routines
 The core DEM generation processing chain in `GeoFabrics` is contained in the processor module. The code flow is controlled within the run routine of the `DemGenerator` class based on the contents of an JSON `instruction` file passed in at construction. This [instruction file](https://github.com/rosepearson/GeoFabrics/wiki/Instruction-file-contents) specifies the data sources to use during the DEM generation as well as other code flow logic. `Dask` is used to allow parallel processing across many CPU cores with more details under [performance and bench-marking](https://github.com/rosepearson/GeoFabrics/wiki/Performance-and-benchmarking)
 
