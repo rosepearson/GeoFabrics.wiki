@@ -1,7 +1,28 @@
-GeoFabrics supports the estimation of river bathymetry from channel slope and width estimates generated from LiDAR derived DEMs, and River Environment Classification (REC) derived reach level flow and friction estimates. 
+GeoFabrics supports the estimation of river bathymetry from channel slope and width estimates generated from LiDAR derived DEMs, and River Environment Classification (REC) derived reach level flow and friction estimates. We have done some basic validation (see bottom of the page), but will create a separate validation page when a more detailed validation has be performed and hopefully published.
 
 # Depth estimation equations
-Two equations are supported.
+Two equations based on different hydrologic assumptions as used to calculate depth given river width, slope, flow and in one case bed friction. 
+
+## Uniform flow theory
+This is based on the approach published in [Estimating River Channel Bathymetry in Large Scale Flood Inundation Models](https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2020WR028301) (or on [sharepoint](https://niwa.sharepoint.com/sites/FloodResilienceAotearoa/NationalFloodMapping/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FFloodResilienceAotearoa%2FNationalFloodMapping%2FShared%20Documents%2FReference%20Papers%2FRiver%20Bathymetry%2FNeal%20et%20al%20WRR%202021%20channel%20bathymetry%2Epdf&parent=%2Fsites%2FFloodResilienceAotearoa%2FNationalFloodMapping%2FShared%20Documents%2FReference%20Papers%2FRiver%20Bathymetry) for those with access) by Neal et al.
+
+![image](https://user-images.githubusercontent.com/22883860/159389402-6f947c8c-fb5c-4994-8552-fd87c5759ccc.png)
+
+This approach assumes:
+* Uniform flow
+* Bed friction and slope are equal
+* Hydraulic radius = depth
+* River flow dominates (i.e. no tidal)
+
+## Hydraulic geometry
+This is based on the critique published in [Comment on ‘‘Flow resistance equations withoutexplicit estimation of the resistance coefficient forcoarse-grained rivers’’ by Rau ́lLo ́pez, JavierBarraga ́n, and M. A ́ngels Colomer](https://www.researchgate.net/publication/245099684_Comment_on_Flow_resistance_equations_without_explicit_estimation_of_the_resistance_coefficient_for_coarse-grained_rivers_by_Raul_Lopez_Javier_Barragan_and_M_Angels_Colomer) (or on [sharepoint](https://niwa.sharepoint.com/sites/FloodResilienceAotearoa/NationalFloodMapping/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FFloodResilienceAotearoa%2FNationalFloodMapping%2FShared%20Documents%2FReference%20Papers%2FRiver%20Bathymetry%2FRupp%5F2007%5FComment%5Fon%5Fflow%5Fresistance%5Fequations%5Fwithout%5Fexplicit%5Festimation%5Fof%5Fthe%5Fresistance%5Fcoefficient%2Epdf&parent=%2Fsites%2FFloodResilienceAotearoa%2FNationalFloodMapping%2FShared%20Documents%2FReference%20Papers%2FRiver%20Bathymetry) for those with access) by Rupp and Smart.
+
+![image](https://user-images.githubusercontent.com/22883860/159390203-ea4df08d-a001-456a-90d1-5fb145ae85a9.png)
+
+
+This approach assumes:
+* The dominant processes are alluvial (i.e. not tidal or confined within flood defences)
+* The published coefficients match the river (i.e. are applicable across all NZ rivers).
 
 # Flow and friction estimation
 * _Flow_ is estimated from the statistically based [flood statistics web-map](https://niwa.maps.arcgis.com/home/item.html?id=ae4316ef6bc842c4aed6a76b10b0c39e). A 1 in 2.33 year flood is used as that causing channel forming flow. This is estimated from the provided flood returns using a Gumbel GFD. 
