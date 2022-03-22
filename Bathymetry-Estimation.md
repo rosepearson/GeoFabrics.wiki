@@ -31,3 +31,6 @@ In both cases, the values at each reach are mapped from REC version 1 (which is 
 
 # River width and slope estimation
 The river width and slope are estimated from 1 metre vegetation and ground LiDAR derived DEM along the river channel defined by REC 2. There are three main steps 1. Select the channel to estimate from REC, 2. Align the REC channel to the actual river, 3. Estimate the width and slope along the channel. This is represented by the pipeline shown below. 
+
+![image](https://user-images.githubusercontent.com/22883860/159395950-3d6a7f78-90b3-4a3c-82b3-1e34e38a4e64.png)
+
