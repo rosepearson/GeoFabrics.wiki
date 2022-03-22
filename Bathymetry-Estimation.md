@@ -30,3 +30,4 @@ This approach assumes:
 In both cases, the values at each reach are mapped from REC version 1 (which is used by the flood statistics web-map, and has the reach type classification) to REC version 2.
 
 # River width and slope estimation
+The river width and slope are estimated from 1 metre vegetation and ground LiDAR derived DEM along the river channel defined by REC 2. There are three main steps 1. Select the channel to estimate from REC, 2. Align the REC channel to the actual river, 3. Estimate the width and slope along the channel. This is represented by the pipeline shown below. 
