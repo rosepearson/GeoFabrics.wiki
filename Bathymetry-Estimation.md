@@ -17,7 +17,7 @@ This approach assumes:
 ## Hydraulic geometry
 This is based on the critique published in [Comment on ‘‘Flow resistance equations withoutexplicit estimation of the resistance coefficient forcoarse-grained rivers’’ by Rau ́lLo ́pez, JavierBarraga ́n, and M. A ́ngels Colomer](https://www.researchgate.net/publication/245099684_Comment_on_Flow_resistance_equations_without_explicit_estimation_of_the_resistance_coefficient_for_coarse-grained_rivers_by_Raul_Lopez_Javier_Barragan_and_M_Angels_Colomer) (or on [sharepoint](https://niwa.sharepoint.com/sites/FloodResilienceAotearoa/NationalFloodMapping/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FFloodResilienceAotearoa%2FNationalFloodMapping%2FShared%20Documents%2FReference%20Papers%2FRiver%20Bathymetry%2FRupp%5F2007%5FComment%5Fon%5Fflow%5Fresistance%5Fequations%5Fwithout%5Fexplicit%5Festimation%5Fof%5Fthe%5Fresistance%5Fcoefficient%2Epdf&parent=%2Fsites%2FFloodResilienceAotearoa%2FNationalFloodMapping%2FShared%20Documents%2FReference%20Papers%2FRiver%20Bathymetry) for those with access) by Rupp and Smart.
 
-![image](https://user-images.githubusercontent.com/22883860/159390258-0983b1c1-d58d-4f0d-a7d3-44a5d9ae2157.png)
+![image](https://user-images.githubusercontent.com/22883860/159390340-61ab7af3-6c28-425f-87cf-0934c7866d1a.png)
 
 
 This approach assumes:
