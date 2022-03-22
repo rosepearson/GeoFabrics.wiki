@@ -42,3 +42,9 @@ This is done in three main steps:
 
 ## The width estimation algorithm
 In both the alignment (step 2) and width (step 3) steps the channel width is estimated from cross sections using a threshold detection algorithm.
+
+## Fixed threshold detection
+In the initial width estimates as part of the alignment step are achieved with a fixed threshold detection algorithm. The sampled elevations along each cross section are traversed around the channel centre to detect adjacent samples that are either below the threshold or NaN (as NaN can indicate water with no returns). The longest of these adjacent sections is then taken as the channel width and location for that cross section. This is done from the ground cross section elevations. The vegetation elevations are only used to ensure the NaN values are not just under a tree.
+
+In the case of the channel alignment estimation a fixed threshold detection algorithm is used 
+A fixed threshold detection algorithm is used 
