@@ -56,6 +56,13 @@ The `general` section controls the code flow of the `GeoFabricsGenerator`. Defau
 * `lidar_classifications_to_keep` [Optional - Default is [2]] - list defining if LiDAR points are filtered to retain only those points with the specified classification values. The standard LAS/LAZ classification values can be found at [LAS 1.4 specifications](https://www.asprs.org/wp-content/uploads/2010/12/LAS_1_4_r13.pdf). The subset of classifications used can also be found in the survey summary for Open topography datasets (i.e. [Wellington_2013](https://cloud.sdsc.edu/v1/AUTH_opentopography/www/metadata/WellingtonLidarSurveySummary.pdf), or [NZ20_Westport](https://object.cloud.sdsc.edu/v1/AUTH_opentopography/www/metadata/NZ20_Westport_metadata.pdf)).
 * `interpolation_method` [Optional - Default is None] - str defining what interpolation method, if any, to apply to any missing values in the raster (were there is no LiDAR on land, or offshore if no Bathymetry has been supplied). The options are `None` for no interpolation, or `linear`, `nearest` or `cubic`. 
 
+## Channel bathymetry [required by `RiverBathymetryGenerator`]
+The `channel_bathymetry` section is required if generating river bathymetry estimates. It's presence will trigger `main.py` to create and run an instance of the RiverBathymetryGenerator class. These values define the river channel of interest and some of its geometric properties.
+* `numbers_of_cores` [Required] - A list of integers that a cycled through for each `number_of_cores` and defines the chunk size applied. This number should not exceed the number of cores on the machine or allocated in a distributed system.
+* `chunk_sizes` [Required] - A list of integers that a cycled through for each `number_of_cores` and defines the chunk size applied.
+* `title` [Required] - String that defines the title of the plot of execution time against processing settings.
+* `delete_dems` [Required] - Bool if `True` the DEMs generated in each run are deleted.
+
 ## Benchmarking [only used by `benchmarking.py`]
 The `benchmarking` section is required if running `benchmarking.py`. It defines the `numbers_of_cores` and `chunk_sizes` to iterate over when producing a plot of execution times for various processing settings.
 * `numbers_of_cores` [Required] - A list of integers that a cycled through for each `number_of_cores` and defines the chunk size applied. This number should not exceed the number of cores on the machine or allocated in a distributed system.
