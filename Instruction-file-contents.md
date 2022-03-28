@@ -58,17 +58,31 @@ The `general` section controls the code flow of the `GeoFabricsGenerator`. Defau
 
 ## Channel bathymetry [required by `RiverBathymetryGenerator`]
 The `channel_bathymetry` section is required if generating river bathymetry estimates. It's presence will trigger `main.py` to create and run an instance of the RiverBathymetryGenerator class. These values define the river channel of interest and some of its geometric properties.
-* `numbers_of_cores` [Required] - A list of integers that a cycled through for each `number_of_cores` and defines the chunk size applied. This number should not exceed the number of cores on the machine or allocated in a distributed system.
-* `chunk_sizes` [Required] - A list of integers that a cycled through for each `number_of_cores` and defines the chunk size applied.
-* `title` [Required] - String that defines the title of the plot of execution time against processing settings.
-* `delete_dems` [Required] - Bool if `True` the DEMs generated in each run are deleted.
+* `channel_rec_id` [Required `int`] - The REC `nzsegment` reach ID of the river channel's most downstream reach segment.
+* `channel_area_threshold` [Required `float`] - Used to determine how far upstream to trace the channel. Defines the minimum reach `CUM_AREA` to include.
+
+* `rec_file` [Required `str`] - The path to the REC file defining river reaches to use.
+* `flow_file` [Required `str`] - The path to the flow file defining flow and friction along the REC defined reaches.
+
+* `bank_threshold` [Required `float`] - The minimum bank height to try detect. This shold be larger than the LiDAR survey vertical precision. 
+* `max_bank_height` [Required `float`] - The maximum height to detect banks up to before considering them cliffs. 
+
+* `veg_lidar_classifications_to_keep` [Required `list`] - A list of integers defining the ground and vegetation classifications. i.e. [2, 3, 4, 5, 9]
+
+* `max_channel_width` [Required `float`] - The maximum expected width of the channel in metres.
+* `min_channel_width` [Required `float`] - The minimum expected width of the channel in metres.
+* `rec_alignment_tolerance` [Required `float`] - The maximum miss-alignment between the REC defined channel and the actual channel.
+
+* `cross_section_spacing` [Required `float`] - The along channel spacing to estimate river bathymetry at.
+
+* `width_centre_smoothing` [Required `float`] - The amount to smooth the estimated aligned channel by. 
 
 ## Benchmarking [only used by `benchmarking.py`]
 The `benchmarking` section is required if running `benchmarking.py`. It defines the `numbers_of_cores` and `chunk_sizes` to iterate over when producing a plot of execution times for various processing settings.
-* `numbers_of_cores` [Required] - A list of integers that a cycled through for each `number_of_cores` and defines the chunk size applied. This number should not exceed the number of cores on the machine or allocated in a distributed system.
-* `chunk_sizes` [Required] - A list of integers that a cycled through for each `number_of_cores` and defines the chunk size applied.
-* `title` [Required] - String that defines the title of the plot of execution time against processing settings.
-* `delete_dems` [Required] - Bool if `True` the DEMs generated in each run are deleted.
+* `numbers_of_cores` [Required `list`] - A list of integers that a cycled through for each `number_of_cores` and defines the chunk size applied. This number should not exceed the number of cores on the machine or allocated in a distributed system.
+* `chunk_sizes` [Required `list`] - A list of integers that a cycled through for each `number_of_cores` and defines the chunk size applied.
+* `title` [Required `str`] - Defines the title of the plot of execution time against processing settings.
+* `delete_dems` [Required `bool`] - Īf `True` the DEMs generated in each run are deleted.
 
 # Examples
 Check out unit test `instruction` files for each test for examples using the instruction keywords.
