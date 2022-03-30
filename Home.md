@@ -11,7 +11,7 @@ Support has been added for distributed computing environments using Dask, so tha
 # Package structure
 The following diagram shows the package module and class structures. Inheritance is marked through colour connections, and classes included in other classes in indicated with arrows. The `processor` module contains pipelines that generate DEMs or other outputs based on the contents of instruction files. The `geometry`, `dem` and `bathymetry_estimation` modules contain classes to help with these generation pipelines.
 
-![image](https://user-images.githubusercontent.com/22883860/160511176-60190065-3302-4567-a2c1-50a131440755.png)
+![image](https://user-images.githubusercontent.com/22883860/160933539-c7c2b591-af44-4dbc-a504-b54cc2ae2aa7.png)
 
 ## DEM generation routines - `processor` module
 The core DEM generation processing chain in `GeoFabrics` is contained in the processor module. The code flow is controlled within the `run` routines of the various pipeline classes (inherited from the same abstract `BaseProcessor` class) based on the contents of an JSON `instruction` file passed in at construction.
