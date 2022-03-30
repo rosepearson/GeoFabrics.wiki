@@ -14,7 +14,7 @@ The following diagram shows the package module and class structures. Inheritance
 ![image](https://user-images.githubusercontent.com/22883860/160511176-60190065-3302-4567-a2c1-50a131440755.png)
 
 ## DEM generation routines - `processor` module
-The core DEM generation processing chain in `GeoFabrics` is contained in the processor module. The code flow is controlled within the `run` routines of various pipeline classes (inherited from the abstract base class) based on the contents of an JSON `instruction` file passed in at construction.
+The core DEM generation processing chain in `GeoFabrics` is contained in the processor module. The code flow is controlled within the `run` routines of the various pipeline classes (inherited from the same abstract `BaseProcessor` class) based on the contents of an JSON `instruction` file passed in at construction.
 * The `DemGenerator` class - Construct a hydrologically conditioned DEM from LiDAR and bathymetry information (also saves out a DEM of just the LiDAR region). 
 * The `OffshoreDemGenerator` class - Add bathymetry data to an already created hydrologically conditioned DEM from just LiDAR.  
 * The `RiverBathymetryGenerator` class - Estimate river bathymetry depths from river flows, slopes, frictions and widths along a main channel, where the channel width and slope are estimated from DEM generated from LiDAR. More details at [River Bathymetry estimation](https://github.com/rosepearson/GeoFabrics/wiki/Bathymetry-Estimation).
