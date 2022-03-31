@@ -29,14 +29,16 @@ The `processing` section contains information used by `Dask` to allocate CPU cor
 * `number_of_cores` [Default is 1] - The numbe of separate CPU cores or processes to run at the same time. This should not exceed the number of cores on your device. If running on your own device (i.e. not NeSI), it can be good to leave 1-2 cores unused by `geofabrics` for other background tasks.
 
 ## Data Paths [Required]
-The `data_paths` specify the local location where data is to read from or written to. All paths should be a forward-slash separated file path. All `data_path` keywords are mandatory unless specified otherwise. Accepted keywords are:
-* `local_cache` [Required] - The location to download a copy of remotely sourced data, and of the generated 'geofabrics.log' file. This is required if the `apis` keyword is specified. If `result_dem` or `dense_dem_extents` are note specified. They will be written here with default names.
-* `catchment_boundary` - The location to the catchment boundary polygon within which to generate a DEM. 
-* `result_dem` [Optional with default of `generated_dem.nc` in the `local_cache`] - The location to save the generated DEM to. 
-* `dense_dem_extents` [Optional with default of `dense_extents.geojson` in the `local_cache`] - The location to save the extents of the dense data making up the generated DEM. 
-* `lidar` [Optional and only used is 'open topography' is not specified as an API] - The location of a local copy of one or more LiDAR tiles.
-* `land` [Only optional if `land` is specified in `apis`] - The location of a local copy of a polygon defining the land (i.e. [NZ Coastline](https://data.linz.govt.nz/layer/51153-nz-coastlines-and-islands-polygons-topo-150k/)). 
-* `bathymetry_contours` [Optional] - The location of any local vector data defining the bathymetry contours (i.e. [NZ Depth Contours](https://data.linz.govt.nz/layer/50448-depth-contour-polyline-hydro-190k-1350k/)). 
+The `data_paths` specify the local location where data is to read from or written to. All paths should be a forward-slash separated file path. All `data_path` aside from the `local_cache` should be relative to the `local_cache` or absolute paths. Accepted keywords are:
+* `local_cache` [Required `str`] - The location to download a copy of remotely sourced data, and of the generated 'geofabrics.log' file. This is required if the `apis` keyword is specified. If `result_dem` or `dense_dem_extents` are note specified. They will be written here with default names.
+* `catchment_boundary` [Required `str`] - The location to the catchment boundary polygon within which to generate a DEM. 
+* `result_dem` [Optional with default of `generated_dem.nc` in the `local_cache`. `str`] - The location to save the generated DEM to. 
+* `dense_dem_extents` [Optional with default of `dense_extents.geojson` in the `local_cache`. `str`] - The location to save the extents of the dense data making up the generated DEM. 
+* `lidar` [Optional and only used if 'open topography' is not specified as an API. `list`] - The location of a local copy of one or more LiDAR tiles.
+* `land` [Only optional if `land` is specified in `apis`. `str`] - The location of a local copy of a polygon defining the land (i.e. [NZ Coastline](https://data.linz.govt.nz/layer/51153-nz-coastlines-and-islands-polygons-topo-150k/)). 
+* `bathymetry_contours` [Optional `list`] - The location of any local vector data defining the bathymetry contours (i.e. [NZ Depth Contours](https://data.linz.govt.nz/layer/50448-depth-contour-polyline-hydro-190k-1350k/)). 
+* `river_bathymetry` [Optional, but required if `river_polygons` is specified `list`] - The location of any local vector data defining the river bathymetry point measurements. 
+* `river_polygons` [Optional, but required if `river_bathymetry` is specified `list`] - The location of any local vector data defining the extents of the associated `river_bathymetry` point measurements. 
 * `benchmark_dem` [Optional unless for a unit test] - The location of a DEM file if you want your DEM to be compared against it. This is used by the [unit tests](https://github.com/rosepearson/GeoFabrics/wiki/Tests), and can optionally by used for testing during development in `main.py`.
 
 ## APIs [Optional]
