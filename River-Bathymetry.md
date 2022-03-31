@@ -12,7 +12,7 @@ Two equations based on different hydrologic assumptions as used to calculate dep
 ### Uniform flow theory
 This is based on the approach published in [Estimating River Channel Bathymetry in Large Scale Flood Inundation Models](https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2020WR028301) (or on [sharepoint](https://niwa.sharepoint.com/sites/FloodResilienceAotearoa/NationalFloodMapping/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FFloodResilienceAotearoa%2FNationalFloodMapping%2FShared%20Documents%2FReference%20Papers%2FRiver%20Bathymetry%2FNeal%20et%20al%20WRR%202021%20channel%20bathymetry%2Epdf&parent=%2Fsites%2FFloodResilienceAotearoa%2FNationalFloodMapping%2FShared%20Documents%2FReference%20Papers%2FRiver%20Bathymetry) for those with access) by Neal et al.
 
-![image](https://user-images.githubusercontent.com/22883860/161163627-8f029b59-2185-48c0-bb77-ec5dafb7ffd0.png)
+![image](https://user-images.githubusercontent.com/22883860/161163756-f0145240-6032-4cf9-afc4-064cc659265a.png)
 
 This approach assumes:
 * Uniform flow
