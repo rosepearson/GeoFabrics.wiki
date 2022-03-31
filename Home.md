@@ -5,6 +5,9 @@ The `GeoFabrics` and associated sub-packages include routines and classes for co
 
 Support has been added for distributed computing environments using Dask, so that DEM generation can be spread across many processors.
 
+![DEM_generation_workflow](https://user-images.githubusercontent.com/22883860/161160505-e4f35d17-a517-4416-9451-86610868dbce.png)
+
+
 ## Fetching geospatial data from web APIs
 `GeoFabrics` utilises the [geoapis](https://github.com/niwa/geoapis) python package for downloading publicly available geospatial data. This is currently maintained by the same people as `GeoFabrics` and was split out of the `GeoFabrics` repository.
 
