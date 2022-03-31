@@ -44,6 +44,9 @@ Sphinx combined with GitHub Pages is used to create web-hosted documentation fro
 Documentation specific to general usage, installation, testing and contribution of GeoFabrics can be found in the Wiki pages. 
 * [Package Install Instructions](https://github.com/rosepearson/GeoFabrics/wiki/Package-Install-Instructions)
   * [Package Requirements](https://github.com/rosepearson/GeoFabrics/wiki/Requirements)
-* [Testing](https://github.com/rosepearson/GeoFabrics/wiki/Testing)
 * [Basic Usage instructions](https://github.com/rosepearson/GeoFabrics/wiki/Basic-Usage-instructions)
   * [Instruction file contents](https://github.com/rosepearson/GeoFabrics/wiki)
+* [River Bathymetry Estimation](https://github.com/rosepearson/GeoFabrics/wiki/River-Bathymetry)
+  * [Bathymetry Estimation Validation](https://github.com/rosepearson/GeoFabrics/wiki/Bathymetry-Estimation-Validation)
+* [Testing](https://github.com/rosepearson/GeoFabrics/wiki/Testing)
+* [Performance and Benchmarking](https://github.com/rosepearson/GeoFabrics/wiki/Performance-and-benchmarking)
