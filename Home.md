@@ -11,6 +11,23 @@ Support has been added for distributed computing environments using Dask, so tha
 ## Fetching geospatial data from web APIs
 `GeoFabrics` utilises the [geoapis](https://github.com/niwa/geoapis) python package for downloading publicly available geospatial data. This is currently maintained by the same people as `GeoFabrics` and was split out of the `GeoFabrics` repository.
 
+# Documentation
+## API Docs
+Sphinx combined with GitHub Pages is used to create web-hosted documentation from the embedded docstrings in the source code at [https://rosepearson.github.io/GeoFabrics/](https://rosepearson.github.io/GeoFabrics/)
+
+## Wiki pages
+Documentation specific to general usage, installation, testing and contribution of GeoFabrics can be found in the Wiki pages. 
+* [Package Install Instructions](https://github.com/rosepearson/GeoFabrics/wiki/Package-Install-Instructions)
+  * [Package Requirements](https://github.com/rosepearson/GeoFabrics/wiki/Requirements)
+* [Basic Usage instructions](https://github.com/rosepearson/GeoFabrics/wiki/Basic-Usage-instructions)
+  * [Instruction file contents](https://github.com/rosepearson/GeoFabrics/wiki)
+  * [Spyder IDE Setup)[https://github.com/rosepearson/GeoFabrics/wiki/Spyder-IDE-Setup)
+* [River Bathymetry Estimation](https://github.com/rosepearson/GeoFabrics/wiki/River-Bathymetry)
+  * [Bathymetry Estimation Validation](https://github.com/rosepearson/GeoFabrics/wiki/Bathymetry-Estimation-Validation)
+* [Testing](https://github.com/rosepearson/GeoFabrics/wiki/Testing)
+* [Performance and Benchmarking](https://github.com/rosepearson/GeoFabrics/wiki/Performance-and-benchmarking)
+
+
 # Package structure
 The following diagram shows the package module and class structures. Inheritance is marked through colour connections, and classes included in other classes in indicated with arrows. The `processor` module contains pipelines that generate DEMs or other outputs based on the contents of instruction files. The `geometry`, `dem` and `bathymetry_estimation` modules contain classes to help with these generation pipelines.
 
@@ -35,19 +52,3 @@ In all cases the [instruction file](https://github.com/rosepearson/GeoFabrics/wi
 Two scripts `main.py` and `benchmarking.py` are provided in the `src` folder to facilitate using the geofabrics package as a stand alone tool.
 * `main.py` - running either of the DEM generation routines over a data-set given an instruction file to produce a DEM.
 * `benchmarking.py` - running the `DemGenerator` class over a data-set (best to make it over a small subset of the catchment) for a range of `chunk_sizes` and `numbers_of_cores` at a given `resolution, so that the best combination can be selected for the full-sized catchment.
-
-# Documentation
-## API Docs
-Sphinx combined with GitHub Pages is used to create web-hosted documentation from the embedded docstrings in the source code at [https://rosepearson.github.io/GeoFabrics/](https://rosepearson.github.io/GeoFabrics/)
-
-## Wiki pages
-Documentation specific to general usage, installation, testing and contribution of GeoFabrics can be found in the Wiki pages. 
-* [Package Install Instructions](https://github.com/rosepearson/GeoFabrics/wiki/Package-Install-Instructions)
-  * [Package Requirements](https://github.com/rosepearson/GeoFabrics/wiki/Requirements)
-* [Basic Usage instructions](https://github.com/rosepearson/GeoFabrics/wiki/Basic-Usage-instructions)
-  * [Instruction file contents](https://github.com/rosepearson/GeoFabrics/wiki)
-  * [Spyder IDE Setup)[https://github.com/rosepearson/GeoFabrics/wiki/Spyder-IDE-Setup)
-* [River Bathymetry Estimation](https://github.com/rosepearson/GeoFabrics/wiki/River-Bathymetry)
-  * [Bathymetry Estimation Validation](https://github.com/rosepearson/GeoFabrics/wiki/Bathymetry-Estimation-Validation)
-* [Testing](https://github.com/rosepearson/GeoFabrics/wiki/Testing)
-* [Performance and Benchmarking](https://github.com/rosepearson/GeoFabrics/wiki/Performance-and-benchmarking)
