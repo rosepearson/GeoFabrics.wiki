@@ -4,11 +4,13 @@ Validation was preformed against measured cross sections from two sites. The bat
 ## Waikanae
 * 50+ cross sections
 * Flow gauge station
+
 ![image](https://user-images.githubusercontent.com/22883860/161162565-9326b183-15ee-4f18-9f51-319639665011.png)
 
 ## Westport
 * 24 cross sections
 * Flow gauge station
+
 ![image](https://user-images.githubusercontent.com/22883860/161162578-39519874-e79e-4153-91c9-0a059e4a2d43.png)
 
 # River characteristics
