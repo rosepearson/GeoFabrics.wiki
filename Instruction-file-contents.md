@@ -39,7 +39,7 @@ The `data_paths` specify the local location where data is to read from or writte
 * `bathymetry_contours` [Optional `list`] - The location of any local vector data defining the bathymetry contours (i.e. [NZ Depth Contours](https://data.linz.govt.nz/layer/50448-depth-contour-polyline-hydro-190k-1350k/)). 
 * `river_bathymetry` [Optional, but required if `river_polygons` is specified `list`] - The location of any local vector data defining the river bathymetry point measurements. 
 * `river_polygons` [Optional, but required if `river_bathymetry` is specified `list`] - The location of any local vector data defining the extents of the associated `river_bathymetry` point measurements. 
-* `benchmark_dem` [Optional unless for a unit test] - The location of a DEM file if you want your DEM to be compared against it. This is used by the [unit tests](https://github.com/rosepearson/GeoFabrics/wiki/Tests), and can optionally by used for testing during development in `main.py`.
+* `benchmark_dem` [Optional unless for a unit test. `str`] - The location of a DEM file if you want your DEM to be compared against it. This is used by the [unit tests](https://github.com/rosepearson/GeoFabrics/wiki/Tests), and can optionally by used for testing during development in `main.py`.
 
 ## APIs [Optional]
 the `apis` keyword and contents is optional and only specified if data is being pulled from remote locations.
