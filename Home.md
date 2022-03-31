@@ -21,7 +21,7 @@ Documentation specific to general usage, installation, testing and contribution 
   * [Package Requirements](https://github.com/rosepearson/GeoFabrics/wiki/Requirements)
 * [Basic Usage instructions](https://github.com/rosepearson/GeoFabrics/wiki/Basic-Usage-instructions)
   * [Instruction file contents](https://github.com/rosepearson/GeoFabrics/wiki)
-  * [Spyder IDE Setup)[https://github.com/rosepearson/GeoFabrics/wiki/Spyder-IDE-Setup)
+  * [Spyder IDE Setup](https://github.com/rosepearson/GeoFabrics/wiki/Spyder-IDE-Setup)
 * [River Bathymetry Estimation](https://github.com/rosepearson/GeoFabrics/wiki/River-Bathymetry)
   * [Bathymetry Estimation Validation](https://github.com/rosepearson/GeoFabrics/wiki/Bathymetry-Estimation-Validation)
 * [Testing](https://github.com/rosepearson/GeoFabrics/wiki/Testing)
