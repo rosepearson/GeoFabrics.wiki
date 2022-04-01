@@ -1,5 +1,8 @@
 GeoFabrics supports the inclusion of river bathymetry data as part of the DEM generation process. The river bathymetry data can either be measured observations, or estimated using the `RiverBathymetryGenerator` processor module class. In both cases, bathymetry point data and a polygon defining the extents of the river are required. These are specified by the `river_bathymetry` and `river_polygons` options in the instruction file as described in the [Instruction file contents](https://github.com/rosepearson/GeoFabrics/wiki/Instruction-file-contents). This page focuses on the estimation of river bathymetry data.
 
+## Estimating and incorporating river bathymetry into a DEM
+![image](https://user-images.githubusercontent.com/22883860/161165653-fc39fbff-91d9-4d95-9b29-ca31cc61ff1a.png)
+
 ## Estimating River Bathymetry
 River bathymetry is estimated in several stages for a given channel.
 1. The channel slope and width are estimates from LiDAR derived DEMs.
@@ -8,9 +11,6 @@ River bathymetry is estimated in several stages for a given channel.
 4. The channel bed elevation is calculated based on the depth and water elevation.
 
 A basic validation of the approach has been preformed as described at [Bathymetry estimate validation](https://github.com/rosepearson/GeoFabrics/wiki/Bathymetry-Estimation-Validation)
-
-# Pipeline for estimating and incorporated river bathymetry
-![image](https://user-images.githubusercontent.com/22883860/161165653-fc39fbff-91d9-4d95-9b29-ca31cc61ff1a.png)
 
 # Depth estimation equations
 Two equations based on different hydrologic assumptions as used to calculate depth given river width, slope, flow and in one case bed friction. 
