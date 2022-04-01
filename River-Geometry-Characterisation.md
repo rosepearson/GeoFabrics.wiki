@@ -1,4 +1,4 @@
-The river width and slope are estimated from 1 metre vegetation and ground LiDAR derived DEM along the river channel defined by REC 2.  
+The river width, slope and water surface elevation are estimated from 1 metre vegetation and ground LiDAR derived DEM along the river channel defined by REC 2.  
 
 ## The overall pipeline
 This is done in three main steps:
