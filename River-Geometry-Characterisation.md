@@ -11,13 +11,15 @@ This is done in three main steps:
 # Channel Alignment
 The channel alignment is achieved by sampling cross sections along a smooth spline through the channel centre line defined by REC. The sampled cross sections are then used to identify the 'most likely' portion of the sampled cross section to be channel. The midpoint of these channel sections are then used to define a new smoothed spline. The `width_centre_smoothing` attribute in the instruction file determines the level of smoothing to apply.
 
-The 'most likely' location of the channel is accessed from the sampled cross section elevations using a fixed-threshold bi-directional edge detection algorithm (shown below) to detect all regions less than a threshold within a certain distance to the centre of the cross section. The threshold is set as teh estimated water surface plus the `bank_threshold` attribute in the instruction file. The widest of these regions is then selected as the 'most likely' channel location. The number of possible channels wider than the `min_channel_width` attribute in the instruction file are recorded and only cross sections with only one channel greater than the `min_channel_width` are used to define the new smoothed spline.
+The 'most likely' location of the channel is estimated from the sampled cross section elevations using a fixed-threshold bi-directional edge detection algorithm (shown below) to detect all regions less than a threshold within a certain distance to the centre of the cross section. The threshold is set as the estimated water surface plus the `bank_threshold` attribute in the instruction file. The widest of these regions is then selected as the 'most likely' channel location. The number of possible channels wider than the `min_channel_width` attribute in the instruction file are recorded and only cross sections with only one channel greater than the `min_channel_width` are used to define the new smoothed spline.
 
-## The width estimation algorithm
-In both the alignment (step 2) and width (step 3) steps the channel width is estimated from cross sections using a threshold detection algorithm.
+The minimum elevation along each cross section with in a distance of the cross section centre is recorded as a proxy for the water surface elevation. A [unimodal fit](https://analyticalsciencejournals.onlinelibrary.wiley.com/doi/epdf/10.1002/cem.935) is applied to ensure the water surface is monotonically increasing. This provides the estimate water surface elevation.
 
-## Fixed threshold detection
-In the initial width estimates as part of the alignment step are achieved with a fixed threshold detection algorithm. The sampled elevations along each cross section are traversed around the channel centre to detect adjacent samples that are either below the threshold over the estimated water surface elevation or NaN (as NaN can indicate water with no returns). The longest of these adjacent sections is then taken as the channel width and location for that cross section. This is done from the ground cross section elevations. The vegetation elevations are only used to ensure the NaN values are not just under a tree.
+### Figure of fixed-threshold bi-directional edge detection algorithm
 
-## Variable threshold detection
-In the final width estimation as part of the - more to come.
+## Width and slope estimation
+The channel width and slope are estimated from sampled cross sections along the aligned spline using an approach similar to that employed during the alignment step. The water surface is estimated as described in the alignment stage. The slope is then calculated as the derivative of the water surface elevation. This was is smoothed to ensure a positive non-zero slope estimate to avoid divide by zero errors.
+
+The channel width is then estimated from the sampled cross section elevations using a variable-threshold bi-directional edge detection algorithm (shown below). This algorithm is an extension of the fixed-threshold bi-directional edge detection algorithm, where are additional step is added to increase the threshold value applied to the widest channel. The threshold is increased until either the elevations begin to reduce on one side or another of the `max_bank_height` attribute in the instruction file is reached.  
+
+### Figure of variable-threshold bi-directional edge detection algorithm
