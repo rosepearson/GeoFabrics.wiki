@@ -13,7 +13,7 @@ A basic validation of the approach has been preformed as described at [Bathymetr
 ![image](https://user-images.githubusercontent.com/22883860/161165653-fc39fbff-91d9-4d95-9b29-ca31cc61ff1a.png)
 
 # River width and slope estimation
-This is detailed in the [River Geometry Estimation](https://github.com/rosepearson/GeoFabrics/wiki/River-geometry-estimation) page.
+This is detailed in the [River Geometry Characterisation](https://github.com/rosepearson/GeoFabrics/wiki/River-geometry-estimation) page.
 
 # Flow and friction estimation
 * _Flow_ is estimated from the statistically based [flood statistics web-map](https://niwa.maps.arcgis.com/home/item.html?id=ae4316ef6bc842c4aed6a76b10b0c39e). A 1 in 2.33 year flood is used as that causing channel forming flow. This is estimated from the provided flood returns using a Gumbel GFD. 
@@ -32,3 +32,6 @@ This is based on the approach published in [Estimating River Channel Bathymetry 
 This is based on the critique published in [Comment on ‘‘Flow resistance equations withoutexplicit estimation of the resistance coefficient forcoarse-grained rivers’’ by Rau ́lLo ́pez, JavierBarraga ́n, and M. A ́ngels Colomer](https://www.researchgate.net/publication/245099684_Comment_on_Flow_resistance_equations_without_explicit_estimation_of_the_resistance_coefficient_for_coarse-grained_rivers_by_Raul_Lopez_Javier_Barragan_and_M_Angels_Colomer) (or on [sharepoint](https://niwa.sharepoint.com/sites/FloodResilienceAotearoa/NationalFloodMapping/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FFloodResilienceAotearoa%2FNationalFloodMapping%2FShared%20Documents%2FReference%20Papers%2FRiver%20Bathymetry%2FRupp%5F2007%5FComment%5Fon%5Fflow%5Fresistance%5Fequations%5Fwithout%5Fexplicit%5Festimation%5Fof%5Fthe%5Fresistance%5Fcoefficient%2Epdf&parent=%2Fsites%2FFloodResilienceAotearoa%2FNationalFloodMapping%2FShared%20Documents%2FReference%20Papers%2FRiver%20Bathymetry) for those with access) by Rupp and Smart.
 
 ![image](https://user-images.githubusercontent.com/22883860/161170540-42a1375b-eba7-4975-8d70-69d5c5dd1a12.png)
+
+# Bed elevation estimation
+The depth equations give estimated river depths along a channel. This can be translated to a river bed elevation if you know the water surface elevation. This is estimated as part of the [River Geometry Characterisation](https://github.com/rosepearson/GeoFabrics/wiki/River-Geometry-Characterisation) to estimate slope. The river bed elevation is simply: _bed elevation = water surface elevation - depth_ along the river channel.
