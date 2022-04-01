@@ -26,21 +26,9 @@ Two equations based on different hydrologic assumptions as used to calculate dep
 ## Uniform flow theory
 This is based on the approach published in [Estimating River Channel Bathymetry in Large Scale Flood Inundation Models](https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2020WR028301) (or on [sharepoint](https://niwa.sharepoint.com/sites/FloodResilienceAotearoa/NationalFloodMapping/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FFloodResilienceAotearoa%2FNationalFloodMapping%2FShared%20Documents%2FReference%20Papers%2FRiver%20Bathymetry%2FNeal%20et%20al%20WRR%202021%20channel%20bathymetry%2Epdf&parent=%2Fsites%2FFloodResilienceAotearoa%2FNationalFloodMapping%2FShared%20Documents%2FReference%20Papers%2FRiver%20Bathymetry) for those with access) by Neal et al.
 
-![image](https://user-images.githubusercontent.com/22883860/161163756-f0145240-6032-4cf9-afc4-064cc659265a.png)
-
-This approach assumes:
-* Uniform flow
-* Bed friction and slope are equal
-* Hydraulic radius = depth
-* River flow dominates (i.e. no tidal)
+![image](https://user-images.githubusercontent.com/22883860/161170382-9db59baf-5790-4c14-b0c6-6db709b93d74.png)
 
 ## Hydraulic geometry
 This is based on the critique published in [Comment on ‘‘Flow resistance equations withoutexplicit estimation of the resistance coefficient forcoarse-grained rivers’’ by Rau ́lLo ́pez, JavierBarraga ́n, and M. A ́ngels Colomer](https://www.researchgate.net/publication/245099684_Comment_on_Flow_resistance_equations_without_explicit_estimation_of_the_resistance_coefficient_for_coarse-grained_rivers_by_Raul_Lopez_Javier_Barragan_and_M_Angels_Colomer) (or on [sharepoint](https://niwa.sharepoint.com/sites/FloodResilienceAotearoa/NationalFloodMapping/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FFloodResilienceAotearoa%2FNationalFloodMapping%2FShared%20Documents%2FReference%20Papers%2FRiver%20Bathymetry%2FRupp%5F2007%5FComment%5Fon%5Fflow%5Fresistance%5Fequations%5Fwithout%5Fexplicit%5Festimation%5Fof%5Fthe%5Fresistance%5Fcoefficient%2Epdf&parent=%2Fsites%2FFloodResilienceAotearoa%2FNationalFloodMapping%2FShared%20Documents%2FReference%20Papers%2FRiver%20Bathymetry) for those with access) by Rupp and Smart.
 
-![image](https://user-images.githubusercontent.com/22883860/161163828-514e1602-af7a-4081-94a3-920124d96e9e.png)
-
-This approach assumes:
-* The dominant processes are alluvial (i.e. not tidal or confined within flood defences)
-* The published coefficients match the river (i.e. are applicable across all NZ rivers).
-
-.
+![image](https://user-images.githubusercontent.com/22883860/161170540-42a1375b-eba7-4975-8d70-69d5c5dd1a12.png)
