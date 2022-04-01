@@ -12,6 +12,32 @@ A basic validation of the approach has been preformed as described at [Bathymetr
 ## The pipeline including incorporation into a DEM
 ![image](https://user-images.githubusercontent.com/22883860/161165653-fc39fbff-91d9-4d95-9b29-ca31cc61ff1a.png)
 
+# River width and slope estimation
+The river width and slope are estimated from 1 metre vegetation and ground LiDAR derived DEM along the river channel defined by REC 2.  
+
+## The overall pipeline
+This is done in three main steps:
+1. Select channel to estimate from REC and create a ground and vegetation DEMs along the channel
+2. Improve the REC defined channel centre-line alignment by detecting the actual channel location from sampled cross-section elevations along the channel.
+3. Estimate the width and slope along from sampled cross-section elevations along the aligned channel.
+
+![image](https://user-images.githubusercontent.com/22883860/159395950-3d6a7f78-90b3-4a3c-82b3-1e34e38a4e64.png)
+
+
+## The width estimation algorithm
+In both the alignment (step 2) and width (step 3) steps the channel width is estimated from cross sections using a threshold detection algorithm.
+
+## Fixed threshold detection
+In the initial width estimates as part of the alignment step are achieved with a fixed threshold detection algorithm. The sampled elevations along each cross section are traversed around the channel centre to detect adjacent samples that are either below the threshold over the estimated water surface elevation or NaN (as NaN can indicate water with no returns). The longest of these adjacent sections is then taken as the channel width and location for that cross section. This is done from the ground cross section elevations. The vegetation elevations are only used to ensure the NaN values are not just under a tree.
+
+## Variable threshold detection
+In the final width estimation as part of the - more to come.
+
+# Flow and friction estimation
+* _Flow_ is estimated from the statistically based [flood statistics web-map](https://niwa.maps.arcgis.com/home/item.html?id=ae4316ef6bc842c4aed6a76b10b0c39e). A 1 in 2.33 year flood is used as that causing channel forming flow. This is estimated from the provided flood returns using a Gumbel GFD. 
+* _Friction_ is estimated for use in the uniform flow theory approach using [USGS tables](https://pubs.usgs.gov/sir/2006/5108/pdf/sir20065108.pdf) that maps river type to n.  We need to know the type of each reach.  We do have a classification of bed sediment that could be used a proxy, it is a weighted average of proportional cover of bed sediment using categories: 1–mud; 2–sand; 3–fine gravel; 4–coarse gravel; 5–cobble; 6–boulder; 7–bedrock, predicted from a boosted regression tree model. 
+In both cases, the values at each reach are mapped from REC version 1 (which is used by the flood statistics web-map, and has the reach type classification) to REC version 2.
+
 # Depth estimation equations
 Two equations based on different hydrologic assumptions as used to calculate depth given river width, slope, flow and in one case bed friction. 
 
@@ -35,28 +61,4 @@ This approach assumes:
 * The dominant processes are alluvial (i.e. not tidal or confined within flood defences)
 * The published coefficients match the river (i.e. are applicable across all NZ rivers).
 
-# Flow and friction estimation
-* _Flow_ is estimated from the statistically based [flood statistics web-map](https://niwa.maps.arcgis.com/home/item.html?id=ae4316ef6bc842c4aed6a76b10b0c39e). A 1 in 2.33 year flood is used as that causing channel forming flow. This is estimated from the provided flood returns using a Gumbel GFD. 
-* _Friction_ is estimated for use in the uniform flow theory approach using [USGS tables](https://pubs.usgs.gov/sir/2006/5108/pdf/sir20065108.pdf) that maps river type to n.  We need to know the type of each reach.  We do have a classification of bed sediment that could be used a proxy, it is a weighted average of proportional cover of bed sediment using categories: 1–mud; 2–sand; 3–fine gravel; 4–coarse gravel; 5–cobble; 6–boulder; 7–bedrock, predicted from a boosted regression tree model. 
-In both cases, the values at each reach are mapped from REC version 1 (which is used by the flood statistics web-map, and has the reach type classification) to REC version 2.
-
-## River width and slope estimation
-The river width and slope are estimated from 1 metre vegetation and ground LiDAR derived DEM along the river channel defined by REC 2.  
-
-## The overall pipeline
-This is done in three main steps:
-1. Select channel to estimate from REC and create a ground and vegetation DEMs along the channel
-2. Improve the REC defined channel centre-line alignment by detecting the actual channel location from sampled cross-section elevations along the channel.
-3. Estimate the width and slope along from sampled cross-section elevations along the aligned channel.
-
-![image](https://user-images.githubusercontent.com/22883860/159395950-3d6a7f78-90b3-4a3c-82b3-1e34e38a4e64.png)
-
-
-## The width estimation algorithm
-In both the alignment (step 2) and width (step 3) steps the channel width is estimated from cross sections using a threshold detection algorithm.
-
-## Fixed threshold detection
-In the initial width estimates as part of the alignment step are achieved with a fixed threshold detection algorithm. The sampled elevations along each cross section are traversed around the channel centre to detect adjacent samples that are either below the threshold over the estimated water surface elevation or NaN (as NaN can indicate water with no returns). The longest of these adjacent sections is then taken as the channel width and location for that cross section. This is done from the ground cross section elevations. The vegetation elevations are only used to ensure the NaN values are not just under a tree.
-
-## Variable threshold detection
-In the final width estimation as part of the - more to come..
+.
