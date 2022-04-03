@@ -21,7 +21,9 @@ Information about accepted instruction file key-words can be found in the Wiki u
 # Entry point scripts
 Alternatively, two scripts, `main.py` and `benchmarking.py`, are provided in the `src` folder to facilitate using the `GeoFabrics` package as a stand alone tool. These can be run in the conda environment defined in the `root\environment_linux.yml` or `root\environment_window.yml` with the following:
 
-`python src\main.py --instructions full\path\to\instruction.json`
+```
+python src\main.py --instructions full\path\to\instruction.json
+```
 
 * `main.py` - this runs the relevant DEM generation pipeline class given an instruction file to produce a DEM. The relevant pipeline class is determined by the contents of the instruction file. If a `dense_dem` is specified the `BathymetryDemGenerator` class is executed, if the `channel_bathymetry` section is  included the `RiverBathymetryGenerator` class is executed, and otherwise the `LidarDemGenerator` class is executed.
 
