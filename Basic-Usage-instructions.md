@@ -30,6 +30,6 @@ In the conda environment defined in the `root\environment_linux.yml` or `root\en
 ## Running the `benchmarking.py` script
 `benchmarking.py` runs the `LidarDemGenerator` class over a data-set (best to make it over a small subset of the catchment) for a range of `chunk_sizes` and `numbers_of_cores` at a given `resolution, so that the best combination can be selected for the full-sized catchment. A plot showing the execution time of each combination is produced. 
 
-More details including execution instructions can be found at the [Performance and Benchmaring](https://github.com/rosepearson/GeoFabrics/wiki/Performance-and-benchmarking) wiki page. 
+More details including execution instructions can be found at the [Performance and Benchmarking](https://github.com/rosepearson/GeoFabrics/wiki/Performance-and-benchmarking) wiki page. 
 
 
