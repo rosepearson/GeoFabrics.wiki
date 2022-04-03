@@ -1,4 +1,4 @@
-The `DemGenerator` class is the main entry point. This can either be accessed by importing the package then using the class directly, or through the main.py script in the root src directory. 
+The `LidarDemGenerator` class is the main entry point. This can either be accessed by importing the package then using the class directly, or through the main.py script in the root src directory. 
 
 The `BathymetryDemGenerator` class can also be accessed by directly importing the package, or with the main.py script with an `instruction.json` file containing the `dense_dem` data_paths key-word. 
 
