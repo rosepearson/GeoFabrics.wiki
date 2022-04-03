@@ -19,7 +19,7 @@ runner.run()
 Information about accepted instruction file key-words can be found in the Wiki under [Instruction file contents](https://github.com/rosepearson/GeoFabrics/wiki/Instruction-file-contents).
 
 # Entry point scripts
-Alternatively, two scripts, `main.py` and `benchmarking.py`, are provided in the `src` folder to facilitate using the `GeoFabrics` package as a stand alone tool. These can be run in the conda environment defined in the `root\environment_linux.yml` or `root\environment_window.yml` with the following (subsatude `benchmarking.py` for `main.py`):
+Alternatively, two scripts, `main.py` and `benchmarking.py`, are provided in the `src` folder to facilitate using the `GeoFabrics` package as a stand alone tool. These can be run in the conda environment defined in the `root\environment_linux.yml` or `root\environment_window.yml` with the following (substitute `benchmarking.py` for `main.py`):
 
 ```
 python src\main.py --instructions full\path\to\instruction.json
