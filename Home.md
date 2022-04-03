@@ -36,9 +36,9 @@ The following diagram shows the package module and class structures. Inheritance
 
 ## DEM generation routines - `processor` module
 The core DEM generation processing chain in `GeoFabrics` is contained in the processor module. The code flow is controlled within the `run` routines of the various pipeline classes (inherited from the same abstract `BaseProcessor` class) based on the contents of an JSON `instruction` file passed in at construction.
-* The `DemGenerator` class - Construct a hydrologically conditioned DEM from LiDAR and bathymetry information. Generally most of the execution time is spent on the creation of the DEM from LiDAR, so a DEM of just the LiDAR region and its extents is also saved in case we want to add new bathymetry in the future.
+* The `LidarDemGenerator` class - Construct a hydrologically conditioned DEM from LiDAR and bathymetry information. Generally most of the execution time is spent on the creation of the DEM from LiDAR, so a DEM of just the LiDAR region and its extents is also saved in case we want to add new bathymetry in the future.
 
-* The `BathymetryDemGenerator` class - Construct a new hydrologically conditioned DEM from a DEM created by the `DemGenerator` class and some bathymetry information. This allows additional bathymetry information to be added as it becomes available without the computation load associated with generating a DEM from LiDAR. 
+* The `BathymetryDemGenerator` class - Construct a new hydrologically conditioned DEM from a DEM created by the `LidarDemGenerator` class and some bathymetry information. This allows additional bathymetry information to be added as it becomes available without the computation load associated with generating a DEM from LiDAR. 
 
 * The `RiverBathymetryGenerator` class - Estimate river bathymetry depths from river flows, slopes, frictions and widths along a main channel, where the channel width and slope are estimated from DEM generated from LiDAR. More details at [River Bathymetry estimation](https://github.com/rosepearson/GeoFabrics/wiki/Bathymetry-Estimation).
 
@@ -52,4 +52,4 @@ In all cases the [instruction file](https://github.com/rosepearson/GeoFabrics/wi
 # Entry point scripts
 Two scripts `main.py` and `benchmarking.py` are provided in the `src` folder to facilitate using the geofabrics package as a stand alone tool.
 * `main.py` - running either of the DEM generation routines over a data-set given an instruction file to produce a DEM.
-* `benchmarking.py` - running the `DemGenerator` class over a data-set (best to make it over a small subset of the catchment) for a range of `chunk_sizes` and `numbers_of_cores` at a given `resolution, so that the best combination can be selected for the full-sized catchment.
+* `benchmarking.py` - running the `LidarDemGenerator` class over a data-set (best to make it over a small subset of the catchment) for a range of `chunk_sizes` and `numbers_of_cores` at a given `resolution, so that the best combination can be selected for the full-sized catchment.
