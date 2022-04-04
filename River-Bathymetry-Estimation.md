@@ -29,7 +29,7 @@ Flow and friction at each river environment classification (REC) version 1 reach
 Two equations based on different hydrologic assumptions as used to calculate depth given river width, slope, flow and in one case bed friction. 
 
 ## Uniform flow theory
-This is based on the approach published in [Estimating River Channel Bathymetry in Large Scale Flood Inundation Models](https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2020WR028301) by Neal et al (or on [sharepoint](https://niwa.sharepoint.com/sites/FloodResilienceAotearoa/NationalFloodMapping/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FFloodResilienceAotearoa%2FNationalFloodMapping%2FShared%20Documents%2FReference%20Papers%2FRiver%20Bathymetry%2FNeal%20et%20al%20WRR%202021%20channel%20bathymetry%2Epdf&parent=%2Fsites%2FFloodResilienceAotearoa%2FNationalFloodMapping%2FShared%20Documents%2FReference%20Papers%2FRiver%20Bathymetry) for those with access).
+This is based on the published approach [Estimating River Channel Bathymetry in Large Scale Flood Inundation Models](https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2020WR028301) by Neal et al (or on [sharepoint](https://niwa.sharepoint.com/sites/FloodResilienceAotearoa/NationalFloodMapping/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FFloodResilienceAotearoa%2FNationalFloodMapping%2FShared%20Documents%2FReference%20Papers%2FRiver%20Bathymetry%2FNeal%20et%20al%20WRR%202021%20channel%20bathymetry%2Epdf&parent=%2Fsites%2FFloodResilienceAotearoa%2FNationalFloodMapping%2FShared%20Documents%2FReference%20Papers%2FRiver%20Bathymetry) for those with access).
 
 ![image](https://user-images.githubusercontent.com/22883860/161170382-9db59baf-5790-4c14-b0c6-6db709b93d74.png)
 
