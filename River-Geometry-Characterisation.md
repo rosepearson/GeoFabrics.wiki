@@ -17,7 +17,7 @@ The minimum elevation along each cross section with in a distance of the cross s
 
 ### Figure of fixed-threshold bi-directional edge detection algorithm
 
-## Width and slope estimation
+# Width and slope estimation
 The channel width and slope are estimated from sampled cross sections along the aligned spline using an approach similar to that employed during the alignment step. The water surface is estimated as described in the alignment stage. The slope is then calculated as the derivative of the water surface elevation. This was is smoothed to ensure a positive non-zero slope estimate to avoid divide by zero errors.
 
 The channel width is then estimated from the sampled cross section elevations using a variable-threshold bi-directional edge detection algorithm (shown below). This algorithm is an extension of the fixed-threshold bi-directional edge detection algorithm, where are additional step is added to increase the threshold value applied to the widest channel. The threshold is increased until either the elevations begin to reduce on one side or another of the `max_bank_height` attribute in the instruction file is reached.  
