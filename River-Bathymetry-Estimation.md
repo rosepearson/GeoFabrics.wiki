@@ -15,15 +15,17 @@ A basic validation of the approach has been preformed as described at [Bathymetr
 The full pipeline of estimating river bathymetry data through including it in a DEM is shown below. 
 ![image](https://user-images.githubusercontent.com/22883860/161165653-fc39fbff-91d9-4d95-9b29-ca31cc61ff1a.png)
 
-# River width and slope estimation
+# 1. River width and slope estimation
 This is detailed in the [River Geometry Characterisation](https://github.com/rosepearson/GeoFabrics/wiki/River-geometry-estimation) page.
 
-# Flow and friction estimation
+# 2. Flow and friction estimation
+
 * _Flow_ is estimated from the statistically based [flood statistics web-map](https://niwa.maps.arcgis.com/home/item.html?id=ae4316ef6bc842c4aed6a76b10b0c39e). A 1 in 2.33 year flood is used as that causing channel forming flow. This is estimated from the provided flood returns using a Gumbel GFD. 
+
 * _Friction_ is estimated for use in the uniform flow theory approach using [USGS tables](https://pubs.usgs.gov/sir/2006/5108/pdf/sir20065108.pdf) that maps river type to n.  We need to know the type of each reach.  We do have a classification of bed sediment that could be used a proxy, it is a weighted average of proportional cover of bed sediment using categories: 1–mud; 2–sand; 3–fine gravel; 4–coarse gravel; 5–cobble; 6–boulder; 7–bedrock, predicted from a boosted regression tree model. 
 In both cases, the values at each reach are mapped from REC version 1 (which is used by the flood statistics web-map, and has the reach type classification) to REC version 2.
 
-# Depth estimation equations
+# 3. Depth estimation equations
 Two equations based on different hydrologic assumptions as used to calculate depth given river width, slope, flow and in one case bed friction. 
 
 ## Uniform flow theory
@@ -36,5 +38,5 @@ This is based on the critique published in [Comment on ‘‘Flow resistance equ
 
 ![image](https://user-images.githubusercontent.com/22883860/161170540-42a1375b-eba7-4975-8d70-69d5c5dd1a12.png)
 
-# Bed elevation estimation
+# 4. Bed elevation estimation
 The depth equations give estimated river depths along a channel. This can be translated to a river bed elevation if you know the water surface elevation. This is estimated as part of the [River Geometry Characterisation](https://github.com/rosepearson/GeoFabrics/wiki/River-Geometry-Characterisation) to estimate slope. The river bed elevation is simply _river bed elevation = water surface elevation - river depth_ along the river channel.
