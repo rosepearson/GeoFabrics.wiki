@@ -10,7 +10,7 @@ This is done in three main steps:
 
 # Channel Alignment
 
-The channel alignment process begins by sampling ground and vegetation elevations along cross sections down the length of a smooth spline of a REC defined channel centre-line. The sampled elevations are used to identify the 'most-likely' portion of the sampled cross section to be the channel (i.e. the widest deep bit). In cross sections where there is no ambiguity in the 'most likely' channel section, the midpoints of the'most-likely' channel section are used to define a new _aligned spline_.
+The channel alignment process begins by sampling ground and vegetation elevations along cross sections down the length of a smooth spline of a REC defined channel centre-line. The sampled elevations are used to identify the 'most-likely' portion of the sampled cross section to be the channel (i.e. the widest deep bit). In cross sections where there is no ambiguity in the 'most-likely' channel section, the midpoints are used to define a new _aligned spline_.
 
 The 'most-likely' channel section in each cross section is estimated using a __fixed-threshold bi-directional edge detection algorithm__ applied to the sampled elevations. The algorithm detects all regions less than the threshold within a certain distance to the centre of the cross section as shown below. The threshold is calculated for each cross section as the 'water surface elevation' plus the instruction file `min_bank_height` value.
 
