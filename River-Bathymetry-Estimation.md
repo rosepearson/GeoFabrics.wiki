@@ -16,7 +16,7 @@ The full pipeline of estimating river bathymetry data through including it in a 
 ![image](https://user-images.githubusercontent.com/22883860/161165653-fc39fbff-91d9-4d95-9b29-ca31cc61ff1a.png)
 
 # 1. River width and slope estimation
-This is detailed in the [River Geometry Characterisation](https://github.com/rosepearson/GeoFabrics/wiki/River-geometry-estimation) page.
+The river width and slope (as well as water surface elevation) are estimated along a channel as detailed in the [River Geometry Characterisation](https://github.com/rosepearson/GeoFabrics/wiki/River-geometry-estimation) page.
 
 # 2. Flow and friction estimation
 Flow and friction at each river environment classification (REC) version 1 reach are estimated as described below. The values at each reach are then mapped from REC version 1 to REC version 2.
