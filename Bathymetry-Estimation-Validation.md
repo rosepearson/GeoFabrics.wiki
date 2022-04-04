@@ -28,5 +28,5 @@ The river characteristics (width, slope and water surface elevation) were estima
 ## Depth estimations from the 'bank-fill' estimates
 ![image](https://user-images.githubusercontent.com/22883860/161163042-01e26623-aa34-466e-b7a0-c03979b08103.png)
 
-## Depth errors from teh 'bank-fill' estimates
+## Depth errors from the 'bank-fill' estimates
 ![image](https://user-images.githubusercontent.com/22883860/161163104-f73cfa20-2150-4334-a03d-db96cda1d8d4.png)
