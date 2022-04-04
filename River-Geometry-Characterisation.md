@@ -1,4 +1,4 @@
-The river width, slope and water surface elevation are estimated from 1 metre ground and vegetation DEMs derived from LiDAR along a river channel. Currently the River Environment Classification (REC) version 2 has been used to defined the river channel, but the same basic approach could be applied to any river network.
+The river width, slope and water surface elevation are estimated from 1 metre resolution ground and vegetation DEMs derived from LiDAR along a river channel. Currently the River Environment Classification (REC) version 2 has been used to defined the river channel, but the same basic approach could be applied to any river network.
 
 # The overall pipeline
 This is done in three main steps:
