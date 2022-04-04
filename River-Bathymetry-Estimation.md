@@ -39,6 +39,6 @@ This is based on the published critique [Comment on ‘‘Flow resistance equati
 ![image](https://user-images.githubusercontent.com/22883860/161170540-42a1375b-eba7-4975-8d70-69d5c5dd1a12.png)
 
 # 4. Bed elevation estimation
-The depth equations give estimated river depths along a channel. This can be translated to a river bed elevation if you know the water surface elevation, which is estimated as part of the [River Geometry Characterisation](https://github.com/rosepearson/GeoFabrics/wiki/River-Geometry-Characterisation) process. The river bed elevation is simply:
+The depth equations give estimated river depths along a channel. This can be translated to a river bed elevation if you know the water surface elevation, which is estimated as part of the [River Geometry Characterisation](https://github.com/rosepearson/GeoFabrics/wiki/River-Geometry-Characterisation) process. The river bed elevation along the river channel is simply:
 
-_river bed elevation = water surface elevation - river depth_ along the river channel.
+_river bed elevation = water surface elevation - river depth_
