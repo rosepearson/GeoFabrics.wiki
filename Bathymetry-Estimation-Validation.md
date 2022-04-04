@@ -22,6 +22,8 @@ The river characteristics (width, slope and water surface elevation) were estima
 ![image](https://user-images.githubusercontent.com/22883860/161162659-a687a0c9-0359-4d22-8b42-4399a6de23d4.png)
 
 # Comparisons
+In this initial comparison, the deepest cross section points were compared with the 'full-bank width' depth estimates. This does not guarantee preservation of cross-sectional error. _In future, the measured and observed cross sectional areas should be calculated and compared._
+
 ## Measured bed elevation vs. 'bank-fill' estimates
 ![image](https://user-images.githubusercontent.com/22883860/161162709-ca3563ef-c180-4203-aa6d-080725bbedb6.png)
 
