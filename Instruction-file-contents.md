@@ -1,4 +1,4 @@
-The `LidarDemGenerator` and `BathymetryDemGenerator` classes in the geofabrics `processor` module accept the contents of a JSON `instruction` file as a dictionary. This page briefly details the supported instruction file structure and key-words before providing links to different example instruction files.
+The `LidarDemGenerator`, `BathymetryDemGenerator` and `RiverBathymetryGenerator` classes in the geofabrics `processor` module accept the contents of a JSON `instruction` file as a dictionary. This page briefly details the supported instruction file structure and key-words before providing links to different example instruction files.
 
 # Basic structure
 The instruction file has the following basic structure, where the `output`, `data_paths`, `general` and `apis` keywords are the only top-level keywords expected by the `LidarDemGenerator` and `BathymetryDemGenerator` classes.
