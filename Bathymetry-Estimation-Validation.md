@@ -1,5 +1,7 @@
 Validation was preformed against measured cross sections from two sites. The bathymetry estimate approach was used to produce river bed esitimates that were compared against the measured cross sections.
 
+During the validation, sensitivity in the river bathymetry estimation process to a few instruction file parameters was observed. This has the largest impact on the alignment stage of the river geometry characterisation. This will be revisited in future to try reduce the algorithms sensitivity.
+
 # Validation sites
 ## Waikanae
 * 50+ cross sections
