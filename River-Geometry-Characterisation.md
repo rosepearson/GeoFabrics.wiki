@@ -9,11 +9,15 @@ This is done in three main steps:
 ![image](https://user-images.githubusercontent.com/22883860/161460431-491173d2-f48f-4edf-bafa-5f50fefd738b.png)
 
 # Channel Alignment
-The channel alignment process begins by sampling cross sections along a smooth spline through the REC defined channel centre line. The sampled cross sections are then used to identify the 'most likely' portion of the sampled cross section to be channel (i.e. the widest deep bit). The midpoints of each of the 'most-likely' channel sections are then used to define a new smoothed spline, where the `width_centre_smoothing` attribute in the instruction file defines the level of smoothing to applied.
+The channel alignment process begins by sampling cross sections along a smooth spline through the REC defined channel centre line. The sampled cross sections are then used to identify the 'most-likely' portion of the sampled cross section to be the channel (i.e. the widest deep bit). The midpoints of each of the 'most-likely' channel sections are then used to define a new _aligned spline_. Only cross sections where there is no ambiguity in the 'most-likely' channel section are used. 
 
-The 'most likely' location of the channel is estimated from the sampled cross section elevations using a __fixed-threshold bi-directional edge detection algorithm__ (shown below) to detect all regions less than a threshold within a certain distance to the centre of the cross section. The threshold is set as the estimated water surface plus the `bank_threshold` attribute in the instruction file. The widest of these regions is then selected as the 'most likely' channel location. The number of possible channels wider than the `min_channel_width` attribute in the instruction file are recorded and only cross sections with only one channel greater than the `min_channel_width` are used to define the new smoothed spline.
+The 'most likely' location of the channel is estimated using a __fixed-threshold bi-directional edge detection algorithm__ applied to the sampled elevations at each cross section. The algorithm detects all regions less than a threshold within a certain distance to the centre of the cross section as shown below. The _threshold_ is calculated locally at each cross section as the estimated _water surface elevation_ plus the instruction file `min_bank_height` value. 
+
+The number of detected sections wider than the instruction file `min_channel_width` value is used to check for any ambiguity in the 'most-likely' channel. Only cross sections with only one detected section wider than the instruction file `min_channel_width` value are used to define the new _aligned spline_. The _aligned spline_ is smoothed by the instruction file `width_centre_smoothing` value.
 
 The minimum elevation along each cross section with in a distance of the cross section centre is recorded as a proxy for the water surface elevation. A [unimodal fit](https://analyticalsciencejournals.onlinelibrary.wiley.com/doi/epdf/10.1002/cem.935) is applied to ensure the water surface is monotonically increasing. This provides the estimate water surface elevation.
+
+
 
 ### Figure of fixed-threshold bi-directional edge detection algorithm
 
