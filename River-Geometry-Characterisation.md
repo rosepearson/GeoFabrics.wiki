@@ -19,8 +19,8 @@ The threshold used in the algorithm is calculated for each cross section as the 
 ### Figure of fixed-threshold bi-directional edge detection algorithm
 
 # Width and slope estimation
-The channel width and slope are estimated from sampled cross sections along the aligned spline using an approach similar to that employed during the alignment step. The water surface is estimated as described in the alignment stage. The slope is then calculated as the derivative of the water surface elevation. This was is smoothed to ensure a positive non-zero slope estimate to avoid divide by zero errors.
+The channel width and slope are estimated from sampled cross sections along the aligned spline using an approach similar to that employed during the alignment step. The water surface is estimated as described in the alignment stage. The slope is then calculated as the derivative of the water surface elevation. This is smoothed to ensure a positive non-zero slope estimate and avoid divide by zero errors during the following depth calculations.
 
-The channel width is then estimated from the sampled cross section elevations using a variable-threshold bi-directional edge detection algorithm (shown below). This algorithm is an extension of the fixed-threshold bi-directional edge detection algorithm, where are additional step is added to increase the threshold value applied to the widest channel. The threshold is increased until either the elevations begin to reduce on one side or another of the `max_bank_height` attribute in the instruction file is reached.  
+The channel width is estimated from the sampled cross section elevations using a __variable-threshold bi-directional edge detection algorithm__ (shown below). This algorithm is an extension of the __fixed-threshold bi-directional edge detection algorithm__, where an additional step is added to increase the threshold value applied to the widest channel. The threshold is increased until either the elevations at either edge of the region less than the threshold begin to decrease, or the instruction file `max_bank_height` is reached.  
 
 ### Figure of variable-threshold bi-directional edge detection algorithm
