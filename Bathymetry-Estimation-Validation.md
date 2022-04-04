@@ -14,6 +14,8 @@ Validation was preformed against measured cross sections from two sites. The bat
 ![image](https://user-images.githubusercontent.com/22883860/161162578-39519874-e79e-4153-91c9-0a059e4a2d43.png)
 
 # River characteristics
+The river characteristics (width, slope and water surface elevation) were estimated every 10m along the channels along the sections covered by measured cross sections.
+
 ## Waikanae
 ![image](https://user-images.githubusercontent.com/22883860/161162641-58ce8174-b2e3-4a42-93a4-adefc5f78e99.png)
 ## Westport
