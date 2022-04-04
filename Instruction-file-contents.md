@@ -66,7 +66,7 @@ The `channel_bathymetry` section is required if generating river bathymetry esti
 * `rec_file` [Required `str`] - The path to the REC file defining river reaches to use.
 * `flow_file` [Required `str`] - The path to the flow file defining flow and friction along the REC defined reaches.
 
-* `bank_threshold` [Required `float`] - The minimum bank height to try detect. This shold be larger than the LiDAR survey vertical precision. 
+* `min_bank_height` [Required `float`] - The minimum bank height to try detect. This should be larger than the LiDAR survey vertical precision. 
 * `max_bank_height` [Required `float`] - The maximum height to detect banks up to before considering them cliffs. 
 
 * `veg_lidar_classifications_to_keep` [Required `list`] - A list of integers defining the ground and vegetation classifications. i.e. [2, 3, 4, 5, 9]
