@@ -1,4 +1,4 @@
-The river width, slope and water surface elevation are estimated from 1 metre vegetation and ground LiDAR derived DEM along a river channel. Currently the River Environment Classification version 2 has been used to defined the river channel, the same basic approach could be applied to any river network.
+The river width, slope and water surface elevation are estimated from 1 metre vegetation and ground LiDAR derived DEM along a river channel. Currently the River Environment Classification (REC) version 2 has been used to defined the river channel, the same basic approach could be applied to any river network.
 
 # The overall pipeline
 This is done in three main steps:
@@ -9,7 +9,7 @@ This is done in three main steps:
 ![image](https://user-images.githubusercontent.com/22883860/161460431-491173d2-f48f-4edf-bafa-5f50fefd738b.png)
 
 # Channel Alignment
-The channel alignment is achieved by sampling cross sections along a smooth spline through the channel centre line defined by REC. The sampled cross sections are then used to identify the 'most likely' portion of the sampled cross section to be channel. The midpoint of these channel sections are then used to define a new smoothed spline. The `width_centre_smoothing` attribute in the instruction file determines the level of smoothing to apply.
+The channel alignment is achieved by sampling cross sections along a smooth spline through the REC defined channel centre line. The sampled cross sections are then used to identify the 'most likely' portion of the sampled cross section to be channel. The midpoint of these channel sections are then used to define a new smoothed spline. The `width_centre_smoothing` attribute in the instruction file determines the level of smoothing to apply.
 
 The 'most likely' location of the channel is estimated from the sampled cross section elevations using a fixed-threshold bi-directional edge detection algorithm (shown below) to detect all regions less than a threshold within a certain distance to the centre of the cross section. The threshold is set as the estimated water surface plus the `bank_threshold` attribute in the instruction file. The widest of these regions is then selected as the 'most likely' channel location. The number of possible channels wider than the `min_channel_width` attribute in the instruction file are recorded and only cross sections with only one channel greater than the `min_channel_width` are used to define the new smoothed spline.
 
