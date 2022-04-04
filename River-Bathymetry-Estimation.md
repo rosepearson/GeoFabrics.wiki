@@ -1,4 +1,6 @@
-GeoFabrics supports the inclusion of river bathymetry data as part of the DEM generation process. The river bathymetry data can either be measured observations, or estimated using the `RiverBathymetryGenerator` processor module class. In both cases, bathymetry point data and a polygon defining the extents of the river are required. These are specified by the `river_bathymetry` and `river_polygons` options in the instruction file as described in the [Instruction file contents](https://github.com/rosepearson/GeoFabrics/wiki/Instruction-file-contents). This page focuses on the estimation of river bathymetry data.
+GeoFabrics supports the inclusion of river bathymetry data as part of the DEM generation process. The river bathymetry data must be paired bathymetry point data and a polygon defining the extents of the river. These are specified by the `river_bathymetry` and `river_polygons` instruction file options as described in the [Instruction file contents](https://github.com/rosepearson/GeoFabrics/wiki/Instruction-file-contents).
+
+River bathymetry data can either come from measured observations, or be estimated using the `RiverBathymetryGenerator` processor module class. This page focuses on the estimation of river bathymetry data.
 
 ## Estimating River Bathymetry
 River bathymetry is estimated in several stages for a given channel.
@@ -10,6 +12,7 @@ River bathymetry is estimated in several stages for a given channel.
 A basic validation of the approach has been preformed as described at [Bathymetry estimate validation](https://github.com/rosepearson/GeoFabrics/wiki/Bathymetry-Estimation-Validation)
 
 ## The pipeline including incorporation into a DEM
+The full pipeline of estimating river bathymetry data through including it in a DEM is shown below. 
 ![image](https://user-images.githubusercontent.com/22883860/161165653-fc39fbff-91d9-4d95-9b29-ca31cc61ff1a.png)
 
 # River width and slope estimation
