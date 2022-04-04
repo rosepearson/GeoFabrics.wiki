@@ -6,7 +6,7 @@ This is done in three main steps:
 2. Improve the REC defined channel centre-line alignment by detecting the actual channel location from sampled cross-section elevations along the channel.
 3. Estimate the width and slope along from sampled cross-section elevations along the aligned channel.
 
-![image](https://user-images.githubusercontent.com/22883860/159395950-3d6a7f78-90b3-4a3c-82b3-1e34e38a4e64.png)
+![image](https://user-images.githubusercontent.com/22883860/161460431-491173d2-f48f-4edf-bafa-5f50fefd738b.png)
 
 # Channel Alignment
 The channel alignment is achieved by sampling cross sections along a smooth spline through the channel centre line defined by REC. The sampled cross sections are then used to identify the 'most likely' portion of the sampled cross section to be channel. The midpoint of these channel sections are then used to define a new smoothed spline. The `width_centre_smoothing` attribute in the instruction file determines the level of smoothing to apply.
