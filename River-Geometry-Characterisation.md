@@ -9,15 +9,14 @@ This is done in three main steps:
 ![image](https://user-images.githubusercontent.com/22883860/161460431-491173d2-f48f-4edf-bafa-5f50fefd738b.png)
 
 # Channel Alignment
+
 The channel alignment process begins by sampling ground and vegetation elevations along cross sections down the length of a smooth spline of a REC defined channel centre-line. The sampled elevations are used to identify the 'most-likely' portion of the sampled cross section to be the channel (i.e. the widest deep bit). In cross sections where there is no ambiguity in the 'most likely' channel section, the midpoint of each 'most-likely' channel section are used to define a new _aligned spline_.
 
-The 'most-likely' channel section in each cross section is estimated using a __fixed-threshold bi-directional edge detection algorithm__ applied to the sampled elevations. The algorithm detects all regions less than the threshold within a certain distance to the centre of the cross section as shown below. The _threshold_ is calculated for each cross section as the estimated _water surface elevation_ plus the instruction file `min_bank_height` value. 
+The 'most-likely' channel section in each cross section is estimated using a __fixed-threshold bi-directional edge detection algorithm__ applied to the sampled elevations. The algorithm detects all regions less than the threshold within a certain distance to the centre of the cross section as shown below. The threshold is calculated for each cross section as the 'water surface elevation' plus the instruction file `min_bank_height` value.
+
+The 'water surface elevation' is estimated as the [unimodal fit](https://analyticalsciencejournals.onlinelibrary.wiley.com/doi/epdf/10.1002/cem.935) of the minimum elevation along each cross section with in a distance of the cross section centre. The unimodal fit is used to ensure the water surface is monotonically increasing.
 
 The number of detected sections wider than the instruction file `min_channel_width` value is used to check for any ambiguity in the 'most-likely' channel. Only cross sections with only one detected section wider than the instruction file `min_channel_width` value are used to define the new _aligned spline_. The _aligned spline_ is smoothed by the instruction file `width_centre_smoothing` value.
-
-The minimum elevation along each cross section with in a distance of the cross section centre is recorded as a proxy for the water surface elevation. A [unimodal fit](https://analyticalsciencejournals.onlinelibrary.wiley.com/doi/epdf/10.1002/cem.935) is applied to ensure the water surface is monotonically increasing. This provides the estimate water surface elevation.
-
-
 
 ### Figure of fixed-threshold bi-directional edge detection algorithm
 
