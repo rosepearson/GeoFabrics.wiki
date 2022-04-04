@@ -3,11 +3,11 @@ GeoFabrics supports the inclusion of river bathymetry data as part of the DEM ge
 River bathymetry data can either come from measured observations, or be estimated using the `RiverBathymetryGenerator` processor module class. This page focuses on the estimation of river bathymetry data.
 
 ## Estimating River Bathymetry
-River bathymetry is estimated in several stages for a given channel.
-1. The channel slope and width are estimates from LiDAR derived DEMs.
-2. The channel reach level flow and friction estimates are derived from River Environment Classification (REC).
-3. The channel depth is calculated from the river geometry and flow characteristics
-4. The channel bed elevation is calculated based on the depth and water elevation.
+The river bathymetry of a given channel is estimated in several stages:
+1. The slope and width of the channel are estimated from LiDAR derived DEMs.
+2. The flow and friction of the channel at the reach level are derived from River Environment Classification (REC).
+3. The depth of the channel is calculated from the river geometry and flow characteristics
+4. The bed elevation of the channel is calculated based on the depth and water elevation.
 
 A basic validation of the approach has been preformed as described at [Bathymetry estimate validation](https://github.com/rosepearson/GeoFabrics/wiki/Bathymetry-Estimation-Validation)
 
