@@ -16,11 +16,11 @@ The 'most-likely' channel section in each cross section is estimated using a __f
 
 The threshold used in the algorithm is calculated for each cross section as the 'water surface elevation' plus the instruction file `min_bank_height` value. The 'water surface elevation' is estimated as the [unimodal fit](https://analyticalsciencejournals.onlinelibrary.wiley.com/doi/epdf/10.1002/cem.935) of the minimum elevation along each cross section within the specified distance of the cross section centre. The unimodal fit is used to ensure the water surface is monotonically increasing.
 
-### Figure of fixed-threshold bi-directional edge detection algorithm
+![image](https://user-images.githubusercontent.com/22883860/161662978-6e953085-6947-41a3-baeb-b78efe269542.png)
 
 # Width and slope estimation
 The channel width and slope are estimated from sampled cross sections along the aligned spline using an approach similar to that employed during the alignment step. The water surface is estimated as described in the alignment stage. The slope is then calculated as the derivative of the water surface elevation. This is smoothed to ensure a positive non-zero slope estimate and avoid divide by zero errors during the following depth calculations.
 
 The channel width is estimated from the sampled cross section elevations using a __variable-threshold bi-directional edge detection algorithm__ (shown below). This algorithm is an extension of the __fixed-threshold bi-directional edge detection algorithm__, where an additional step is added to increase the threshold value applied to the widest channel. The threshold is increased until either the elevations at either edge of the region less than the threshold begin to decrease, or the instruction file `max_bank_height` is reached.  
 
-### Figure of variable-threshold bi-directional edge detection algorithm
+![image](https://user-images.githubusercontent.com/22883860/161663099-4440b40d-7300-4d47-93c3-a17cda271a59.png)
