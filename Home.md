@@ -1,7 +1,7 @@
 Welcome to the GeoFabrics wiki!
 
 # Introduction
-The `GeoFabrics` and associated sub-packages include routines and classes for combining point (i.e. LiDAR), vector (i.e. catchment of interest, infrastructure) and raster (i.e. reference DEM) to generate a hydrologically conditioned raster. This work has been initiated under the Endeavour funded [Increasing flood resilience across Aotearoa](https://niwa.co.nz/natural-hazards/research-projects/m%C4%81-te-haumaru-%C5%8D-te-wai-increasing-flood-resilience-across-aotearoa-0) project.
+The `GeoFabrics` and associated sub-packages include routines and classes for combining point (i.e. LiDAR), vector (i.e. catchment of interest, infrastructure) and raster (i.e. reference DEM) to generate a hydrologically conditioned raster. This work has been initiated under the Endeavour funded [Mā te haumaru ō te wai](https://niwa.co.nz/natural-hazards/research-projects/m%C4%81-te-haumaru-%C5%8D-te-wai-increasing-flood-resilience-across-aotearoa-0) (Increasing flood resilience across Aotearoa) project.
 
 Support has been added for distributed computing environments using Dask, so that DEM generation can be spread across many processors.
 
