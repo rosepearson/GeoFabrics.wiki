@@ -5,6 +5,8 @@ The `GeoFabrics` and associated sub-packages include routines and classes for co
 
 Support has been added for distributed computing environments using Dask, so that DEM generation can be spread across many processors.
 
+`GeoFabrics` is a Python library. [Black](https://github.com/psf/black) is used to ensure strict adherence to [PEP8](https://peps.python.org/pep-0008/) standards.
+
 ![DEM_generation_workflow](https://user-images.githubusercontent.com/22883860/161160505-e4f35d17-a517-4416-9451-86610868dbce.png)
 
 
