@@ -10,11 +10,17 @@ LRIS_API="YOUR_API_KEY_STRING_HERE"
 ```
 
 # Automated testing
-[Github Actions](https://docs.github.com/en/actions) are used to run tests after each push to remote (i.e. github). [Miniconda](https://github.com/marketplace/actions/setup-miniconda) from the GitHub Actions marketplace is used to install the package dependencies. Linting with [Flake8](https://github.com/py-actions/flake8) and testing with [PyTest](https://docs.pytest.org/en/6.2.x/contents.html) is then performed. Several tests require an API key. This is stored as a GitHub secret and accessed by the workflow. 
-
-See [Package Requirements](https://github.com/rosepearson/GeoFabrics/wiki/Requirements) for details about the required API tokens, and [.env file for retrieving API keys](https://github.com/rosepearson/GeoFabrics/wiki/Testing#.env_API_file) for details about it's structure. [This blog](https://damienaicheh.github.io/github/actions/2021/04/15/environment-variables-secrets-github-actions-en.html) was used to create the secret string directly from an `.env` file, and to set the GitHub Actions workflow to create a local instance of the `.env` file for each workflow run. Remove any new-line characters or spaces in the string before adding it as a secret.
+[Github Actions](https://docs.github.com/en/actions) are used to run:
+* Tests and linting after each push to remote (i.e. github). 
+* Generate [API documentation](https://rosepearson.github.io/GeoFabrics/) after each merge into Main.
+* Reformatting with Black at the creation of each new pull request.
 
 Check the [Actions](https://github.com/rosepearson/GeoFabrics/actions) tab after you push to check if your tests run successfully.
+
+## Testing
+[Miniconda](https://github.com/marketplace/actions/setup-miniconda) from the GitHub Actions marketplace is used to install the package dependencies. Linting with [Flake8](https://github.com/py-actions/flake8) and testing with [PyTest](https://docs.pytest.org/en/6.2.x/contents.html) is then performed. Several tests require an API key. This is stored as a GitHub secret and accessed by the workflow. 
+
+See [Package Requirements](https://github.com/rosepearson/GeoFabrics/wiki/Requirements) for details about the required API tokens, and [.env file for retrieving API keys](https://github.com/rosepearson/GeoFabrics/wiki/Testing#.env_API_file) for details about it's structure. [This blog](https://damienaicheh.github.io/github/actions/2021/04/15/environment-variables-secrets-github-actions-en.html) was used to create the secret string directly from an `.env` file, and to set the GitHub Actions workflow to create a local instance of the `.env` file for each workflow run. Remove any new-line characters or spaces in the string before adding it as a secret.
 
 # Running tests locally
 Tests (i.e `test_processor_remote_all_westport`) can require a LINZ API token. Create an API token using the instructions under the [Requirements](./Requirements) section then store it in an `.env` file under root.
