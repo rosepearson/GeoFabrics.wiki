@@ -13,7 +13,7 @@ LRIS_API="YOUR_API_KEY_STRING_HERE"
 [Github Actions](https://docs.github.com/en/actions) are used to run:
 * Tests and linting after each push to remote (i.e. github). 
 * Generate [API documentation](https://rosepearson.github.io/GeoFabrics/) after each merge into Main.
-* Reformatting with Black at the creation of each new pull request.
+* [Reformatting with Black](https://github.com/psf/black/actions/runs/17913292/workflow) at the creation of each new pull request.
 
 Check the [Actions](https://github.com/rosepearson/GeoFabrics/actions) tab after you push to check if your tests run successfully.
 
