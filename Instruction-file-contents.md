@@ -61,7 +61,7 @@ The `general` section controls the code flow of the `GeoFabricsGenerator`. Defau
 * `elevation_range` [Optional - Default is `None`, `list`] - A list of the form `[minimum_elevation, maximum_elevation]`, where the `minimum_elevation` and `maximum_elevation` values define the range of allowable elevations. If this is not defined then all elevations are kept.
 
 ## Channel bathymetry [required by `RiverBathymetryGenerator`]
-The `channel_bathymetry` section is required if generating river bathymetry estimates. It's presence will trigger `main.py` to create and run an instance of the RiverBathymetryGenerator class. These values define the river channel of interest and some of its geometric properties.
+The `rivers` section is required if generating river bathymetry estimates. It's presence will trigger `main.py` to create and run an instance of the RiverBathymetryGenerator class. These values define the river channel of interest and some of its geometric properties.
 * `channel_rec_id` [Required `int`] - The REC `nzsegment` reach ID of the river channel's most downstream reach segment.
 * `channel_area_threshold` [Required `float`] - Used to determine how far upstream to trace the channel. Defines the minimum reach `CUM_AREA` to include.
 
