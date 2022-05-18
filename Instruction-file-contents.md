@@ -1,10 +1,10 @@
-The `LidarDemGenerator`, `BathymetryDemGenerator` and `RiverBathymetryGenerator` classes in the geofabrics `processor` module accept the contents of a JSON `instruction` file as a dictionary. This page briefly details the supported instruction file structure and key-words before providing links to different example instruction files.
+The `LidarDemGenerator`, `BathymetryDemGenerator`, `RiverBathymetryGenerator`, `DrainBathymetryGenerator` classes in the geofabrics `processor` module accept the contents of a JSON `instruction` file as a dictionary. This page briefly details the supported instruction file structure and key-words before providing links to different example instruction files.
 
 # Basic structure
 The instruction file has the following basic structure, where the `output`, `data_paths`, `general` and `apis` keywords are the only top-level keywords expected by the `LidarDemGenerator` and `BathymetryDemGenerator` classes.
 
 ```
-{ "instructions":  {
+{
     "output": {    
         "crs": { "horizontal": 2193, "vertical": 7839 },
         "grid_params": { "resolution": 10 },
@@ -14,6 +14,36 @@ The instruction file has the following basic structure, where the `output`, `dat
               "linz": { "land": { "layers": [51153], "type": "GEOMETRY" }
     }
     "general": {}
+}
+```
+
+# Instruction files and `main.py`
+The `main.py` entry point script decides which processor classes to run based on the top-level keyword(s) of the instruction file. The keyword options are `rivers`, `drains` and `dem`, which respectively call through to the `RiverBathymetryGenerator`, `DrainBathymetryGenerator`, and `LidarDemGenerator` or `BathymetryDemGenerator`. If multiple keywords are included in the instruction file, each related processor class is called in the order of `rivers`, `drains` and `dem`.
+
+
+Below is an example of a single instruction file which will trigger the `RiverBathymetryGenerator`, `DrainBathymetryGenerator` and `LidarDemGenerator` classes to run in turn and produce a DEM with ocean, river and drain bathymetry included.
+
+```
+{ 
+"rivers":  {
+    "output": { ... },
+    "data_paths": { ... },
+    "apis": { ... },
+    "general": { ... },
+    "rivers":  { ... }
+    },
+"drains":   {
+    "output": { ... },
+    "data_paths": { ... },
+    "apis": { ... },
+    "general": { ... },
+    "drains":  { ... }   
+    },
+"dem": {
+    "output": { ... },
+    "data_paths": { ... },
+    "apis": { ... },
+    "general": { ... }
     }
 }
 ```
