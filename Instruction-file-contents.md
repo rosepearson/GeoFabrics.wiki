@@ -133,7 +133,7 @@ Check out unit test `instruction` files for each test for examples using the ins
 
 ## Example - Create a DEM from remote LiDAR and vector data
 * [instruction file](https://github.com/rosepearson/GeoFabrics/blob/main/tests/test_processor_remote_all_westport/instruction.json) 
-* [test_processor_local_files.py](https://github.com/rosepearson/GeoFabrics/blob/main/tests/test_processor_remote_all_westport/test_processor_remote_all_westport.py)
+* [test_processor_remote_all_westport.py](https://github.com/rosepearson/GeoFabrics/blob/main/tests/test_processor_remote_all_westport/test_processor_remote_all_westport.py)
 
 ## Example - Create a DEM from local LiDAR and vector data
 * [instruction file](https://github.com/rosepearson/GeoFabrics/blob/main/tests/test_processor_local_files/instruction.json)
