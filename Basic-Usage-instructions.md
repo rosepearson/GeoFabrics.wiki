@@ -25,7 +25,7 @@ Alternatively, two scripts, `main.py` and `benchmarking.py`, are provided in the
 python src\main.py --instructions full\path\to\instruction.json
 ```
 
-* `main.py` - this runs the relevant DEM generation pipeline class given an instruction file to produce a DEM. The relevant pipeline class is determined by the contents of the instruction file. If a `dense_dem` is specified the `BathymetryDemGenerator` class is executed, if the `channel_bathymetry` section is  included the `RiverBathymetryGenerator` class is executed, and otherwise the `LidarDemGenerator` class is executed.
+* `main.py` - this runs the relevant DEM generation pipeline class(es) given an instruction file to produce a DEM. The relevant pipeline class to run are determined by the top-level keywords in the instruction file. If a `dense_dem` is specified the `BathymetryDemGenerator` class is executed, if the `channel_bathymetry` section is  included the `RiverBathymetryGenerator` class is executed, and otherwise the `LidarDemGenerator` class is executed.
 
 * `benchmarking.py` - this runs the `LidarDemGenerator` class over a data-set (best to make it over a small subset of the catchment) for a range of `chunk_sizes` and `numbers_of_cores` at a given `resolution`, so that the best combination from a performance perspective can be selected for the full-sized catchment. A plot showing the execution time of each combination is produced. More details can be found at the [Performance and Benchmarking](https://github.com/rosepearson/GeoFabrics/wiki/Performance-and-benchmarking) wiki page. 
 
