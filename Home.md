@@ -40,6 +40,8 @@ The following diagram shows the package module and class structures. Inheritance
 ## DEM generation routines - `processor` module
 The core DEM generation processing chain in `GeoFabrics` is contained in the processor module. The code flow is controlled within the `run` routines of the various pipeline classes (inherited from the same abstract `BaseProcessor` class) based on the contents of an JSON `instruction` file passed in at construction. The [instruction file](https://github.com/rosepearson/GeoFabrics/wiki/Instruction-file-contents) (link to wiki page) specifies the data sources to use during the DEM generation as well as other code flow logic. `Dask` is used to allow parallel processing across many CPU cores hydrologically conditioned DEM from LiDAR with more details under [performance and bench-marking](https://github.com/rosepearson/GeoFabrics/wiki/Performance-and-benchmarking). 
 
+The `main.py` script is used as an entry point to the library. It determines which processor class(es) to run based on the instruction file contents. See [instruction file](https://github.com/rosepearson/GeoFabrics/wiki/Instruction-file-contents) (link to wiki page) for details on how `main.py` selects which processor classes to run.
+
 Each of pipeline class supports slightly different functionality as described below. 
 
 * The `LidarDemGenerator` class - Construct a hydrologically conditioned DEM from LiDAR and bathymetry information. Generally most of the execution time is spent on the creation of the DEM from LiDAR, so a DEM of just the LiDAR region and its extents is also saved in case we want to add new bathymetry in the future.
@@ -47,6 +49,8 @@ Each of pipeline class supports slightly different functionality as described be
 * The `BathymetryDemGenerator` class - Construct a new hydrologically conditioned DEM from a DEM created by the `LidarDemGenerator` class and some bathymetry information. This allows additional bathymetry information to be added as it becomes available without the computation load associated with generating a DEM from LiDAR. 
 
 * The `RiverBathymetryGenerator` class - Estimate river bathymetry depths from river flows, slopes, frictions and widths along a main channel, where the channel width and slope are estimated from DEM generated from LiDAR. More details at [River Bathymetry estimation](https://github.com/rosepearson/GeoFabrics/wiki/Bathymetry-Estimation).
+
+* The `DrainBathymetryGenerator` class - Estimate waterway bed elevations from Open Street Maps (OSM). Drains and streams are considered, while rivers are ignored (expected to be considered in the `BathymetryDemGenerator` class). In the case of open waterways (i.e. no `tunnel` tag), no increases in elevation are enforced down slope. In the case of closed waterways (i.e. `tunnel` tag), the lowest elevation in the area is taken as the bed elevation.  
 
 Basic instructions for running these processor pipelines are outlined in the [Basic Usage Instructions](https://github.com/rosepearson/GeoFabrics/wiki/Basic-Usage-instructions) page. 
 
