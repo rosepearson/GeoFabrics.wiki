@@ -26,10 +26,11 @@ python src\main.py --instructions full\path\to\instruction.json
 ```
 
 * `main.py` - this runs the relevant DEM generation pipeline class(es) given an instruction file to produce a DEM. The instruction file is checked for the top-level key-words `rivers`, `drains`, `dem` and `roughness` in that order. These lead to the following processor classes to be called in turn:
-  * `rivers` calls through to the `RiverBathymetryGenerator` processor class.
-  * `drains` calls through to the `DrainBathymetryGenerator` processor class.
-  * `dem` calls through to the `RawLidarDemGenerator`, and `HydrologicDemGenerator` processor class.
-  * `roughness` calls through to the `RoughnessGenerator` processor class.
+  * If the `rivers` keyword is present the `RiverBathymetryGenerator` processor class is called.
+  * If the `drains` keyword is present the `DrainBathymetryGenerator` processor class is called.
+  * If the `dem` keyword is present the `RawLidarDemGenerator`, and `HydrologicDemGenerator` processor classes are called.
+  * If the `roughness` keyword is present the `RoughnessGenerator` processor class is called.
+
 More information about the behaviour of each processing task can be found under [Package structure](https://github.com/rosepearson/GeoFabrics/wiki#package-structure).
 
 * `benchmarking.py` - this runs the `RawLidarDemGenerator` class over a data-set (best to make it over a small subset of the catchment) for a range of `chunk_sizes` and `numbers_of_cores` at a given `resolution`, so that the best combination from a performance perspective can be selected for the full-sized catchment. A plot showing the execution time of each combination is produced. More details can be found at the [Performance and Benchmarking](https://github.com/rosepearson/GeoFabrics/wiki/Performance-and-benchmarking) wiki page. 
