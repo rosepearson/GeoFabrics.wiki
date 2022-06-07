@@ -18,18 +18,7 @@ Support has been added for distributed computing environments using Dask, so tha
 Sphinx combined with GitHub Pages is used to create web-hosted documentation from the embedded docstrings in the source code at [https://rosepearson.github.io/GeoFabrics/](https://rosepearson.github.io/GeoFabrics/)
 
 ## Wiki pages
-Documentation specific to general usage, installation, testing and contribution of GeoFabrics can be found in the Wiki pages. 
-* [Package Install Instructions](https://github.com/rosepearson/GeoFabrics/wiki/Package-Install-Instructions)
-  * [Package Requirements](https://github.com/rosepearson/GeoFabrics/wiki/Requirements)
-* [Basic Usage instructions](https://github.com/rosepearson/GeoFabrics/wiki/Basic-Usage-instructions)
-  * [Instruction file contents](https://github.com/rosepearson/GeoFabrics/wiki)
-  * [netCDF output file contents](https://github.com/rosepearson/GeoFabrics/wiki/netCDF-output-file-contents)
-* [River Bathymetry Estimation](https://github.com/rosepearson/GeoFabrics/wiki/River-Bathymetry)
-  * [River Geometry Characterisation](https://github.com/rosepearson/GeoFabrics/wiki/River-Geometry-Characterisation)
-  * [Bathymetry Estimation Validation](https://github.com/rosepearson/GeoFabrics/wiki/Bathymetry-Estimation-Validation)
-* [Testing and GitHub actions](https://github.com/rosepearson/GeoFabrics/wiki/Testing)
-  * [Performance and Benchmarking](https://github.com/rosepearson/GeoFabrics/wiki/Performance-and-benchmarking)
-  * [Spyder IDE Setup](https://github.com/rosepearson/GeoFabrics/wiki/Spyder-IDE-Setup)
+Documentation specific to general usage, installation, testing and contribution of GeoFabrics can be found in the Wiki pages. See the [sidebar](https://github.com/rosepearson/GeoFabrics/wiki/_Sidebar) for a listing of all pages.
 
 
 # Package structure
