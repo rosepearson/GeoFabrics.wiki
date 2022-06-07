@@ -7,6 +7,7 @@
 * [River Bathymetry Estimation](https://github.com/rosepearson/GeoFabrics/wiki/River-Bathymetry)
   * [River Geometry Characterisation](https://github.com/rosepearson/GeoFabrics/wiki/River-Geometry-Characterisation)
   * [Bathymetry Estimation Validation](https://github.com/rosepearson/GeoFabrics/wiki/Bathymetry-Estimation-Validation)
+* [Roughness Length Estimation](https://github.com/rosepearson/GeoFabrics/wiki/Roughness-length-estimation)
 * [Testing and GitHub actions](https://github.com/rosepearson/GeoFabrics/wiki/Testing)
   * [Performance and Benchmarking](https://github.com/rosepearson/GeoFabrics/wiki/Performance-and-benchmarking)
   * [Spyder IDE Setup](https://github.com/rosepearson/GeoFabrics/wiki/Spyder-IDE-Setup)
