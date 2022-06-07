@@ -12,7 +12,7 @@ from geofabrics import processor
 import json
 with open(r'path\to\file.json', 'r') as file_pointer:
             instructions = json.load(file_pointer)
-runner = processor.LidarDemGenerator(instructions)
+runner = processor.RawLidarDemGenerator(instructions)
 runner.run()
 ```
 
