@@ -1,4 +1,5 @@
-* [Package Install Instructions](https://github.com/rosepearson/GeoFabrics/wiki/Package-Install-Instructions)
+* [Home](https://github.com/rosepearson/GeoFabrics/wiki)
+  * [Package Install Instructions](https://github.com/rosepearson/GeoFabrics/wiki/Package-Install-Instructions)
   * [Package Requirements](https://github.com/rosepearson/GeoFabrics/wiki/Requirements)
 * [Basic Usage instructions](https://github.com/rosepearson/GeoFabrics/wiki/Basic-Usage-instructions)
   * [Instruction file contents](https://github.com/rosepearson/GeoFabrics/wiki)
