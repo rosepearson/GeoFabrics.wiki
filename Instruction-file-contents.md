@@ -2,7 +2,7 @@ The `processor` module classes accept the contents of a JSON instruction file as
  `RawLidarDemGenerator`, `HydrologicDemGenerator`, `RiverBathymetryGenerator`, `DrainBathymetryGenerator`, `RoughnessLengthGenerator` classes.
 
 # Basic structure
-The instruction file has the following basic structure, where the `output`, `data_paths`, `general` and `apis` keywords are the only top-level keywords expected by the `RawLidarDemGenerator` and `HydrologicDemGenerator` classes. While the `RiverBathymetryGenerator`, `DrainBathymetryGenerator` and `RoughnessLengthGenerator` classes each expect the additional keyword `rivers`, `drains` and `roughness` respectively.
+The instruction file has the following basic structure, where the `output`, `data_paths`, `general` and `apis` keywords are the only top-level keywords expected by the `RawLidarDemGenerator`, `HydrologicDemGenerator` and `RoughnessLengthGenerator` classes. While the `RiverBathymetryGenerator`, and `DrainBathymetryGenerator` classes each expect the additional keyword `rivers`, and `drains` respectively.
 
 ```
 {
