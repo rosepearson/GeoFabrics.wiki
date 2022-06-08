@@ -2,7 +2,7 @@
   * [Package Install Instructions](https://github.com/rosepearson/GeoFabrics/wiki/Package-Install-Instructions)
   * [Package Requirements](https://github.com/rosepearson/GeoFabrics/wiki/Requirements)
 * [Basic Usage instructions](https://github.com/rosepearson/GeoFabrics/wiki/Basic-Usage-instructions)
-  * [Instruction file contents](https://github.com/rosepearson/GeoFabrics/wiki)
+  * [Instruction file contents](https://github.com/rosepearson/GeoFabrics/wiki/Instruction-file-contents)
   * [netCDF output file contents](https://github.com/rosepearson/GeoFabrics/wiki/netCDF-output-file-contents)
 * [River Bathymetry Estimation](https://github.com/rosepearson/GeoFabrics/wiki/River-Bathymetry-Estimation)
   * [River Geometry Characterisation](https://github.com/rosepearson/GeoFabrics/wiki/River-Geometry-Characterisation)
