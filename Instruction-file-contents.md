@@ -1,7 +1,8 @@
-The `LidarDemGenerator`, `BathymetryDemGenerator`, `RiverBathymetryGenerator`, `DrainBathymetryGenerator` classes in the geofabrics `processor` module accept the contents of a JSON `instruction` file as a dictionary. This page briefly details the supported instruction file structure and key-words before providing links to different example instruction files.
+The `processor` module classes accept the contents of a JSON instruction file as a dictionary. This page briefly details the expected instruction file structure and supported keywords for each class before providing links to different example instruction files. 
+ `RawLidarDemGenerator`, `HydrologicDemGenerator`, `RiverBathymetryGenerator`, `DrainBathymetryGenerator`, `RoughnessLengthGenerator` classes.
 
 # Basic structure
-The instruction file has the following basic structure, where the `output`, `data_paths`, `general` and `apis` keywords are the only top-level keywords expected by the `LidarDemGenerator` and `BathymetryDemGenerator` classes. While the `RiverBathymetryGenerator` and `DrainBathymetryGenerator` classes each expect the additional keyword `rivers` and `drains` respectively.
+The instruction file has the following basic structure, where the `output`, `data_paths`, `general` and `apis` keywords are the only top-level keywords expected by the `RawLidarDemGenerator` and `HydrologicDemGenerator` classes. While the `RiverBathymetryGenerator`, `DrainBathymetryGenerator` and `RoughnessLengthGenerator` classes each expect the additional keyword `rivers`, `drains` and `roughness` respectively.
 
 ```
 {
@@ -18,7 +19,7 @@ The instruction file has the following basic structure, where the `output`, `dat
 ```
 
 # Instruction files and `main.py`
-The `main.py` entry point script decides which processor classes to run based on the top-level keyword(s) of the instruction file. The keyword options are `rivers`, `drains` and `dem`, which respectively call through to the `RiverBathymetryGenerator`, `DrainBathymetryGenerator`, and `LidarDemGenerator` or `BathymetryDemGenerator`. If multiple keywords are included in the instruction file, each related processor class is called in the order of `rivers`, `drains` and `dem`.
+The `main.py` entry point script decides which processor classes to run based on the top-level keyword(s) of the instruction file. The keyword options are `rivers`, `drains`, `dem` and `roughness`, which respectively call through to the `RiverBathymetryGenerator`, `DrainBathymetryGenerator`, `LidarDemGenerator` and `HydrologicDemGenerator`, and `RoughnessLengthGenerator`. If multiple keywords are included in the instruction file, each related processor class is called in the order of `rivers`, `drains`, `dem` and `roughness`.
 
 
 Below is an example of a single instruction file which will trigger the `RiverBathymetryGenerator`, `DrainBathymetryGenerator` and `LidarDemGenerator` classes to run in turn and produce a DEM with ocean, river and drain bathymetry included.
@@ -40,6 +41,12 @@ Below is an example of a single instruction file which will trigger the `RiverBa
     "drains":  { ... }   
     },
 "dem": {
+    "output": { ... },
+    "data_paths": { ... },
+    "apis": { ... },
+    "general": { ... }
+    },
+"roughness": {
     "output": { ... },
     "data_paths": { ... },
     "apis": { ... },
@@ -93,7 +100,7 @@ The `general` section controls the code flow of the `GeoFabricsGenerator`. Defau
 * `lidar_interpolation_method` [Optional - Default is `idw`, `str`] - Defines what interpolation method to apply where there is LiDAR or reference DEM data. The options are: `idw`, `mean`, `median`, `min`, `max`, `std`, and `count`. `idw` for [inverse distance weighted](https://en.wikipedia.org/wiki/Inverse_distance_weighting#:~:text=Inverse%20distance%20weighting%20(IDW)%20is,available%20at%20the%20known%20points.), or `mean` for taking the arithmetic mean, or `median` for the arithmetic median, `min` for taking the minimum value, `max` for taking the maximum value, `std` for returning the standard deviation of the elevations, and `count` for returning the number of points in that grid cell.
 * `elevation_range` [Optional - Default is `None`, `list`] - A list of the form `[minimum_elevation, maximum_elevation]`, where the `minimum_elevation` and `maximum_elevation` values define the range of allowable elevations. If this is not defined then all elevations are kept.
 
-# Specilist instructions
+# Specialist instructions
 The following specialist instructions are only used by some of the processor classes.
 
 ## `rivers` [required by `RiverBathymetryGenerator`]
@@ -116,6 +123,10 @@ The `rivers` section is required if generating river bathymetry estimates. It's 
 * `cross_section_spacing` [Required `float`] - The along channel spacing to estimate river bathymetry at.
 
 * `width_centre_smoothing` [Required `float`] - The amount to smooth the estimated aligned channel by. 
+
+## `drains` [required by `DrainBathymetryGenerator`]
+The `drains` section is required if incorporating drains from Open Street Mat (OSM). It's presence will trigger `main.py` to create and run an instance of the DrainBathymetryGeneratorclass. 
+* `width` [Required `flat`] - The width assumed for the OSM drains and streams.
 
 ## `drains` [required by `DrainBathymetryGenerator`]
 The `drains` section is required if incorporating drains from Open Street Mat (OSM). It's presence will trigger `main.py` to create and run an instance of the DrainBathymetryGeneratorclass. 
