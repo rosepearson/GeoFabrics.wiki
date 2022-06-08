@@ -1,5 +1,4 @@
 The `processor` module classes accept the contents of a JSON instruction file as a dictionary. This page briefly details the expected instruction file structure and supported keywords for each class before providing links to different example instruction files. 
- `RawLidarDemGenerator`, `HydrologicDemGenerator`, `RiverBathymetryGenerator`, `DrainBathymetryGenerator`, `RoughnessLengthGenerator` classes.
 
 # Basic structure
 The instruction file has the following basic structure, where the `output`, `data_paths`, `general` and `apis` keywords are the only top-level keywords expected by the `RawLidarDemGenerator`, `HydrologicDemGenerator` and `RoughnessLengthGenerator` classes. While the `RiverBathymetryGenerator`, and `DrainBathymetryGenerator` classes each expect the additional keyword `rivers`, and `drains` respectively.
@@ -90,7 +89,7 @@ The `apis` keyword is optional. It's contents specifies the data services where 
    ii. `land` or `bathymetry_contours` [Optional] - These are the accepted vector values. Both are optional, although there is not point specifying your API key if you are not going to specify one of these layers to download. In either case you should then specify a `layer` and optionally the `geometry_name` of that layer. See [geoapis: Basic Usage](https://github.com/niwa/geoapis/wiki/Basic-Usage) for more details on the `geometry_name`. The `layer` is the unique identifier in the URL when you view the dataset on the dataservice. (i.e. `51153` for an example of a [land](https://data.linz.govt.nz/layer/51153-nz-coastlines-and-islands-polygons-topo-150k/) vector on the LINZ LDS, or `50448` for and example of a [bathymetry_contours](https://data.linz.govt.nz/layer/50448-depth-contour-polyline-hydro-190k-1350k/).
 
 ## General
-The `general` section controls the code flow of the `GeoFabricsGenerator`. Defaults exist for all values. The accepted keywords include: 
+The `general` section controls the general code flow of the `RawLidarDemGenerator`, `HydrologicDemGenerator`, and `RoughnessLengthGenerator` classes. Defaults exist for all values. The accepted keywords include: 
 `verbose`, `set_dem_shoreline`, `bathymetry_contours_z_label`, `drop_offshore_lidar`, `lidar_classifications_to_keep`.
 * `set_dem_shoreline` [Optional - Default is True, `bool`] - Bool that specifies if the background DEM (is added) is set to zero or not where in the foreshore. 
 * `bathymetry_contours_z_label` [Optional - Default is `None` (`null` in JSON, `str`] - String defining the column label of vector data containing the contour depth information. If not specified it is assumed that the depth information is included in the polyline geometry.
@@ -123,10 +122,6 @@ The `rivers` section is required if generating river bathymetry estimates. It's 
 * `cross_section_spacing` [Required `float`] - The along channel spacing to estimate river bathymetry at.
 
 * `width_centre_smoothing` [Required `float`] - The amount to smooth the estimated aligned channel by. 
-
-## `drains` [required by `DrainBathymetryGenerator`]
-The `drains` section is required if incorporating drains from Open Street Mat (OSM). It's presence will trigger `main.py` to create and run an instance of the DrainBathymetryGeneratorclass. 
-* `width` [Required `flat`] - The width assumed for the OSM drains and streams.
 
 ## `drains` [required by `DrainBathymetryGenerator`]
 The `drains` section is required if incorporating drains from Open Street Mat (OSM). It's presence will trigger `main.py` to create and run an instance of the DrainBathymetryGeneratorclass. 
