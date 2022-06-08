@@ -4,7 +4,7 @@
 * [Basic Usage instructions](https://github.com/rosepearson/GeoFabrics/wiki/Basic-Usage-instructions)
   * [Instruction file contents](https://github.com/rosepearson/GeoFabrics/wiki)
   * [netCDF output file contents](https://github.com/rosepearson/GeoFabrics/wiki/netCDF-output-file-contents)
-* [River Bathymetry Estimation](https://github.com/rosepearson/GeoFabrics/wiki/River-Bathymetry)
+* [River Bathymetry Estimation](https://github.com/rosepearson/GeoFabrics/wiki/River-Bathymetry-Estimation)
   * [River Geometry Characterisation](https://github.com/rosepearson/GeoFabrics/wiki/River-Geometry-Characterisation)
   * [Bathymetry Estimation Validation](https://github.com/rosepearson/GeoFabrics/wiki/Bathymetry-Estimation-Validation)
 * [Roughness Length Estimation](https://github.com/rosepearson/GeoFabrics/wiki/Roughness-length-estimation)
