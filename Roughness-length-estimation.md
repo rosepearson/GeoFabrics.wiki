@@ -12,3 +12,4 @@ The standard deviation and mean height are calculated by filtering the LiDAR poi
  
 The rational used for this equation is that standard deviation indicates roughness when the height variations of the points is close to the ground, but in instances of a building or forest the roof / canopy standard deviation is not relevant to the ground level roughness. In this case the structure height is used as a proxy instead.  
 
+Initial values of a=3, b=6, and c=10 have been used. These will be tuned in future.
