@@ -12,6 +12,7 @@ The river bathymetry of a given channel is estimated in several stages:
 A basic validation of the approach has been preformed as described at [Bathymetry estimate validation](https://github.com/rosepearson/GeoFabrics/wiki/Bathymetry-Estimation-Validation)
 
 ## The pipeline including incorporation into a DEM
+__*There is also an alternative pipeline were Open Street Maps is used to provide an  aligned river centreline. This removes the need for the alignment step.*__
 The full pipeline of estimating river bathymetry data through including it in a DEM is shown below. 
 ![image](https://user-images.githubusercontent.com/22883860/161165653-fc39fbff-91d9-4d95-9b29-ca31cc61ff1a.png)
 
