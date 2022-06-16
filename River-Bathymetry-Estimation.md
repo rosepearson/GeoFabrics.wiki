@@ -27,7 +27,7 @@ Flow and friction at each river environment classification (REC) version 1 reach
 * _Friction_ is estimated for use in the uniform flow theory approach using [USGS tables](https://pubs.usgs.gov/sir/2006/5108/pdf/sir20065108.pdf) that map river type to n.  The REC version 1 bed sediment classification is used as a proxy for reach type. It is a weighted average of proportional cover of bed sediment using categories: 1–mud; 2–sand; 3–fine gravel; 4–coarse gravel; 5–cobble; 6–boulder; 7–bedrock, predicted from a boosted regression tree model. 
 
 # 3. Depth estimation equations
-Two equations based on different hydrologic assumptions as used to calculate depth given river width, slope, flow and in one case bed friction. 
+Two equations based on different hydrologic assumptions as used to calculate depth given river width, slope, flow and in one case bed friction. Currently a minimum slope of 0.01% is assumed. Any slopes less than this are replaced by this slope.
 
 ## Uniform flow theory
 This is based on the published approach [Estimating River Channel Bathymetry in Large Scale Flood Inundation Models](https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2020WR028301) by Neal et al (or on [sharepoint](https://niwa.sharepoint.com/sites/FloodResilienceAotearoa/NationalFloodMapping/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FFloodResilienceAotearoa%2FNationalFloodMapping%2FShared%20Documents%2FReference%20Papers%2FRiver%20Bathymetry%2FNeal%20et%20al%20WRR%202021%20channel%20bathymetry%2Epdf&parent=%2Fsites%2FFloodResilienceAotearoa%2FNationalFloodMapping%2FShared%20Documents%2FReference%20Papers%2FRiver%20Bathymetry) for those with access).
