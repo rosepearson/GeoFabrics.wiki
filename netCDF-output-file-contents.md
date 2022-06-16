@@ -29,7 +29,7 @@ The ground elevation as estimated in each pixel.
 ## `source_class` or __source classification__ layer
 The source of the data used to produce an estimate in each pixel.
 
-![image](https://user-images.githubusercontent.com/22883860/164345963-35994ea6-d2aa-4680-b336-518070d89037.png)
+![image](https://user-images.githubusercontent.com/22883860/174054932-30dd47d5-2519-4867-ab6b-32db7205e687.png)
 
 ## `zo` or __roughness length__ layer
 The roughness length (a measure of friction experienced by water as it flows) estimate in each pixel.
