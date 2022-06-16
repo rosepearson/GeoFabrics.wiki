@@ -109,6 +109,7 @@ The following specialist instructions are only used by some of the processor cla
 ## `rivers` [required by `RiverBathymetryGenerator`]
 The `rivers` section is required if generating river bathymetry estimates. It's presence will trigger `main.py` to create and run an instance of the RiverBathymetryGenerator class. These values define the river channel of interest and some of its geometric properties.
 * `channel_rec_id` [Required `int`] - The REC `nzsegment` reach ID of the river channel's most downstream reach segment.
+* `osm_id` [Optional `str`] - If specified this is used to auto-align the coarse REC channel to the river.
 * `channel_area_threshold` [Required `float`] - Used to determine how far upstream to trace the channel. Defines the minimum reach `CUM_AREA` to include.
 
 * `rec_file` [Required `str`] - The path to the REC file defining river reaches to use.
