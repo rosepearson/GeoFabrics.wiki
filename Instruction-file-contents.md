@@ -76,8 +76,8 @@ The `data_paths` specify the local location where data is to read from or writte
 * `result_geofabric` [Optional with default of `generated_geofabric.nc` in the `local_cache`. `str`] - The location to save the geofabric with hydrologically conditioned DEM and roughness layers to.
 * `raw_dem` [Optional with default of `dem.nc` in the `local_cache`. `str`] - The DEM generated from just LiDAR and any specified reference DEM. 
 * `raw_dem_extents` [Optional with default of `raw_extents.geojson` in the `local_cache`. `str`] - The extents of pixels with values in the raw DEM. 
-* `lidar` [Optional and only used if 'open topography' is not specified as an API. `list`] - The location of a local copy of one or more LiDAR tiles.
-* `land` [Only optional if `land` is specified in `apis`. `str`] - The location of a local copy of a polygon defining the land (i.e. [NZ Coastline](https://data.linz.govt.nz/layer/51153-nz-coastlines-and-islands-polygons-topo-150k/)). 
+* `lidar` [Optional and only used if 'open topography' is not specified as an API. `list`] - The location of a local copy of one or more LiDAR tiles. By preference defined in the `apis` section.
+* `land` [Only optional if `land` is specified in `apis`. `str`] - The location of a local copy of a polygon defining the land (i.e. [NZ Coastline](https://data.linz.govt.nz/layer/51153-nz-coastlines-and-islands-polygons-topo-150k/)). By preference defined in the `apis` section.
 * `bathymetry_contours` [Optional `list`] - The location of any local vector data defining the bathymetry contours (i.e. [NZ Depth Contours](https://data.linz.govt.nz/layer/50448-depth-contour-polyline-hydro-190k-1350k/)). 
 * `river_bathymetry` [Optional, but required if `river_polygons` is specified `list`] - The location of any local vector data defining the river bathymetry point measurements. 
 * `river_polygons` [Optional, but required if `river_bathymetry` is specified `list`] - The location of any local vector data defining the extents of the associated `river_bathymetry` point measurements. 
