@@ -33,7 +33,7 @@ The `main.py` script is used as an entry point to the library. It determines whi
 
 Each of pipeline class supports slightly different functionality as described below. 
 
-* The `RawLidarDemGenerator` class - Construct a raw DEM from LiDAR tiles. Filter the LiDAR based on the specified ground classifications. This is computationally intensive.
+* The `RawLidarDemGenerator` class - Construct a raw DEM from LiDAR tiles. Filter the LiDAR based on the specified ground classifications. This is computationally intensive. The specified averaging is applied to all LiDAR points within _resolution_ / _sqrt(2)_ of each cell centroid. This ensures all points within the cell are considered. In the case of a reference DEM being used, the linear interpolation is applied to all reference DEM cell centroids within _reference resolution_ x _sqrt(2)_ to ensure all cells will have a value.
 
 * The `RiverBathymetryGenerator` class - Estimate river bathymetry depths from river flows, slopes, frictions and widths along a main channel, where the channel width and slope are estimated from DEM generated from LiDAR. More details at [River Bathymetry estimation](https://github.com/rosepearson/GeoFabrics/wiki/Bathymetry-Estimation).
 
