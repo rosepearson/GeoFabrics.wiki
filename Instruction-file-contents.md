@@ -130,7 +130,7 @@ The `rivers` section is required if generating river bathymetry estimates. It's 
 
 ## `drains` [required by `DrainBathymetryGenerator`]
 The `drains` section is required if incorporating drains from Open Street Mat (OSM). It's presence will trigger `main.py` to create and run an instance of the DrainBathymetryGeneratorclass. 
-* `width` [Required `flat`] - The width assumed for the OSM drains and streams.
+* `widths` [Required `dict`] - The widths respectively assumed for the OSM drains, streams and rivers. i.e. `{"drain": 5, "stream": 7.5, "river": 10}`
 
 ## Benchmarking [only used by `benchmarking.py`]
 The `benchmarking` section is required if running `benchmarking.py`. It defines the `numbers_of_cores` and `chunk_sizes` to iterate over when producing a plot of execution times for various processing settings.
