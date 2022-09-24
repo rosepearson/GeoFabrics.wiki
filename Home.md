@@ -37,9 +37,9 @@ Each of pipeline class supports slightly different functionality as described be
 
 * The `RiverBathymetryGenerator` class - Estimate river bathymetry depths from river flows, slopes, frictions and widths along a main channel, where the channel width and slope are estimated from DEM generated from LiDAR. More details at [River Bathymetry estimation](https://github.com/rosepearson/GeoFabrics/wiki/Bathymetry-Estimation).
 
-* The `DrainBathymetryGenerator` class - Estimate waterway bed elevations from Open Street Maps (OSM). Drains and streams are considered, while rivers are ignored (these are considered in the `RiverBathymetryGenerator` class). In the case of open waterways (i.e. no `tunnel` tag), no increases in elevation are enforced down slope. In the case of closed waterways (i.e. `tunnel` tag), the lowest elevation in the area is taken as the bed elevation.  
+* The `WaterwayBedElevationEstimator` class - Estimate waterway bed elevations from Open Street Maps (OSM). Drains, streams and ditches are always considered, while rivers can be optionally ignored if omitted from the widths dictionary (they can instead be considered in the `RiverBathymetryGenerator` class). In the case of open waterways (i.e. no `tunnel` tag), no increases in elevation are enforced down slope. In the case of closed waterways (i.e. `tunnel` tag), the lowest elevation in the area is taken as the bed elevation.  
 
-* The `HydrologicDemGenerator` class - Construct a new hydrologically conditioned DEM from a raw DEM created by the `RawLidarDemGenerator` class and the specified ocean (from LINZ), river (from `RiverBathymetryGenerator`) and drain (from `DrainBathymetryGenerator`) bathymetry information. 
+* The `HydrologicDemGenerator` class - Construct a new hydrologically conditioned DEM from a raw DEM created by the `RawLidarDemGenerator` class and the specified ocean (from LINZ), river (from `RiverBathymetryGenerator`) and waterways (from `WaterwayBedElevationEstimator`) bathymetry information. 
 
 * The `RoughnessGenerator` class - Add a roughness length layer to a hydrologically conditioned DEM, where the roughness length is related to the mean height and standard deviation of the ground and ground cover LiDAR points in each grid cell. More details at [Roughness length estimation](https://github.com/rosepearson/GeoFabrics/wiki/Roughness-length-estimation).
 
