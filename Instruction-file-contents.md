@@ -9,7 +9,8 @@ The instruction file has the following basic structure, where the `output`, `dat
         "crs": { "horizontal": 2193, "vertical": 7839 },
         "grid_params": { "resolution": 10 },
     },
-    "data_paths": { "cache_path": "path/to/cache", "subfolder": "run_name", "result_dem": results_dem.nc", "catchment_boundary": "catchment.geojson" },
+    "data_paths": { "cache_path": "path/to/cache", "subfolder": "run_name", "result_dem": results_dem.nc",
+                    "catchment_boundary": "catchment.geojson" },
     "apis": { "open_topography": "True", 
               "linz": { "land": { "layers": [51153], "type": "GEOMETRY" }
     }
@@ -95,8 +96,8 @@ The `apis` keyword is optional. It's contents specifies the data services where 
 The `general` section controls the general code flow of the `RawLidarDemGenerator`, `HydrologicDemGenerator`, and `RoughnessLengthGenerator` classes. Defaults exist for all values. The accepted keywords include: `set_dem_shoreline`, `bathymetry_contours_z_label`, `drop_offshore_lidar`, `lidar_classifications_to_keep`.
 * `set_dem_shoreline` [Optional - Default is True, `bool`] - Bool that specifies if the background DEM (is added) is set to zero or not where in the foreshore. 
 * `bathymetry_contours_z_label` [Optional - Default is `None` (`null` in JSON, `str`)] - String defining the column label of vector data containing the contour depth information. If not specified it is assumed that the depth information is included in the polyline geometry.
-* `bathymetry_points_type` [Optional - Default is `None` (`null` in JSON, `list`)] - A list of strings defining the type of water body represented by each of the corresponding estimated bathymentry points/polygon files. Options include `rivers` and `drains`.
-* `bathymetry_points_z_labels` [Optional - Default is `None` (`null` in JSON, `list`)] - A list of strings defining the z labels used in the corresponding estimated bathymentry points/polygon files. If `None` is specified the z labels are all assumed to be `depths`.
+* `bathymetry_points_type` [Optional - Default is `None` (`null` in JSON, `list`)] - A list of strings defining the type of water body represented by each of the corresponding estimated bathymetry points/polygon files. Options include `rivers`, `fans` and `waterways`.
+* `bathymetry_points_z_labels` [Optional - Default is `None` (`null` in JSON, `list`)] - A list of strings defining the z labels used in the corresponding estimated bathymentry points/polygon files. If `None` is specified the z labels are all assumed to be `elevation`. If using estimated river, fan and waterway data common values include: `bed_elevation_Neal_et_al`, `bed_elevation_Rupp_and_Smart` and `elevation`.
 * `drop_offshore_lidar` [Optional - Default is True, `bool`] - Bool defining if offshore LiDAR is discarded or kept. See to True if their is offshore LiDAR that reflects the ocean surface.
 * `lidar_classifications_to_keep` [Optional - Default is [2], `list`] - list defining if LiDAR points are filtered to retain only those points with the specified classification values. The standard LAS/LAZ classification values can be found at [LAS 1.4 specifications](https://www.asprs.org/wp-content/uploads/2010/12/LAS_1_4_r13.pdf). The subset of classifications used can also be found in the survey summary for Open topography datasets (i.e. [Wellington_2013](https://cloud.sdsc.edu/v1/AUTH_opentopography/www/metadata/WellingtonLidarSurveySummary.pdf), or [NZ20_Westport](https://object.cloud.sdsc.edu/v1/AUTH_opentopography/www/metadata/NZ20_Westport_metadata.pdf)).
 * `interpolation_method` [Optional - Default is `None` (`null` in JSON), `str`] - Defines what interpolation method, if any, to apply to any missing values in the raster (were there is no LiDAR on land, or offshore if no Bathymetry has been supplied). The options are `None` for no interpolation, or `linear`, `nearest` or `cubic`.
