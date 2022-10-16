@@ -9,3 +9,12 @@ The river environment classification networks published in Aotearoa New Zealand 
 A reach friction and flow value is also expected for each reach. These should be added to the networks as additional columns. Where:
 * flow - the mean annual flow per reach
 * friction - the Manning's n friction per reach.
+
+# Example 
+Code for cleaning up REC1 and also combining it with a CSV of flows and frictions and reach ids.
+```
+rec1=geopandas.read_file(r"path\to\rec1.shp")
+flow_and_friction=pandas.read_csv(r"path\to\bathy_dn1.csv.gz")
+
+
+
