@@ -31,6 +31,7 @@ rec1_out[['nzreach', 'n', 'flow']] = flow_and_friction
 rec1_out['NZREACH']==rec1_out['nzreach']
 
 rec1_out=rec1_out.to_crs(2193)
+rec1_out.to_file('path\to\rec1_flow_and_friction.shp')
 
 ```
 
