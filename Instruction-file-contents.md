@@ -66,7 +66,8 @@ The `output` section contains information about the resolution and CRS of the DE
 ## Processing [Required]
 The `processing` section contains information used by `Dask` to allocate CPU cores and to chunk up the DEM into separate processing tasks.  
 * `chunk_size` [Default is `None`] - This is the number of DEM pixels to have in each chunk of the DEM that is processed separately. This will equate to a square area with sides of `resolution` x `chunk_size`. Reduce the chunk size if you are getting memory errors in the log file. A good initial value is 1 to 1.5x a single LiDAR tile (i.e. a 1km x 1km Lidar tile with a resolution of 10m will equate to a `chunk_size` of 100). The default is `None`, which will only work if their is only one LiDAR file being processed.
-* `number_of_cores` [Default is 1] - The numbe of separate CPU cores or processes to run at the same time. This should not exceed the number of cores on your device. If running on your own device (i.e. not NeSI), it can be good to leave 1-2 cores unused by `geofabrics` for other background tasks.
+* `number_of_cores` [Default is 1] - The number of separate CPU cores or processes to run at the same time. This should not exceed the number of cores on your device. If running on your own device (i.e. not NeSI), it can be good to leave 1-2 cores unused by `geofabrics` for other background tasks.
+* `memory_limit` [Default is 10GBi] - The maimum memory to be used by a single `Dask` task.
 
 ## Data Paths [Required]
 The `data_paths` specify the local location where data is to read from or written to. All paths should be a forward-slash separated file path. All `data_path` aside from the `local_cache` should be relative to the `local_cache` or absolute paths. Accepted keywords are:
@@ -94,28 +95,31 @@ The `apis` keyword is optional. It's contents specifies the data services where 
 
 ## General
 The `general` section controls the general code flow of the `RawLidarDemGenerator`, `HydrologicDemGenerator`, and `RoughnessLengthGenerator` classes. Defaults exist for all values. The accepted keywords include: `set_dem_shoreline`, `bathymetry_contours_z_label`, `drop_offshore_lidar`, `lidar_classifications_to_keep`.
-* `set_dem_shoreline` [Optional - Default is True, `bool`] - Bool that specifies if the background DEM (is added) is set to zero or not where in the foreshore. 
 * `bathymetry_contours_z_label` [Optional - Default is `None` (`null` in JSON, `str`)] - String defining the column label of vector data containing the contour depth information. If not specified it is assumed that the depth information is included in the polyline geometry.
 * `bathymetry_points_type` [Optional - Default is `None` (`null` in JSON), `list`] - A list of strings defining the type of water body represented by each of the corresponding estimated bathymetry points/polygon files. Options include `rivers`, `fans` and `waterways`.
 * `bathymetry_points_z_labels` [Optional - Default is `None` (`null` in JSON), `list`] - A list of strings defining the z labels used in the corresponding estimated bathymentry points/polygon files. If `None` is specified the z labels are all assumed to be `elevation`. If using estimated river, fan and waterway data common values include: `bed_elevation_Neal_et_al`, `bed_elevation_Rupp_and_Smart` and `elevation`.
-* `drop_offshore_lidar` [Optional - Default is True, `bool`] - Bool defining if offshore LiDAR is discarded or kept. See to True if their is offshore LiDAR that reflects the ocean surface.
+* `drop_offshore_lidar` [Optional - Default is True, `bool`] - Bool defining if offshore LiDAR is discarded or kept. See to True if their is offshore LiDAR that reflects the ocean surface. Also Bool that specifies if the background DEM (is added) is set to zero or not where in the foreshore. 
 * `lidar_classifications_to_keep` [Optional - Default is [2], `list`] - list defining if LiDAR points are filtered to retain only those points with the specified classification values. The standard LAS/LAZ classification values can be found at [LAS 1.4 specifications](https://www.asprs.org/wp-content/uploads/2010/12/LAS_1_4_r13.pdf). The subset of classifications used can also be found in the survey summary for Open topography datasets (i.e. [Wellington_2013](https://cloud.sdsc.edu/v1/AUTH_opentopography/www/metadata/WellingtonLidarSurveySummary.pdf), or [NZ20_Westport](https://object.cloud.sdsc.edu/v1/AUTH_opentopography/www/metadata/NZ20_Westport_metadata.pdf)).
 * `interpolation_method` [Optional - Default is `None` (`null` in JSON), `str`] - Defines what interpolation method, if any, to apply to any missing values in the raster (were there is no LiDAR on land, or offshore if no Bathymetry has been supplied). The options are `None` for no interpolation, or `linear`, `nearest` or `cubic`.
 * `lidar_interpolation_method` [Optional - Default is `idw`, `str`] - Defines what interpolation method to apply where there is LiDAR or reference DEM data. The options are: `idw`, `mean`, `median`, `linear`, `min`, `max`, `std`, and `count`. `idw` for [inverse distance weighted](https://en.wikipedia.org/wiki/Inverse_distance_weighting#:~:text=Inverse%20distance%20weighting%20(IDW)%20is,available%20at%20the%20known%20points.), or `mean` for taking the arithmetic mean, `median` for the arithmetic median, `linear` for linear interpolation as calculated by `scipy.interpolate.griddata`, `min` for taking the minimum value, `max` for taking the maximum value, `std` for returning the standard deviation of the elevations, and `count` for returning the number of points in that grid cell.
 * `elevation_range` [Optional - Default is `None`, `list`] - A list of the form `[minimum_elevation, maximum_elevation]`, where the `minimum_elevation` and `maximum_elevation` values define the range of allowable elevations. If this is not defined then all elevations are kept.
+* `download_limit_gbytes` [Optional - default `100`, float] - The maximum amount of LiDAR data to download locally. If the region specified covers more LiDAR the process will not run.  
 
 # Specialist instructions
 The following specialist instructions are only used by some of the processor classes.
 
 ## `rivers` [required by `RiverBathymetryGenerator`]
 The `rivers` section is required if generating river bathymetry estimates. It's presence will trigger `main.py` to create and run an instance of the RiverBathymetryGenerator class. These values define the river channel of interest and some of its geometric properties.
-* `channel_rec_id` [Required `int`] - The REC `nzsegment` reach ID of the river channel's most downstream reach segment.
-* `osm_id` [Optional `str`] - If specified this is used to auto-align the coarse REC channel to the river.
+
 * `channel_area_threshold` [Required `float`] - Used to determine how far upstream to trace the channel. Defines the minimum reach `CUM_AREA` to include.
 
-* `rec_file` [Required `str`] - The path to the REC file defining river reaches to use.
-* `flow_file` [Required `str`] - The path to the flow file defining flow and friction along the REC defined reaches.
+* `network_id` [Required `int`] - The REC `nzsegment` reach ID of the river channel's most downstream reach segment.
+* `network_file` [Required `str`] - The path to the REC file defining river reaches to use and associated flow and friction information.
+* `network_columns` [Required `dict`] - A dictionary of pairing the column names of the network_file to the required keys of `id`, `to_node`, `from_node`, `flow`, `mannings_n`, and `area`.
 
+* `area_threshold` {Required `float`] - Defines the catchment area threshold to stop modelling the river properties below. I.e. only model reaches with catchment areas greater than the threshold.
+
+* `river_corridor_width` [Required `float`] - The width to consider when determining the river width and slope. This defines the width of the DEMs used for determining the river properties. 
 * `min_bank_height` [Required `float`] - The minimum bank height to try detect. This should be larger than the LiDAR survey vertical precision. 
 * `max_bank_height` [Required `float`] - The maximum height to detect banks up to before considering them cliffs. 
 
@@ -123,11 +127,12 @@ The `rivers` section is required if generating river bathymetry estimates. It's 
 
 * `max_channel_width` [Required `float`] - The maximum expected width of the channel in metres.
 * `min_channel_width` [Required `float`] - The minimum expected width of the channel in metres.
-* `rec_alignment_tolerance` [Required `float`] - The maximum miss-alignment between the REC defined channel and the actual channel.
 
 * `cross_section_spacing` [Required `float`] - The along channel spacing to estimate river bathymetry at.
 
-* `width_centre_smoothing` [Required `float`] - The amount to smooth the estimated aligned channel by. 
+* `osm_id` [Optional `str`] - If specified this is used to auto-align the coarse REC channel to the river.
+* `network_alignment_tolerance` [Required if no `osm_id`, `float`] - The maximum miss-alignment between the REC defined channel and the actual channel. Required if the `osm_id` is not provided.
+* `width_centre_smoothing` [Required if no `osm_id`, `float`] - The amount to smooth the estimated aligned channel by. 
 
 ## `waterways` [required by `WaterwayBedElevationEstimator`]
 The `drains` section is required if incorporating drains from Open Street Mat (OSM). It's presence will trigger `main.py` to create and run an instance of the WaterwayBedElevationEstimator class. 
