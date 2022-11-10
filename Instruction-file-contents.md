@@ -11,8 +11,9 @@ The instruction file has the following basic structure, where the `output`, `dat
     },
     "data_paths": { "cache_path": "path/to/cache", "subfolder": "run_name", "result_dem": results_dem.nc",
                     "catchment_boundary": "catchment.geojson" },
-    "apis": { "open_topography": "True", 
-              "linz": { "land": { "layers": [51153], "type": "GEOMETRY" }
+    "apis": { "raster": { "open_topography": "True" }, 
+              "vector": {"linz": { "land": { "layers": [51153], "type": "GEOMETRY" } },
+              "raster": {"linz": {"reference_dems": {"layers": [51768]} )
     }
     "general": { ... }
 }
@@ -88,11 +89,13 @@ The `data_paths` specify the local location where data is to read from or writte
 ## APIs [Optional]
 the `apis` keyword and contents is optional and only specified if data is being pulled from remote locations.
 The `apis` keyword is optional. It's contents specifies the data services where data is to be read from. Accepted `apis` keywords are:
-1. `open_topography` - Use this keyword if LiDAR data is to be pulled from [OpenTopography](https://opentopography.org/). This must be followed by a dictionary containing a single (_note support for multiple datasets will be added in time - please create an issue if you need this now_) LiDAR dataset to download as a key (i.e. `"open_topography": { "NZ18_Banks": true }`. In the case that the `.LAZ` files for a dataset do not contain full datum information (i.e. [Wellington_2013](https://portal.opentopography.org/datasetMetadata?otCollectionID=OT.042017.2193.2)), you can specify the `.LAZ` CRS information using `"open_topography": { "Wellington_2013": { "crs": { "horizontal": 2193, "vertical": 7839 } } }`.
-2. `linz` or `lris` - Specify these if you want vector data to be downloaded from either the LINZ or LRIS Data Service. These requires the same keywords.
+1. `lidar`: `open_topography` - Use this keyword if LiDAR data is to be pulled from [OpenTopography](https://opentopography.org/). This must be followed by a dictionary containing a single (_note support for multiple datasets will be added in time - please create an issue if you need this now_) LiDAR dataset to download as a key (i.e. `"open_topography": { "NZ18_Banks": true }`. In the case that the `.LAZ` files for a dataset do not contain full datum information (i.e. [Wellington_2013](https://portal.opentopography.org/datasetMetadata?otCollectionID=OT.042017.2193.2)), you can specify the `.LAZ` CRS information using `"open_topography": { "Wellington_2013": { "crs": { "horizontal": 2193, "vertical": 7839 } } }`.
+2. `vector`: `linz` or `lris` or `stats_nz` - Specify these if you want vector data to be downloaded from either the LINZ or LRIS Data Service. These requires the same keywords.
    i. `key` - This is mandatory for both and should contain `YOUR_API_KEY` for that data service as a string.
    ii. `land` or `bathymetry_contours` [Optional] - These are the accepted vector values. Both are optional, although there is not point specifying your API key if you are not going to specify one of these layers to download. In either case you should then specify a `layer` and optionally the `geometry_name` of that layer. See [geoapis: Basic Usage](https://github.com/niwa/geoapis/wiki/Basic-Usage) for more details on the `geometry_name`. The `layer` is the unique identifier in the URL when you view the dataset on the dataservice. (i.e. `51153` for an example of a [land](https://data.linz.govt.nz/layer/51153-nz-coastlines-and-islands-polygons-topo-150k/) vector on the LINZ LDS, or `50448` for and example of a [bathymetry_contours](https://data.linz.govt.nz/layer/50448-depth-contour-polyline-hydro-190k-1350k/).
-
+3. `raster`: `linz` or `lris` or `stats_nz` - Specify the rater layer to download and 
+   i. `key` - This is mandatory for both and should contain `YOUR_API_KEY` for that data service as a string. For a raster it must be a manual key.
+   ii. `reference_dems` [Optional] - This is the accepted raster value. You should specify a `layer`. See [geoapis: Basic Usage](https://github.com/niwa/geoapis/wiki/Basic-Usage) for more details. The `layer` is the unique identifier in the URL when you view the dataset on the dataservice. (i.e. `51768` for an example of a [reference_dems](https://data.linz.govt.nz/layer/51768-nz-8m-digital-elevation-model-2012/).
 ## General
 The `general` section controls the general code flow of the `RawLidarDemGenerator`, `HydrologicDemGenerator`, and `RoughnessLengthGenerator` classes. Defaults exist for all values. The accepted keywords include: `set_dem_shoreline`, `bathymetry_contours_z_label`, `drop_offshore_lidar`, `lidar_classifications_to_keep`.
 * `bathymetry_contours_z_label` [Optional - Default is `None` (`null` in JSON, `str`)] - String defining the column label of vector data containing the contour depth information. If not specified it is assumed that the depth information is included in the polyline geometry.
