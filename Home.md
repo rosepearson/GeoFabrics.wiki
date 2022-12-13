@@ -1,7 +1,7 @@
 Welcome to the GeoFabrics wiki!
 
 # Introduction
-The `GeoFabrics` and associated sub-packages include routines and classes for combining point (i.e. LiDAR), vector (i.e. catchment of interest, infrastructure) and raster (i.e. reference DEM) to generate a hydrologically conditioned raster layer, and a roughness length raster layer. This work has been initiated under the Endeavour funded [Mā te haumaru ō te wai](https://niwa.co.nz/natural-hazards/research-projects/m%C4%81-te-haumaru-%C5%8D-te-wai-increasing-flood-resilience-across-aotearoa-0) (Increasing flood resilience across Aotearoa) project.
+The `GeoFabrics` and associated sub-packages include routines and classes for combining point (i.e. LiDAR), vector (i.e. catchment of interest, infrastructure) and raster (i.e. coarse DEM) to generate a hydrologically conditioned raster layer, and a roughness length raster layer. This work has been initiated under the Endeavour funded [Mā te haumaru ō te wai](https://niwa.co.nz/natural-hazards/research-projects/m%C4%81-te-haumaru-%C5%8D-te-wai-increasing-flood-resilience-across-aotearoa-0) (Increasing flood resilience across Aotearoa) project.
 
 Support has been added for distributed computing environments using Dask, so that DEM generation can be spread across many processors.
 
@@ -33,7 +33,7 @@ The `main.py` script is used as an entry point to the library. It determines whi
 
 Each of pipeline class supports slightly different functionality as described below. 
 
-* The `RawLidarDemGenerator` class - Construct a raw DEM from LiDAR tiles. Filter the LiDAR based on the specified ground classifications. This is computationally intensive. The specified averaging is applied to all LiDAR points within _resolution_ / _sqrt(2)_ of each cell centroid. This ensures all points within the cell are considered. In the case of a reference DEM being used, linear interpolation is applied to all reference DEM cell centroids within _reference resolution_ x _sqrt(2)_. This ensures all cells will have a value.
+* The `RawLidarDemGenerator` class - Construct a raw DEM from LiDAR tiles. Filter the LiDAR based on the specified ground classifications. This is computationally intensive. The specified averaging is applied to all LiDAR points within _resolution_ / _sqrt(2)_ of each cell centroid. This ensures all points within the cell are considered. In the case of a coarse DEM being used, linear interpolation is applied to all coarse DEM cell centroids within _coarse resolution_ x _sqrt(2)_. This ensures all cells will have a value.
 
 * The `RiverBathymetryGenerator` class - Estimate river bathymetry depths from river flows, slopes, frictions and widths along a main channel, where the channel width and slope are estimated from DEM generated from LiDAR. More details at [River Bathymetry estimation](https://github.com/rosepearson/GeoFabrics/wiki/Bathymetry-Estimation).
 
