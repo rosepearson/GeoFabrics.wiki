@@ -27,7 +27,7 @@ The ground elevation as estimated in each pixel.
 ![image](https://user-images.githubusercontent.com/22883860/164345622-576ba4cd-1af4-4ac4-8c83-306914a7f671.png)
 
 ## `source_class` or __source classification__ layer
-The source of the data used to produce an estimate in each pixel. _Note is now 'coarse dem' not 'reference dem'_ 
+The source of the data used to produce an estimate in each pixel. _Note is now 'coarse DEM' not 'reference DEM'_ 
 
 ![image](https://user-images.githubusercontent.com/22883860/174054932-30dd47d5-2519-4867-ab6b-32db7205e687.png)
 
