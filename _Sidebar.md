@@ -12,3 +12,4 @@
 * [Testing and GitHub actions](https://github.com/rosepearson/GeoFabrics/wiki/Testing-and-GitHub-Actions)
   * [Performance and Benchmarking](https://github.com/rosepearson/GeoFabrics/wiki/Performance-and-benchmarking)
   * [Spyder IDE Setup](https://github.com/rosepearson/GeoFabrics/wiki/Spyder-IDE-Setup)
+* [Updating Package Distributions](https://github.com/rosepearson/GeoFabrics/wiki/Updating-Package-Distributions)
