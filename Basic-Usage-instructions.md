@@ -6,7 +6,7 @@
 If you haven't yet installed `GeoFabrics`, check out [Package Install Instructions](https://github.com/rosepearson/GeoFabrics/wiki/Package-Install-Instructions).
 
 ## Notes on CLI & entry points
-The GeoFabrics CLI / entry points is desgined to run all the relevant DEM generation pipeline steps for a given instruction file to produce a DEM. The instruction file is checked for the top-level key-words `rivers`, `waterways`, `dem` and `roughness` in that order. These lead to the following processor classes to be called in turn:
+The GeoFabrics CLI / entry points are designed to run all the relevant DEM generation pipeline steps for a given instruction file to produce a DEM. The instruction file is checked for the top-level key-words `rivers`, `waterways`, `dem` and `roughness` in that order. These lead to the following processor classes to be called in turn:
   * If the `rivers` keyword is present the `RiverBathymetryGenerator` processor class is called.
   * If the `waterways` keyword is present the `DrainBathymetryGenerator` processor class is called.
   * If the `dem` keyword is present the `RawLidarDemGenerator`, and `HydrologicDemGenerator` processor classes are called.
@@ -15,7 +15,7 @@ The GeoFabrics CLI / entry points is desgined to run all the relevant DEM genera
 More information about the behaviour of each processing task can be found under [Package structure](https://github.com/rosepearson/GeoFabrics/wiki#package-structure).
 
 # Command Line Interface
-If you have installed geofabrics using `pip` you can use two CLI in a the command line tool within your virtual environment (i.e. conda). Call the following:
+If you have installed geofabrics in a virtual environment you can use two CLI commands in the virtual environment command line (i.e. conda):
 
 ```
 geofabrics_from_file --instructions full\path\to\instruction.json
@@ -28,18 +28,15 @@ geofabrics_from_dict --instructions your_instructions_dictionary
 ```
 
 # Package entry point
-Geofabrics also contrains two main entry points in the __main__ module. These can be accessed in the follow ways from either a virtual environment with GeoFabris installed, or the root folder of the repository
+The Geofabrics CLI entry points are contained in the __main__ module. The main one can be accessed from a virtual environment with GeoFabris installed by:
 
 ```
 python -m geofabrics --instructions full\path\to\instruction.json
 ```
-
-```
-python -m geofabrics.cli_run_from_dict --instructions instruction_dictionary
-```
+The same command can also be used in the root folder of a locally cloned repository. 
 
 # Importing GeoFabrics
-Once installed, the `GeoFabrics` `processor` or `runner` modules can be directly imported and used. A basic code stub looks like:
+Once installed, the `GeoFabrics` `processor` or `runner` modules can be directly imported and used. A basic code stub in a Python interpreter looks like:
 
 ```
 from geofabrics import processor
