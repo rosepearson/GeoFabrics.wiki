@@ -31,11 +31,11 @@ geofabrics_from_dict --instructions your_instructions_dictionary
 Geofabrics also contrains two main entry points in the __main__ module. These can be accessed in the follow ways from either a virtual environment with GeoFabris installed, or the root folder of the repository
 
 ```
-python geofabrics --instructions full\path\to\instruction.json
+python -m geofabrics --instructions full\path\to\instruction.json
 ```
 
 ```
-python geofabrics.cli_run_from_dict --instructions instruction_dictionary
+python -m geofabrics.cli_run_from_dict --instructions instruction_dictionary
 ```
 
 # Importing GeoFabrics
