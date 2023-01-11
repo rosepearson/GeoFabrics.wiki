@@ -5,7 +5,7 @@
 
 If you haven't yet installed `GeoFabrics`, check out [Package Install Instructions](https://github.com/rosepearson/GeoFabrics/wiki/Package-Install-Instructions).
 
-# CLI & entry points
+# Notes on CLI & entry points
 *The entry points runs all the relevant DEM generation pipeline class(es) given an instruction file to produce a DEM. The instruction file is checked for the top-level key-words `rivers`, `waterways`, `dem` and `roughness` in that order. These lead to the following processor classes to be called in turn:
   * If the `rivers` keyword is present the `RiverBathymetryGenerator` processor class is called.
   * If the `waterways` keyword is present the `DrainBathymetryGenerator` processor class is called.
