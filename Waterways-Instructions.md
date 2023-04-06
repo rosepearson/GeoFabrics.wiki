@@ -1,0 +1,1 @@
+These options control behaviour of the riverbed estimation stage and are all grouped under the `waterways` key-value.
