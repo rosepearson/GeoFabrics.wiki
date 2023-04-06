@@ -1,1 +1,1 @@
-These instructions are grouped under the `general` key-value in the instructions for every 
+These options control behaviour of the DEM generation in each stage and are all grouped under the `general` key-value.
