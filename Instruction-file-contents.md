@@ -62,7 +62,7 @@ The options for each section are detailed in different sub-pages:
 * [Waterways Instructions](https://github.com/rosepearson/GeoFabrics/wiki/Waterways-Instructions)
 * [Rivers Instructions](https://github.com/rosepearson/GeoFabrics/wiki/Rivers-Instructions)
 
-## Benchmarking [only used by `benchmarking.py`]
+# Benchmarking [only used by `benchmarking.py`]
 The `benchmarking` section is required if running `benchmarking.py`. It defines the `numbers_of_cores` and `chunk_sizes` to iterate over when producing a plot of execution times for various processing settings.
 * `numbers_of_cores` [Required `list`] - A list of integers that a cycled through for each `number_of_cores` and defines the chunk size applied. This number should not exceed the number of cores on the machine or allocated in a distributed system.
 * `chunk_sizes` [Required `list`] - A list of integers that a cycled through for each `number_of_cores` and defines the chunk size applied.
