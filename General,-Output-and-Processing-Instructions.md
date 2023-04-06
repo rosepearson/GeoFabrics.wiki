@@ -1,7 +1,7 @@
 These options control behaviour associated with the DEM generation in each stage and are all grouped under the `general`, `output` and `processing` key-values.
 
 # General
-The `general` section controls the general code flow of the `RawLidarDemGenerator`, `HydrologicDemGenerator`, and `RoughnessLengthGenerator` classes. Defaults exist for all values. The accepted keywords include: `set_dem_shoreline`, `bathymetry_contours_z_label`, `drop_offshore_lidar`, `lidar_classifications_to_keep`.
+The `general` section controls the general code flow associated with each stage int eh framework for behaviour related to generating and manipulating the DEM. Defaults exist for all values. The accepted options are listed below.
 * `bathymetry_contours_z_label` [Optional - Default is `None` (`null` in JSON, `str`)] - String defining the column label of vector data containing the contour depth information. If not specified it is assumed that the depth information is included in the polyline geometry.
 * `bathymetry_points_type` [Optional - Default is `None` (`null` in JSON), `list`] - A list of strings defining the type of water body represented by each of the corresponding estimated bathymetry points/polygon files. Options include `rivers`, `fans` and `waterways`.
 * `bathymetry_points_z_labels` [Optional - Default is `None` (`null` in JSON), `list`] - A list of strings defining the z labels used in the corresponding estimated bathymentry points/polygon files. If `None` is specified the z labels are all assumed to be `elevation`. If using estimated river, fan and waterway data common values include: `bed_elevation_Neal_et_al`, `bed_elevation_Rupp_and_Smart` and `elevation`.
