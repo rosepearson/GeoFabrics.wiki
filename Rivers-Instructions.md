@@ -22,7 +22,7 @@ These values define the river channel of interest and some of its geometric prop
 * `cross_section_spacing` [Required `float`] - The along channel spacing to estimate river bathymetry at.
 
 * `osm_id` [Optional `str`] - If specified this is used to auto-align the coarse REC channel to the river.
-* `osm_date` [Optional, `str`] - If specified this is used in the OSM query for the river channel. This option is only used if the `osm_id` is specified. An valid example is `2013-01-01T00:00:00Z`.
+* `osm_date` [Optional, `str`] - If specified this is used in the OSM query for the river channel to query for OSM objects that existed at the specified date. This option is only used if the `osm_id` is specified. An valid example is `2013-01-01T00:00:00Z`.
 * `keep_downstream_osm` [Optional `bool`] - If specified and true this means the OSM alignment is used to extend the specified network alignment downstream. It is only used if the `osm_id` is specified.
 
 * `network_alignment_tolerance` [Required if no `osm_id`, `float`] - The maximum miss-alignment between the REC defined channel and the actual channel. Required if the `osm_id` is not provided.
