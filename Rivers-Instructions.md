@@ -1,7 +1,6 @@
-These options control behaviour of the riverbed estimation stage and are all grouped under the `rivers` key-value.
+These options control behaviour of the riverbed estimation stage and are all grouped under the `rivers` key-value. 
 
-## `rivers` [required by `RiverBathymetryGenerator`]
-The `rivers` section is required if generating river bathymetry estimates. It's presence will trigger `main.py` to create and run an instance of the RiverBathymetryGenerator class. These values define the river channel of interest and some of its geometric properties.
+These values define the river channel of interest and some of its geometric properties.
 
 * `channel_area_threshold` [Required `float`] - Used to determine how far upstream to trace the channel. Defines the minimum reach `CUM_AREA` to include.
 
