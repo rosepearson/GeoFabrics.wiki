@@ -5,6 +5,7 @@
   * [Instruction file contents](https://github.com/rosepearson/GeoFabrics/wiki/Instruction-file-contents)
     * [Data Paths and APIs Instructions](https://github.com/rosepearson/GeoFabrics/wiki/Data-Paths-and-APIs-Instructions)
     * [General, Output and Processing Instructions](https://github.com/rosepearson/GeoFabrics/wiki/General,-Output-and-Processing-Instructions)
+    * [Measured Instructions](https://github.com/rosepearson/GeoFabrics/wiki/Measured-Instructions)
     * [Rivers Instructions](https://github.com/rosepearson/GeoFabrics/wiki/Rivers-Instructions)
     * [Waterways Instructions](https://github.com/rosepearson/GeoFabrics/wiki/Waterways-Instructions)
   * [netCDF output file contents](https://github.com/rosepearson/GeoFabrics/wiki/netCDF-output-file-contents)
