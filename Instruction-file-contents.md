@@ -26,6 +26,11 @@ Below is an example of a single instruction file which will trigger the `RiverBa
 
 ```
 { 
+"measured": { 
+    "output": { ... },
+    "data_paths": { ... },
+    "measured": { ... },
+},
 "rivers":  {
     "output": { ... },
     "data_paths": { ... },
@@ -33,7 +38,7 @@ Below is an example of a single instruction file which will trigger the `RiverBa
     "general": { ... },
     "rivers":  { ... }
     },
-"drains":   {
+"waterways":   {
     "output": { ... },
     "data_paths": { ... },
     "apis": { ... },
@@ -61,6 +66,7 @@ The options for each section are detailed in different sub-pages:
 * [Data Paths and APIs Instructions](https://github.com/rosepearson/GeoFabrics/wiki/Data-Paths-and-APIs-instructions)
 * [Waterways Instructions](https://github.com/rosepearson/GeoFabrics/wiki/Waterways-Instructions)
 * [Rivers Instructions](https://github.com/rosepearson/GeoFabrics/wiki/Rivers-Instructions)
+* [Measured Instructions](https://github.com/rosepearson/GeoFabrics/wiki/Measured-Instructions)
 
 # Benchmarking [only used by `benchmarking.py`]
 The `benchmarking` section is required if running `benchmarking.py`. It defines the `numbers_of_cores` and `chunk_sizes` to iterate over when producing a plot of execution times for various processing settings.
