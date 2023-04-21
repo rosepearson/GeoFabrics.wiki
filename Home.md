@@ -25,6 +25,7 @@ Documentation specific to general usage, installation, testing and contribution 
 The following diagram shows the package module and class structures. Inheritance is marked through colour connections, and classes included in other classes in indicated with arrows. The `processor` module contains pipelines that generate DEMs or other outputs based on the contents of instruction files. The `geometry`, `dem` and `bathymetry_estimation` modules contain classes to help with these generation pipelines.
 
 ![image](https://user-images.githubusercontent.com/22883860/174006539-598aff9d-2073-490d-a9a8-ee2f19c29b71.png)
+Note need to update the image with the MeasuredElevationsGenerator
 
 ## DEM generation routines - `processor` module
 The core DEM generation processing chain in `GeoFabrics` is contained in the processor module. The code flow is controlled within the `run` routines of the various pipeline classes (inherited from the same abstract `BaseProcessor` class) based on the contents of an JSON `instruction` file passed in at construction. The [instruction file](https://github.com/rosepearson/GeoFabrics/wiki/Instruction-file-contents) (link to wiki page) specifies the data sources to use during the DEM generation as well as other code flow logic. `Dask` is used to allow parallel processing across many CPU cores hydrologically conditioned DEM from LiDAR with more details under [performance and bench-marking](https://github.com/rosepearson/GeoFabrics/wiki/Performance-and-benchmarking). 
@@ -34,6 +35,8 @@ The `main.py` script is used as an entry point to the library. It determines whi
 Each of pipeline class supports slightly different functionality as described below. 
 
 * The `RawLidarDemGenerator` class - Construct a raw DEM from LiDAR tiles. Filter the LiDAR based on the specified ground classifications. This is computationally intensive. The specified averaging is applied to all LiDAR points within _resolution_ / _sqrt(2)_ of each cell centroid. This ensures all points within the cell are considered. In the case of a coarse DEM being used, linear interpolation is applied to all coarse DEM cell centroids within _coarse resolution_ x _sqrt(2)_. This ensures all cells will have a value.
+
+* The `MeasuredElevationsGenerator` class - Interpolate measured river section elevations such that the interpolated values can be used by the `HydrologicDemGenerator`. Measured river section elevation and delineated riverbanks are required.
 
 * The `RiverBathymetryGenerator` class - Estimate river bathymetry depths from river flows, slopes, frictions and widths along a main channel, where the channel width and slope are estimated from DEM generated from LiDAR. More details at [River Bathymetry estimation](https://github.com/rosepearson/GeoFabrics/wiki/Bathymetry-Estimation).
 
