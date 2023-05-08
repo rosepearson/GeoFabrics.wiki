@@ -2,8 +2,7 @@ These options control behaviour of the riverbed estimation stage and are all gro
 
 These values define the river channel of interest and some of its geometric properties.
 
-* `channel_area_threshold` [Required `float`] - Used to determine how far upstream to trace the channel. Defines the minimum reach `CUM_AREA` to include.
-
+* `cross_section_spacing` [Required `float`] - The spacing upstream between each sampled cross section.
 * `network_id` [Required `int`] - The REC `nzsegment` reach ID of the river channel's most downstream reach segment.
 * `network_file` [Required `str`] - The path to the REC file defining river reaches to use and associated flow and friction information.
 * `network_columns` [Required `dict`] - A dictionary of pairing the column names of the network_file to the required keys of `id`, `to_node`, `from_node`, `flow`, `mannings_n`, and `area`.
@@ -29,5 +28,7 @@ These values define the river channel of interest and some of its geometric prop
 * `width_centre_smoothing` [Required if no `osm_id`, `float`] - The amount to smooth the estimated aligned channel by. 
 
 * `estimate_fan` [Required, `bool` default is `True`] - If `True` a fan polygon and set of bed elevations values will also be estimated representing the river mouth as it flows into the ocean.
+* `sampling_direction` [Optional, `int` default is `-1`] - Defines the relationship between the network line segments and the direction they are sampled. -1 means they are sampled from the upstream end to the downstream end.
+* `upstream_smoothing_factor` [Optional, `int` default is `25`] - Defines the number of adjacent sampled cross sections to smooth the width, threshold and slope between before calculating the depth. The larger the number the greater the smoothing.
 
 
