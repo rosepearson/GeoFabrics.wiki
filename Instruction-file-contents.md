@@ -76,7 +76,7 @@ The `benchmarking` section is required if running `benchmarking.py`. It defines 
 * `delete_dems` [Required `bool`] - If `True` the DEMs generated in each run are deleted.
 
 # Examples
-Check out unit test `instruction` files for each test for examples using the instruction keywords.
+Check out unit test `instruction` files for each test for examples using the instruction keywords. A table detailing the rough contents of each test can be found at [Table of all tests](https://github.com/rosepearson/GeoFabrics/wiki/Table-of-all-tests). Some select tests are pulled out below.
 
 ## Example - Create a DEM from remote LiDAR and vector data
 * [instruction file](https://github.com/rosepearson/GeoFabrics/blob/main/tests/test_processor_remote_all_westport/instruction.json) 
