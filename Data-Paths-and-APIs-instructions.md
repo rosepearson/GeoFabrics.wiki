@@ -17,9 +17,9 @@ The `data_paths` specify the local location where data is to read from or writte
 * `river_polygons` [Optional, but required if `river_bathymetry` is specified `list`] - The location of any local vector data defining the extents of the associated `river_bathymetry` point measurements. 
 * `benchmark_dem` [Optional unless for a unit test. `str`] - The location of a DEM file if you want your DEM to be compared against it. This is used by the [unit tests](https://github.com/rosepearson/GeoFabrics/wiki/Tests), and can optionally by used for testing during development in `main.py`.
 
-## APIs [Optional]
-the `apis` keyword and contents is optional and only specified if data is being pulled from remote locations.
-The `apis` keyword is optional. It's contents specifies the data services where data is to be read from. Accepted `apis` keywords are:
+## APIs 
+the `apis` keyword and contents is optional and only specified if data is being pulled from remote locations. It's contents specifies the data services where data is to be read from. The remote data is locally cached in folders within the `local_cache`.
+Accepted `apis` keywords are:
 1. `lidar`: `open_topography` - Use this keyword if LiDAR data is to be pulled from [OpenTopography](https://opentopography.org/). This must be followed by a dictionary containing a single (_note support for multiple datasets will be added in time - please create an issue if you need this now_) LiDAR dataset to download as a key (i.e. `"open_topography": { "NZ18_Banks": true }`. In the case that the `.LAZ` files for a dataset do not contain full datum information (i.e. [Wellington_2013](https://portal.opentopography.org/datasetMetadata?otCollectionID=OT.042017.2193.2)), you can specify the `.LAZ` CRS information using `"open_topography": { "Wellington_2013": { "crs": { "horizontal": 2193, "vertical": 7839 } } }`.
 2. `vector`: `linz` or `lris` or `stats_nz` - Specify these if you want vector data to be downloaded from either the LINZ or LRIS Data Service. These requires the same keywords.
      * `key` - This is mandatory for both and should contain `YOUR_API_KEY` for that data service as a string.
