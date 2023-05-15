@@ -7,9 +7,9 @@ This page contains details about what parts of the framework each test exercises
 | test_dem_generation_local_2 | `RawLidarDemGenerator`, `HydrologicDemGenerator` | Local vector, Local LiDAR | Test automatic reduction in the offshore contour sampling if too many points. (Added for solving RBF interpolant. Maybe remove now that the default is linear.) |
 | test_dem_generation_local_3 | `RawLidarDemGenerator`, `HydrologicDemGenerator` | Local vector, Local LiDAR | Test is the same if adding the offshore in a separate step. |
 | test_dem_generation_multiple | `RawLidarDemGenerator`, `HydrologicDemGenerator` | Online LiDAR OpenTopography | Use multiple LiDAR datasets |
-| test_dem_generation_westport_1 | `RawLidarDemGenerator`, `HydrologicDemGenerator` | Online vector LINZ, Online LiDAR OpenTopography | Test ground classification filtering. |
 | test_dem_generation_wellington_1 | `RawLidarDemGenerator`, `HydrologicDemGenerator` | Online vector LINZ, Online LiDAR OpenTopography | Test basic DEM generation. |
 | test_dem_generation_wellington_2 | `RawLidarDemGenerator`, `HydrologicDemGenerator` | Online LiDAR OpenTopography | Test filtering LiDAR by elevation to remove noise |
+| test_dem_generation_westport_1 | `RawLidarDemGenerator`, `HydrologicDemGenerator` | Online vector LINZ, Online LiDAR OpenTopography | Test ground classification filtering. |
 | test_dem_generation_westport_2 | `RawLidarDemGenerator`, `HydrologicDemGenerator` | Online LiDAR OpenTopography | Test basic DEM generation |
 | test_dem_generation_westport_3 | `RawLidarDemGenerator`, `HydrologicDemGenerator` | Online LiDAR OpenTopography | Test filtering LiDAR by point classification |
 | test_dem_generation_westport_4 | `RawLidarDemGenerator`, `HydrologicDemGenerator` | Online vector LINZ, Online raster LINZ, Online LiDAR OpenTopography | Test raster download. |
