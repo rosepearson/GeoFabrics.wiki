@@ -14,7 +14,7 @@ This page contains details about what parts of the framework each test exercises
 | test_processor_local_files_offshore_after | `RawLidarDemGenerator`, `HydrologicDemGenerator` | Local vector, Local LiDAR | Test is the same if adding the offshore in a separate step. |
 | test_processor_local_files_with_roughness | `RawLidarDemGenerator`, `RiverBathymetryGenerator`, `RoughnessLengthGenerator` | Local vector, Local LiDAR | Test basic DEM and roughness generation. |
 | test_processor_remote_all_westport_ground_only | `RawLidarDemGenerator`, `HydrologicDemGenerator` | Online vector LINZ, Online LiDAR OpenTopography | Test ground classification filtering. |
-| test_processor_remote_tiles_wellington | `RawLidarDemGenerator`, `HydrologicDemGenerator` | Online vector LINZ, Online LiDAR OpenTopography |  |
+| test_processor_remote_tiles_wellington | `RawLidarDemGenerator`, `HydrologicDemGenerator` | Online vector LINZ, Online LiDAR OpenTopography | Test basic DEM generation. |
 | test_processor_remote_tiles_wellington_elevation_filter | `RawLidarDemGenerator`, `HydrologicDemGenerator` | Online LiDAR OpenTopography | Test filtering LiDAR by elevation to remove noise |
 | test_processor_remote_tiles_westport | `RawLidarDemGenerator`, `HydrologicDemGenerator` | Online LiDAR OpenTopography | Test basic DEM generation |
 | test_processor_remote_tiles_westport_ground_only | `RawLidarDemGenerator`, `HydrologicDemGenerator` | Online LiDAR OpenTopography | Test filtering LiDAR by point classification |
