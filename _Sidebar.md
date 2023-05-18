@@ -3,7 +3,7 @@
   * [Package Requirements](https://github.com/rosepearson/GeoFabrics/wiki/Requirements)
 * [Basic Usage Instructions](https://github.com/rosepearson/GeoFabrics/wiki/Basic-Usage-Instructions)
   * [Instruction file contents](https://github.com/rosepearson/GeoFabrics/wiki/Instruction-file-contents)
-    * [Data Paths and APIs Instructions](https://github.com/rosepearson/GeoFabrics/wiki/Data-Paths-and-Datasets-Instructions)
+    * [Data Paths and Datasets Instructions](https://github.com/rosepearson/GeoFabrics/wiki/Data-Paths-and-Datasets-Instructions)
     * [General, Output and Processing Instructions](https://github.com/rosepearson/GeoFabrics/wiki/General,-Output-and-Processing-Instructions)
     * [Riverbed Interpolation Instructions](https://github.com/rosepearson/GeoFabrics/wiki/Riverbed-Interpolation-Instructions)
     * [Riverbed Estimation Instructions](https://github.com/rosepearson/GeoFabrics/wiki/Riverbed-Estimation-Instructions)
