@@ -34,27 +34,27 @@ Below is an example of a single instruction file which will trigger the `RiverBa
 "rivers":  {
     "output": { ... },
     "data_paths": { ... },
-    "apis": { ... },
+    "datasets": { ... },
     "general": { ... },
     "rivers":  { ... }
     },
 "waterways":   {
     "output": { ... },
     "data_paths": { ... },
-    "apis": { ... },
+    "datasets": { ... },
     "general": { ... },
     "drains":  { ... }   
     },
 "dem": {
     "output": { ... },
     "data_paths": { ... },
-    "apis": { ... },
+    "datasets": { ... },
     "general": { ... }
     },
 "roughness": {
     "output": { ... },
     "data_paths": { ... },
-    "apis": { ... },
+    "datasets": { ... },
     "general": { ... }
     }
 }
