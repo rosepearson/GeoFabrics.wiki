@@ -1,9 +1,11 @@
 `GeoFabrics` is designed to be used in one of three ways. Either by:
 * Installing the package and using the command line interface (CLI) `geofabrics_from_file` or `geofabrics_from_dict` from the command line
-* Using the main entry point defined in the `__main__` module by calling `geofabrics(instructions="path_to_your_instructions")` in Python
+* Using the main entry point defined in the `__main__` module by calling `geofabrics(instructions="path_to_your_instructions_file")` in Python
 * Importing the package then using the processor or runner module classes directly
 
 If you haven't yet installed `GeoFabrics`, check out [Package Install Instructions](https://github.com/rosepearson/GeoFabrics/wiki/Package-Install-Instructions).
+
+If you have cloned the repository, you can also run GeoFabrics using the entry point defined in the `__main__` module by calling the following in the repository src folder: `python -m geofabrics --instruction path_to_your_instructions_file`
 
 ## Notes on CLI & entry points
 The GeoFabrics CLI / entry points are designed to run all the relevant DEM generation pipeline steps for a given instruction file to produce a DEM. The instruction file is checked for the top-level key-words `rivers`, `waterways`, `dem` and `roughness` in that order. These lead to the following processor classes to be called in turn:
