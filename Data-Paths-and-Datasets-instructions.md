@@ -5,18 +5,16 @@ The `data_paths` specify the local location where data is to read from or writte
 * `local_cache` [Required `str`] - The location to download a copy of remotely sourced data, and of the generated 'geofabrics.log' file. This is required if the `apis` keyword is specified. If `result_dem` or `dense_dem_extents` are note specified. They will be written here with default names.
 * `subfolder` [Optional with a default of `results`] - The folder to store generated results in. 
 * `downloads` [Optional with a default of `downloads`] - The folder to store any downloaded raster, vector or LiDAR data in. The default is a `downloads` subfolder in the `local_cache` folder.
-* `catchment_boundary` [Required `str`] - The location to the catchment boundary polygon within which to generate a DEM. 
+* `extents` [Required `str`] - The location to the catchment boundary polygon within which to generate a DEM. 
 * `result_dem` [Optional with default of `generated_dem.nc` in the `local_cache`. `str`] - The location to save the hydrologically conditioned DEM to.
 * `result_geofabric` [Optional with default of `generated_geofabric.nc` in the `local_cache`. `str`] - The location to save the geofabric with hydrologically conditioned DEM and roughness layers to.
 * `raw_dem` [Optional with default of `dem.nc` in the `local_cache`. `str`] - The DEM generated from just LiDAR and any specified coarse DEM. 
-* `raw_dem_extents` [Optional with default of `raw_extents.geojson` in the `local_cache`. `str`] - The extents of pixels with values in the raw DEM. 
 * `lidar` [Optional and only used if 'open topography' is not specified as an API. `list`] - The location of a local copy of one or more LiDAR tiles. By preference defined in the `apis` section.
 * `land` [Optional `str`] - The location of a local copy of a polygon defining the land (i.e. [NZ Coastline](https://data.linz.govt.nz/layer/51153-nz-coastlines-and-islands-polygons-topo-150k/)). If not defined here or in the `apis` section no offshore area will be defined.
-* `bathymetry_contours` [Optional `list`] - The location of any local vector data defining the bathymetry contours (i.e. [NZ Depth Contours](https://data.linz.govt.nz/layer/50448-depth-contour-polyline-hydro-190k-1350k/)). By preference, instead define in the `apis` section.
+* `ocean_contours` [Optional `list`] - The location of any local vector data defining the bathymetry contours (i.e. [NZ Depth Contours](https://data.linz.govt.nz/layer/50448-depth-contour-polyline-hydro-190k-1350k/)). By preference, instead define in the `apis` section.
 * `coarse_dems` [Optional. `str`] - The location of a local copy of a DEM to use where there is no LiDAR data. By preference, instead define in the `datasets` section.
-* `river_bathymetry` [Optional, but required if `river_polygons` is specified `list`] - The location of any local vector data defining the river bathymetry point measurements. 
-* `river_polygons` [Optional, but required if `river_bathymetry` is specified `list`] - The location of any local vector data defining the extents of the associated `river_bathymetry` point measurements. 
-* `benchmark_dem` [Optional unless for a unit test. `str`] - The location of a DEM file if you want your DEM to be compared against it. This is used by the [unit tests](https://github.com/rosepearson/GeoFabrics/wiki/Tests), and can optionally by used for testing during development in `main.py`.
+* `rivers` [Optional a `list` of `dict`'s] - Each `dict` contains an `extents` and `elevations` key with the location of local vector data defining a river extents (`extents`) and bathymetry point elevations (`elevations`). 
+* `waterways` [Optional `dict`] - A `dict` contains an `extents` and `elevations` key with the location of local vector data defining a waterway network extents (`extents`) and bathymetry point elevations (`elevations`). 
 
 ## Datasets
 the `datasets` keyword and contents is technically optional. It specifies LiDAR, raster and vector datasets, where a datasets includes files and CRS information. These can be located locally (at least for LiDAR) or remotely (accessed through an API). In the case of local access it's contents specifies the location of the data, and in the case of remote API accessed data its contents specifies the data services where data is to be read from. The remote data is locally cached in specified `downloads` folders which defaults to being within the `local_cache`.
