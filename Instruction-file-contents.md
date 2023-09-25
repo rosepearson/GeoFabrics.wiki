@@ -1,4 +1,4 @@
-The `processor` module classes accept the contents of a JSON instruction file as a dictionary. This page briefly details the expected structure and supported keywords for each stage of the GeoFabrics framework before providing links to different example instruction files. 
+The `processor` module classes accept the contents of a JSON instruction file as a dictionary. This page briefly details the expected structure and supported keywords for each stage of the GeoFabrics framework before providing links to different example instruction files. A full example instruction file is shown below.
 
 ![image](https://github.com/rosepearson/GeoFabrics/assets/22883860/f60b0889-0d29-4d92-aaab-44d50d448911)
 
