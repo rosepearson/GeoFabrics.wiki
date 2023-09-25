@@ -2,6 +2,7 @@
   * [Package Install Instructions](https://github.com/rosepearson/GeoFabrics/wiki/Package-Install-Instructions)
   * [Package Requirements](https://github.com/rosepearson/GeoFabrics/wiki/Requirements)
 * [Basic Usage Instructions](https://github.com/rosepearson/GeoFabrics/wiki/Basic-Usage-Instructions)
+  * [Example](path_to_come)
   * [Instruction file contents](https://github.com/rosepearson/GeoFabrics/wiki/Instruction-file-contents)
     * [Data Paths and Datasets Instructions](https://github.com/rosepearson/GeoFabrics/wiki/Data-Paths-and-Datasets-Instructions)
     * [General, Output and Processing Instructions](https://github.com/rosepearson/GeoFabrics/wiki/General,-Output-and-Processing-Instructions)
