@@ -1,4 +1,4 @@
-* [Home](https://github.com/rosepearson/GeoFabrics/wiki)
+* [Getting started](https://github.com/rosepearson/GeoFabrics/wiki)
   * [Package Install Instructions](https://github.com/rosepearson/GeoFabrics/wiki/Package-Install-Instructions)
   * [Package Requirements](https://github.com/rosepearson/GeoFabrics/wiki/Requirements)
   * [Ready To Run Example](path_to_come)
