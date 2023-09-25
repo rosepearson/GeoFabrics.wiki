@@ -22,12 +22,17 @@ The instruction file has the following basic structure, where the `output`, `dat
 ```
 
 # Instruction files and `runner.py`
-The `runner.py` entry point module decides which processor classes to run based on the top-level keyword(s) of an instruction file.  The keyword options are `rivers`, `drains`, `dem` and `roughness`, which respectively call through to the `RiverBathymetryGenerator`, `DrainBathymetryGenerator`, `LidarDemGenerator` and `HydrologicDemGenerator`, and `RoughnessLengthGenerator`. If multiple keywords are included in the instruction file, each related processor class is called in the order of `rivers`, `drains`, `dem` and `roughness`.
+The `runner.py` entry point module decides which processor classes to run based on the top-level keyword(s) of an instruction file.  The keyword options are `default`, `rivers`, `drains`, `dem` and `roughness`. The `default` values are used to populate any missing entries in the other keywords. The other keywords respectively call through to the `RiverBathymetryGenerator`, `DrainBathymetryGenerator`, `LidarDemGenerator` and `HydrologicDemGenerator`, and `RoughnessLengthGenerator`. If multiple keywords are included in the instruction file, each related processor class is called in the order of `rivers`, `drains`, `dem` and `roughness`.
 
 Below is an example of a single instruction file which will trigger the `RiverBathymetryGenerator`, `DrainBathymetryGenerator` and `LidarDemGenerator` classes to run in turn and produce a DEM with ocean, river and drain bathymetry included.
 
 ```
 { 
+"measured": { 
+    "output": { ... },
+    "data_paths": { ... },
+    "general": { ... },
+},
 "measured": { 
     "output": { ... },
     "data_paths": { ... },
