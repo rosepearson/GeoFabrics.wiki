@@ -12,10 +12,10 @@ The instruction file has the following basic structure, where the `output`, `dat
         "grid_params": { "resolution": 10 },
     },
     "data_paths": { "cache_path": "path/to/cache", "subfolder": "run_name", "result_dem": results_dem.nc",
-                    "catchment_boundary": "catchment.geojson" },
-    "datasets": { "raster": { "open_topography": "True" }, 
-              "vector": {"linz": { "land": { "layers": [51153], "type": "GEOMETRY" } },
-              "raster": {"linz": {"coarse_dems": {"layers": [51768]} )
+                    "extents": "catchment.geojson" },
+    "datasets": { "lidar": { "open_topography": "True" }, 
+                  "vector": {"linz": { "land": { "layers": [51153], "type": "GEOMETRY" }, "key": "YOUR_KEY_HERE" },
+                  "raster": {"linz": {"coarse_dems": {"layers": [51768]}, "key": "YOUR_KEY_HERE" )
     }
     "general": { ... }
 }
