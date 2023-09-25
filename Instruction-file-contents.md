@@ -1,5 +1,7 @@
 The `processor` module classes accept the contents of a JSON instruction file as a dictionary. This page briefly details the expected structure and supported keywords for each stage of the GeoFabrics framework before providing links to different example instruction files. 
 
+![image](https://github.com/rosepearson/GeoFabrics/assets/22883860/f60b0889-0d29-4d92-aaab-44d50d448911)
+
 # Basic structure
 The instruction file has the following basic structure, where the `output`, `data_paths`, `general` and `datasets` keywords are the only top-level keywords expected by the `RawLidarDemGenerator`, `HydrologicDemGenerator` and `RoughnessLengthGenerator` classes. While the `RiverBathymetryGenerator`, and `WaterwayBedElevationEstimator` classes each expect the additional keyword `rivers`, and `drains` respectively.
 
