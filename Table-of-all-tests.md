@@ -3,9 +3,9 @@ This page contains details about what parts of the framework each test exercises
 
 | Name | Framework stage(s) | Data Source(s) | Description |
 | --- | ----------- | ----------- | ----------- |
-| test_dem_generation_local_1| `RawLidarDemGenerator`, `HydrologicDemGenerator` | Local vector, Local LiDAR file | Basic DEM generation |
+| test_dem_generation_local_1| `RawLidarDemGenerator`, `HydrologicDemGenerator` | Local vector, Local raster, Local LiDAR file | Basic DEM generation |
 | test_dem_generation_local_2 | `RawLidarDemGenerator`, `HydrologicDemGenerator` | Local vector, Local LiDAR file | Automatic reduction in the offshore contour sampling if too many points. (Added for solving RBF interpolant. Maybe remove now that the default is linear) |
-| test_dem_generation_local_3 | `RawLidarDemGenerator`, `HydrologicDemGenerator` | Local vector, Local LiDAR file | Adding the offshore in a separate step |
+| test_dem_generation_local_3 | `RawLidarDemGenerator`, `HydrologicDemGenerator` | Local vector, Local raster, Local LiDAR file | Adding the offshore in a separate step |
 | test_dem_generation_multiple | `RawLidarDemGenerator`, `HydrologicDemGenerator` | Online LiDAR OpenTopography | Use multiple LiDAR datasets |
 | test_dem_generation_wellington_1 | `RawLidarDemGenerator`, `HydrologicDemGenerator` | Online vector LINZ, Online LiDAR OpenTopography | Basic DEM generation. |
 | test_dem_generation_wellington_2 | `RawLidarDemGenerator`, `HydrologicDemGenerator` | Online LiDAR OpenTopography | Filtering LiDAR by elevation (to remove noise) |
@@ -13,7 +13,7 @@ This page contains details about what parts of the framework each test exercises
 | test_dem_generation_westport_2 | `RawLidarDemGenerator`, `HydrologicDemGenerator` | Online LiDAR OpenTopography | Basic DEM generation |
 | test_dem_generation_westport_3 | `RawLidarDemGenerator`, `HydrologicDemGenerator` | Online LiDAR OpenTopography | Filtering LiDAR by point classification |
 | test_dem_generation_westport_4 | `RawLidarDemGenerator`, `HydrologicDemGenerator` | Online vector LINZ, Online raster LINZ, Online LiDAR OpenTopography | Raster download |
-| test_many_stages_local | `RawLidarDemGenerator`, `RiverBathymetryGenerator`, `RoughnessLengthGenerator` | Local vector, Local LiDAR file | Basic DEM and roughness generation |
+| test_many_stages_local | `RawLidarDemGenerator`, `RiverBathymetryGenerator`, `RoughnessLengthGenerator` | Local vector, Local raster, Local LiDAR file | Basic DEM and roughness generation |
 | test_many_stages_multiple_1 | `RawLidarDemGenerator`, `HydrologicDemGenerator`, `RoughnessLengthGenerator` | Online LiDAR OpenTopography | Multiple LiDAR datasets with LiDAR dataset mapping & roughness |
 | test_many_stages_multiple_2 | `RawLidarDemGenerator`, `HydrologicDemGenerator`, `RoughnessLengthGenerator` | Online LiDAR OpenTopography, Local LiDAR dataset | Local and API LiDAR datasets & LiDAR dataset mapping |
 | test_many_stages_wellington |  `RawLidarDemGenerator`, `RiverBathymetryGenerator`, `WaterwayBedElevationEstimator`, `HydrologicDemGenerator`, `RoughnessLengthGenerator` | Online vector LINZ, Online LiDAR OpenTopography | All framework stages |
