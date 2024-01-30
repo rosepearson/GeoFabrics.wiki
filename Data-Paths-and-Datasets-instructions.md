@@ -15,6 +15,8 @@ The `data_paths` specify the local location where data is to read from or writte
 * `coarse_dems` [Optional. `str`] - The location of a local copy of a DEM to use where there is no LiDAR data. By preference, instead define in the `datasets` section.
 * `rivers` [Optional a `list` of `dict`'s] - Each `dict` contains an `extents` and `elevations` key with the location of local vector data defining a river extents (`extents`) and bathymetry point elevations (`elevations`). 
 * `waterways` [Optional `dict`] - A `dict` contains an `extents` and `elevations` key with the location of local vector data defining a waterway network extents (`extents`) and bathymetry point elevations (`elevations`). 
+* `measured_sections` [Optional a `str`] - The path to a geometry file of z-polylines defining the measured long-sections across the river. 
+* `riverbanks` [Optional `str`] - The path to a geometry file of two polylines defining each bank of the river. 
 
 ## Datasets
 the `datasets` keyword and contents is technically optional. It specifies LiDAR, raster and vector datasets, where a datasets includes files and CRS information. These can be located locally (at least for LiDAR) or remotely (accessed through an API). In the case of local access it's contents specifies the location of the data, and in the case of remote API accessed data its contents specifies the data services where data is to be read from. The remote data is locally cached in specified `downloads` folders which defaults to being within the `local_cache`.
