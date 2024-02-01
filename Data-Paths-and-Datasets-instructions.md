@@ -5,7 +5,7 @@ The `data_paths` specify the local location where data is to read from or writte
 
 
 | keyword | required | type | default | stage | description |
-| --- | ----------- | ----------- | ----------- | ----------- |
+| --- | ----------- | ----------- | ----------- | ----------- |  ----------- |
 | `local_cache` | yes | `str` | - | all | The location to download a copy of remotely sourced data, and of the generated 'geofabrics.log' file. |
 | `subfolder` | yes | `str` | `results` | all | The folder to store generated results in. |`
 | `downloads` | yes | `str` | `downloads` | all |  The folder to store any downloaded raster, vector or LiDAR data in. |
