@@ -4,17 +4,17 @@ These options control behaviour associated with including input data in each sta
 The `data_paths` specify the local location where data is to read from or written to. All paths should be a forward-slash separated file path. All `data_path` aside from the `local_cache` should be relative to the `local_cache` or absolute paths. Accepted keywords are:
 
 
-| keyword | required | type | stage | description |
+| keyword | required | type | default | stage | description |
 | --- | ----------- | ----------- | ----------- | ----------- |
-| `local_cache` | yes | `str` | all | The location to download a copy of remotely sourced data, and of the generated 'geofabrics.log' file. |
-
-* `local_cache` [Required `str`] - The location to download a copy of remotely sourced data, and of the generated 'geofabrics.log' file. This is required if the `apis` keyword is specified. If `result_dem` or `dense_dem_extents` are note specified. They will be written here with default names.
-* `subfolder` [Optional with a default of `results`] - The folder to store generated results in. 
-* `downloads` [Optional with a default of `downloads`] - The folder to store any downloaded raster, vector or LiDAR data in. The default is a `downloads` subfolder in the `local_cache` folder.
-* `extents` [Required `str`] - The location to the catchment boundary polygon within which to generate a DEM. 
-* `result_dem` [Optional with default of `generated_dem.nc` in the `local_cache`. `str`] - The location to save the hydrologically conditioned DEM to.
-* `result_geofabric` [Optional with default of `generated_geofabric.nc` in the `local_cache`. `str`] - The location to save the geofabric with hydrologically conditioned DEM and roughness layers to.
-* `raw_dem` [Optional with default of `dem.nc` in the `local_cache`. `str`] - The DEM generated from just LiDAR and any specified coarse DEM. 
+| `local_cache` | yes | `str` | - | all | The location to download a copy of remotely sourced data, and of the generated 'geofabrics.log' file. |
+| `subfolder` | yes | `str` | `results` | all | The folder to store generated results in. |`
+| `downloads` | yes | `str` | `downloads` | all |  The folder to store any downloaded raster, vector or LiDAR data in. |
+| `raw_dem` | yes | `str` | `raw_dem.nc` | `dem`| The name (can include full file path) to save the DEM generated from just LiDAR and any specified coarse DEM. |
+| `result_dem` | yes | `str` | `generated_dem.nc` | `dem` | The name (can include full file path) to save the hydrologically conditioned DEM to. |
+| `result_geofabric` | yes | `str` | `generated_geofabric.nc` | `roughness` | The name (can include full file path) to save the geofabric with hydrologically conditioned DEM and roughness layers to. |
+| `lidar` | yes | `str` | `results` | all | The folder to store generated results in. |
+| `subfolder` | yes | `str` | `results` | all | The folder to store generated results in. |
+ 
 * `lidar` [Optional and only used if 'open topography' is not specified as an API. `list`] - The location of a local copy of one or more LiDAR tiles. By preference defined in the `apis` section.
 * `land` [Optional `str`] - The location of a local copy of a polygon defining the land (i.e. [NZ Coastline](https://data.linz.govt.nz/layer/51153-nz-coastlines-and-islands-polygons-topo-150k/)). If not defined here or in the `apis` section no offshore area will be defined.
 * `ocean_contours` [Optional `list`] - The location of any local vector data defining the bathymetry contours (i.e. [NZ Depth Contours](https://data.linz.govt.nz/layer/50448-depth-contour-polyline-hydro-190k-1350k/)). By preference, instead define in the `apis` section.
