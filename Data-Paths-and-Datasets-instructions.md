@@ -7,22 +7,19 @@ The `data_paths` specify the local location where data is to read from or writte
 | keyword | required | type | default | stage | description |
 | --- | ----------- | ----------- | ----------- | ----------- |  ----------- |
 | `local_cache` | yes | `str` | - | all | The location to download a copy of remotely sourced data, and of the generated 'geofabrics.log' file. |
-| `subfolder` | yes | `str` | `results` | all | The folder to store generated results in. |`
-| `downloads` | yes | `str` | `downloads` | all |  The folder to store any downloaded raster, vector or LiDAR data in. |
-| `raw_dem` | yes | `str` | `raw_dem.nc` | `dem`| The name (can include full file path) to save the DEM generated from just LiDAR and any specified coarse DEM. |
-| `result_dem` | yes | `str` | `generated_dem.nc` | `dem` | The name (can include full file path) to save the hydrologically conditioned DEM to. |
-| `result_geofabric` | yes | `str` | `generated_geofabric.nc` | `roughness` | The name (can include full file path) to save the geofabric with hydrologically conditioned DEM and roughness layers to. |
-| `lidar` | yes | `str` | `results` | all | The folder to store generated results in. |
-| `subfolder` | yes | `str` | `results` | all | The folder to store generated results in. |
- 
-* `lidar` [Optional and only used if 'open topography' is not specified as an API. `list`] - The location of a local copy of one or more LiDAR tiles. By preference defined in the `apis` section.
-* `land` [Optional `str`] - The location of a local copy of a polygon defining the land (i.e. [NZ Coastline](https://data.linz.govt.nz/layer/51153-nz-coastlines-and-islands-polygons-topo-150k/)). If not defined here or in the `apis` section no offshore area will be defined.
-* `ocean_contours` [Optional `list`] - The location of any local vector data defining the bathymetry contours (i.e. [NZ Depth Contours](https://data.linz.govt.nz/layer/50448-depth-contour-polyline-hydro-190k-1350k/)). By preference, instead define in the `apis` section.
-* `coarse_dems` [Optional. `str`] - The location of a local copy of a DEM to use where there is no LiDAR data. By preference, instead define in the `datasets` section.
-* `rivers` [Optional a `list` of `dict`'s] - Each `dict` contains an `extents` and `elevations` key with the location of local vector data defining a river extents (`extents`) and bathymetry point elevations (`elevations`). 
-* `waterways` [Optional `dict`] - A `dict` contains an `extents` and `elevations` key with the location of local vector data defining a waterway network extents (`extents`) and bathymetry point elevations (`elevations`). 
-* `measured_sections` [Optional a `str`] - The path to a geometry file of z-polylines defining the measured long-sections across the river. 
-* `riverbanks` [Optional `str`] - The path to a geometry file of two polylines defining each bank of the river. 
+| `subfolder` | yes | `str` | results | all | The folder to store generated results in. |`
+| `downloads` | yes | `str` | downloads | all |  The folder to store any downloaded raster, vector or LiDAR data in. |
+| `raw_dem` | yes | `str` | raw_dem.nc | `dem`| The name (can include full file path) to save the DEM generated from just LiDAR and any specified coarse DEM. |
+| `result_dem` | yes | `str` | generated_dem.nc | `dem` | The name (can include full file path) to save the hydrologically conditioned DEM to. |
+| `result_geofabric` | yes | `str` | generated_geofabric.nc | `roughness` | The name (can include full file path) to save the geofabric with hydrologically conditioned DEM and roughness layers to. |
+| `land` | no| `str` | - | all | The location of a local copy of a polygon defining the land (i.e. [NZ Coastline](https://data.linz.govt.nz/layer/51153-nz-coastlines-and-islands-polygons-topo-150k/)). If not defined here or in the `datasets` section no offshore area will be defined. |
+| `ocean_contours` | no | `list` of `str` | - | `dem` | The location of any local vector data defining the bathymetry contours (i.e. [NZ Depth Contours](https://data.linz.govt.nz/layer/50448-depth-contour-polyline-hydro-190k-1350k/)). By preference, instead define in the `datasets` section. |
+| `coarse_dems` | no | `list` of `str` | - | `dem` | The location of a local copy of a DEM to use where there is no LiDAR data. By preference, instead define in the `datasets` section. |
+| `rivers` | no | `list` of `dict`'s | - | `dem` | Each `dict` contains an `extents` and `elevations` key with the location of local vector data defining a river extents (`extents`) and bathymetry point elevations (`elevations`).  |
+| `waterways` | no | `list` of `dict`'s | - | `dem` | Each `dict` contains an `extents` and `elevations` key with the location of local vector data defining a waterways extents (`extents`) and bathymetry point elevations (`elevations`).  |
+| `measured_sections` | yes | `str` | - | `measured` | The path to a geometry file of z-polylines defining the measured long-sections across the river.  |
+| `riverbanks` | yes | `str` | - | `measured` | The path to a geometry file of two polylines defining each bank of the river.  |
+| `thalweg` | no | `str` | - | `measured` | The path to a polylines defining a river thalweg.  |
 
 ## Datasets
 the `datasets` keyword and contents is technically optional. It specifies LiDAR, raster and vector datasets, where a datasets includes files and CRS information. These can be located locally (at least for LiDAR) or remotely (accessed through an API). In the case of local access it's contents specifies the location of the data, and in the case of remote API accessed data its contents specifies the data services where data is to be read from. The remote data is locally cached in specified `downloads` folders which defaults to being within the `local_cache`.
