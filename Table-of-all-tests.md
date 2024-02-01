@@ -21,6 +21,7 @@ This page contains details about what parts of the framework each test exercises
 | test_riverbed_estimation_wellington_1 | `RiverBathymetryGenerator` | Online vector LINZ and OSM, Online LiDAR OpenTopography | Riverbed estimation stage from OSM |
 | test_riverbed_estimation_wellington_2 | `RiverBathymetryGenerator` | Online vector LINZ, Online LiDAR OpenTopography | Riverbed estimation stage without OSM |
 | test_riverbed_interpolated_wellington | `MeasuredRiverGenerator` | Local elevation cross sections | Riverbed interpolation stage |
+| test_riverbed_interpolated_waitara | `MeasuredRiverGenerator` | Local elevation cross sections and user specified thalweg | Riverbed interpolation stage |
 | test_waterways_estimation_wellington | `WaterwayBedElevationEstimator` | Online vector LINZ and OSM, Online LiDAR OpenTopography | Open and closed waterways inclusion stage |
 
 
