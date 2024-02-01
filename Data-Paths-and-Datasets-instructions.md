@@ -2,6 +2,11 @@ These options control behaviour associated with including input data in each sta
 
 ## Data Paths [Required]
 The `data_paths` specify the local location where data is to read from or written to. All paths should be a forward-slash separated file path. All `data_path` aside from the `local_cache` should be relative to the `local_cache` or absolute paths. Accepted keywords are:
+### Mandatory
+| keyword | required | type | stage | description |
+| --- | ----------- | ----------- | ----------- | ----------- |
+| `local_cache` | yes | `str` | all | The location to download a copy of remotely sourced data, and of the generated 'geofabrics.log' file. |
+
 * `local_cache` [Required `str`] - The location to download a copy of remotely sourced data, and of the generated 'geofabrics.log' file. This is required if the `apis` keyword is specified. If `result_dem` or `dense_dem_extents` are note specified. They will be written here with default names.
 * `subfolder` [Optional with a default of `results`] - The folder to store generated results in. 
 * `downloads` [Optional with a default of `downloads`] - The folder to store any downloaded raster, vector or LiDAR data in. The default is a `downloads` subfolder in the `local_cache` folder.
