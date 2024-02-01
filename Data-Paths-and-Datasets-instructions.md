@@ -2,7 +2,8 @@ These options control behaviour associated with including input data in each sta
 
 ## Data Paths [Required]
 The `data_paths` specify the local location where data is to read from or written to. All paths should be a forward-slash separated file path. All `data_path` aside from the `local_cache` should be relative to the `local_cache` or absolute paths. Accepted keywords are:
-### Mandatory
+
+
 | keyword | required | type | stage | description |
 | --- | ----------- | ----------- | ----------- | ----------- |
 | `local_cache` | yes | `str` | all | The location to download a copy of remotely sourced data, and of the generated 'geofabrics.log' file. |
