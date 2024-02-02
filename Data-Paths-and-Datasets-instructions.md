@@ -1,7 +1,7 @@
-These options control behaviour associated with including input data in each stage and are all grouped under the `data_paths` and `apis` key-values.
+These options control behaviour associated with including input data in each stage and are all grouped under the `data_paths` and `datasets` key-values.
 
 ## Data Paths [Required]
-The `data_paths` specify the local location where data is to read from or written to. All paths should be a forward-slash separated file path. All `data_path` aside from the `local_cache` should be relative to the `local_cache` or absolute paths. Accepted keywords are:
+The `data_paths` specify the local location where data is to read from or written to. All paths should be a forward-slash separated file path. All `data_path` aside from the `local_cache` should be relative to the `local_cache` or absolute paths. Some data path keywords are considered in all GeoFabrics framework stages and others only in some framework stages. Accepted keywords are:
 
 
 | keyword | required | type | default | stage | description |
