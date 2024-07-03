@@ -13,7 +13,7 @@ This page contains details about what parts of the framework each test exercises
 | test_dem_generation_westport_2 | `RawLidarDemGenerator`, `HydrologicDemGenerator` | Online LiDAR OpenTopography | Basic DEM generation |
 | test_dem_generation_westport_3 | `RawLidarDemGenerator`, `HydrologicDemGenerator` | Online LiDAR OpenTopography | Filtering LiDAR by point classification |
 | test_dem_generation_westport_4 | `RawLidarDemGenerator`, `HydrologicDemGenerator` | Online vector LINZ, Online raster LINZ, Online LiDAR OpenTopography | Raster download |
-| test_many_stages_local | `RawLidarDemGenerator`, `RiverBathymetryGenerator`, `RoughnessLengthGenerator` | Local vector, Local raster, Local LiDAR file | Basic DEM and roughness generation |
+| test_many_stages_local | `RawLidarDemGenerator`, `HydrologicDemGenerator`, `RoughnessLengthGenerator` | Local vector, Local raster, Local LiDAR file | Basic DEM and roughness generation |
 | test_many_stages_multiple_1 | `RawLidarDemGenerator`, `HydrologicDemGenerator`, `RoughnessLengthGenerator` | Online LiDAR OpenTopography | Multiple LiDAR datasets with LiDAR dataset mapping & roughness |
 | test_many_stages_multiple_2 | `RawLidarDemGenerator`, `HydrologicDemGenerator`, `RoughnessLengthGenerator` | Online LiDAR OpenTopography, Local LiDAR dataset | Local and API LiDAR datasets & LiDAR dataset mapping |
 | test_many_stages_wellington |  `RawLidarDemGenerator`, `RiverBathymetryGenerator`, `WaterwayBedElevationEstimator`, `HydrologicDemGenerator`, `RoughnessLengthGenerator` | Online vector LINZ, Online LiDAR OpenTopography | All framework stages |
