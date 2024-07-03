@@ -1,7 +1,7 @@
 `GeoFabrics` is designed to be used as a framework for creating DEM and Roughness rasters for flood modelling.
 
 # Installation
-Conda (__Not yet supported__):
+Conda:
 ```
 conda install conda-forge::geofabrics
 ```
