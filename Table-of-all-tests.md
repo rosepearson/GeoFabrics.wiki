@@ -3,7 +3,7 @@ This page contains details about what parts of the framework each test exercises
 
 | Name | Framework stage(s) | Data Source(s) | Description |
 | --- | ----------- | ----------- | ----------- |
-| test_dem_generation_local_1| `RawLidarDemGenerator`, `HydrologicDemGenerator` | Local vector, Local raster, Local LiDAR file | Basic DEM generation |
+| test_dem_generation_local_1| `RawLidarDemGenerator`, `HydrologicDemGenerator` | Local vector, Local raster, Local LiDAR file | Basic DEM generation. Save as `.tif` files. |
 | test_dem_generation_local_2 | `RawLidarDemGenerator`, `HydrologicDemGenerator` | Local vector, Local LiDAR file | Automatic reduction in the offshore contour sampling if too many points. (Added for solving RBF interpolant. Maybe remove now that the default is linear) |
 | test_dem_generation_local_3 | `RawLidarDemGenerator`, `HydrologicDemGenerator` | Local vector, Local raster, Local LiDAR file | Adding the offshore in a separate step |
 | test_dem_generation_multiple | `RawLidarDemGenerator`, `HydrologicDemGenerator` | Online LiDAR OpenTopography | Use multiple LiDAR datasets |
