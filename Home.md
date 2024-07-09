@@ -48,5 +48,7 @@ Each of pipeline class supports slightly different functionality as described be
 
 * The `RoughnessGenerator` class - Add a roughness length layer to a hydrologically conditioned DEM, where the roughness length is related to the mean height and standard deviation of the ground and ground cover LiDAR points in each grid cell. More details at [Roughness length estimation](https://github.com/rosepearson/GeoFabrics/wiki/Roughness-length-estimation).
 
+* The `PatchDemGenerator` class - Add one of more patch to either the 'z' (elevation) or 'zo' (roughness) layers. These values can either grid aligned or missaligned/at a different resolution. If grid aligned the values are copied exactly, otherwise they are linearly interpolated onto the grid.
+
 Basic instructions for running these processor pipelines are outlined in the [Basic Usage Instructions](https://github.com/rosepearson/GeoFabrics/wiki/Basic-Usage-instructions) page. 
 
