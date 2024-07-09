@@ -10,6 +10,7 @@
     * [Riverbed Interpolation](https://github.com/rosepearson/GeoFabrics/wiki/Riverbed-Interpolation-Instructions)
     * [Riverbed Estimation](https://github.com/rosepearson/GeoFabrics/wiki/Riverbed-Estimation-Instructions)
     * [Waterways](https://github.com/rosepearson/GeoFabrics/wiki/Waterways-Instructions)
+    * [Patches](https://github.com/rosepearson/GeoFabrics/wiki/Patch-Instructions)
   * [netCDF output file contents](https://github.com/rosepearson/GeoFabrics/wiki/netCDF-output-file-contents)
 * [River Bathymetry Estimation](https://github.com/rosepearson/GeoFabrics/wiki/River-Bathymetry-Estimation)
   * [River Geometry Characterisation](https://github.com/rosepearson/GeoFabrics/wiki/River-Geometry-Characterisation)
