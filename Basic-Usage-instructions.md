@@ -8,11 +8,13 @@ If you haven't yet installed `GeoFabrics`, check out [Package Install Instructio
 If you have cloned the repository, you can also run GeoFabrics using the entry point defined in the `__main__` module by calling the following in the repository src folder: `python -m geofabrics --instruction path_to_your_instructions_file`
 
 ## Notes on CLI & entry points
-The GeoFabrics CLI / entry points are designed to run all the relevant DEM generation pipeline steps for a given instruction file to produce a DEM. The instruction file is checked for the top-level key-words `rivers`, `waterways`, `dem` and `roughness` in that order. These lead to the following processor classes to be called in turn:
+The GeoFabrics CLI / entry points are designed to run all the relevant DEM generation pipeline steps for a given instruction file to produce a DEM. The instruction file is checked for the top-level key-words in the order listed below. These lead to the following processor classes to be called in turn:
   * If the `rivers` keyword is present the `RiverBathymetryGenerator` processor class is called.
-  * If the `waterways` keyword is present the `DrainBathymetryGenerator` processor class is called.
+  * If the `waterways` keyword is present the `WaterwayBedElevationEstimator` processor class is called.
+  * If the `stopbanks` keyword is present the `StopbankCrestElevationEstimator` processor class is called.
   * If the `dem` keyword is present the `RawLidarDemGenerator`, and `HydrologicDemGenerator` processor classes are called.
   * If the `roughness` keyword is present the `RoughnessGenerator` processor class is called.
+  * If the `patch` keyword is present the `PatchDemGenerator` processor class is called
 
 More information about the behaviour of each processing task can be found under [Package structure](https://github.com/rosepearson/GeoFabrics/wiki#package-structure).
 
