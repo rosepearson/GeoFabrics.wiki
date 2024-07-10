@@ -9,6 +9,7 @@ If you have cloned the repository, you can also run GeoFabrics using the entry p
 
 ## Notes on CLI & entry points
 The GeoFabrics CLI / entry points are designed to run all the relevant DEM generation pipeline steps for a given instruction file to produce a DEM. The instruction file is checked for the top-level key-words in the order listed below. These lead to the following processor classes to be called in turn:
+  * If the `measured` keyword is present the `MeasuredRiverGenerator` processor class is called.
   * If the `rivers` keyword is present the `RiverBathymetryGenerator` processor class is called.
   * If the `waterways` keyword is present the `WaterwayBedElevationEstimator` processor class is called.
   * If the `stopbanks` keyword is present the `StopbankCrestElevationEstimator` processor class is called.
