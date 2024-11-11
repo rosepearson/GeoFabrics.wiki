@@ -17,6 +17,7 @@ The `data_paths` specify the local location where data is to read from or writte
 | `ocean_contours` | no | `list` of `str` | - | `dem` | The location of any local vector data defining the bathymetry contours (i.e. [NZ Depth Contours](https://data.linz.govt.nz/layer/50448-depth-contour-polyline-hydro-190k-1350k/)). By preference, instead define in the `datasets` section. |
 | `coarse_dems` | no | `list` of `str` | - | `dem` | The location of a local copy of a DEM to use where there is no LiDAR data. By preference, instead define in the `datasets` section. |
 | `rivers` | no | `list` of `dict`'s | - | `dem` | Each `dict` contains an `extents` and `elevations` key with the location of local vector data defining a river extents (`extents`) and bathymetry point elevations (`elevations`).  |
+| `lakes` | no | `list` of `dict`'s | - | `dem` | Each `dict` contains an `extents` and `elevations` key with the location of local vector data defining a lake extents (`extents`) and bathymetry contour elevations (`elevations`).  |
 | `waterways` | no | `list` of `dict`'s | - | `dem` | Each `dict` contains an `extents` and `elevations` key with the location of local vector data defining a waterways extents (`extents`) and bathymetry point elevations (`elevations`).  |
 | `measured_sections` | yes | `str` | - | `measured` | The path to a geometry file of z-polylines defining the measured long-sections across the river.  |
 | `riverbanks` | yes | `str` | - | `measured` | The path to a geometry file of two polylines defining each bank of the river.  |
