@@ -1,7 +1,7 @@
 Tests exist for stand alone functionality (i.e. fetch lidar), and complete processing chain (i.e. creating a DEM from LiDAR files within a shapefile). A `benchmark_dem.nc` is uploaded for each test when a DEM is generated. This is stored using git LTS as these file are not human readable.
 
 # .env file for retrieving API keys<a name=".env_API_file"></a>
-A `.env` file under the root repository directory is used to store API key information. This is not versions as the API keys should be kept secure. You will need to create one if running tests locally. The contents of test API keys is stored securely in GitHub as a secrete and retrieved and used to create a `.env` file as part of the GitHub Actions workflow. 
+A `.env` file under the root repository directory is used to store API key information (See [Package Requirements](https://github.com/rosepearson/GeoFabrics/wiki/Requirements#required-credentials) for setting up API keys). This is not versions as the API keys should be kept secure. You will need to create one if running tests locally. The contents of test API keys is stored securely in GitHub as a secrete and retrieved and used to create a `.env` file as part of the GitHub Actions workflow. 
 
 The `.env` file contents looks like:
 ```
