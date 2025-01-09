@@ -23,7 +23,7 @@ This page contains details about what parts of the framework each test exercises
 | test_riverbed_estimation_waikanae_2 | `RiverBathymetryGenerator` | Online vector LINZ, Online LiDAR OpenTopography | Riverbed estimation stage without OSM |
 | test_riverbed_interpolated_waikanae | `MeasuredRiverGenerator` | Local elevation cross sections | Riverbed interpolation stage |
 | test_riverbed_interpolated_waitara | `MeasuredRiverGenerator` | Local elevation cross sections and user specified thalweg | Riverbed interpolation stage |
-| test_stopbanks_waikanae | `StopbankCrestElevationEstimator`, `RawLidarDemGenerator`, `HydrologicDemGenerator` | Online vector LINZ, Online LiDAR OpenTopography. Local stopbank crest location. | Estimation of stopbank crest elevation through inclusion in the DEM. |
+| test_stopbanks_waikanae | `StopbankCrestElevationEstimator`, `RawLidarDemGenerator`, `HydrologicDemGenerator` | Online vector LINZ, Online LiDAR OpenTopography. Local stopbank crest location. | Estimation of stopbank crest elevation through to inclusion in the DEM, and masking of other area of stopbank. |
 | test_waterways_estimation_waikanae | `WaterwayBedElevationEstimator` | Online vector LINZ and OSM, Online LiDAR OpenTopography | Estimation of open and closed waterways bed elevation |
 
 
